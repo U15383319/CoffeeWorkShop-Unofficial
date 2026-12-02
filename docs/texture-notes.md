@@ -8,7 +8,7 @@
 
 当前 [src/main/resources/assets/coffeework/textures/item](../src/main/resources/assets/coffeework/textures/item) 共 297 张物品贴图：
 
-- **已升级（240 张）**：
+- **已升级（275 张）**：
   - `berry`（23 张）与 `lemon`（23 张）：来自手绘 JAPPA 成品包，其中 18 张含金属模具/铁碗贴图已无损重映射至贴近 MC 原版 1.14+ 铁器的微冷中性灰 `PAN_PAL`。
   - 其余口味、无后缀原味、同模板模具/铁碗及卡仕达酱（148 张，含 `custard.png`）+ 7 个空铁器容器（`iron_bowl`、`cake_model`、`cake_model_square`、`cake_model_plate`、`small_model`、`mixing_bowl`、`mooncake_model`）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
   - 月饼（2 张：`mooncake.png`、`mooncake_raw.png`）与舒芙蕾（4 张：`souffle*.png`，烤碗金属色调已对齐原版铁灰 `PAN_PAL`）：来自手绘 JAPPA 成品包。
@@ -16,7 +16,9 @@
   - 瓶装糖浆类（7 张：`syrup_brown`、`syrup_chocolate` 手绘 + `syrup_full`、`syrup_vanilla`、`syrup_fruit`、`syrup_mint`、`syrup_empty` 由 [scripts/jappa_syrup_upgrader.py](../scripts/jappa_syrup_upgrader.py) 生成）。
   - 板类与麻布（8 张：`plate_dough` 手绘 + `plate_dough_pastry`、`plate_dough_ginger`、`plate_ginger`、`plate_pastry_raw`、`plate_pastry`、`plate_iron`、`bag_cloth` 由 [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 生成）。
   - 植物与豆/种子类（10 张：`blueberry`、`blueberry_bush`、`coffee_tree`、`cocoa_bean`、`coffee_bean`、`coffee_bean_light`、`coffee_bean_raw`、`coffee_seeds`、`vanilla_seeds`、`vanilla`；其中 `seed_coffee.png` 已重命名为 `coffee_seeds.png`，`blueberry_bush` 与 `coffee_tree` 已加浓蓝莓/咖啡果点）。
-- **尚未升级（57 张）**：包含面包/面团、三明治、可颂、棉花糖、奶泡/黄油/奶酪、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`raw_soda.png`）等。
+  - 面包与烘焙点心类（25 张：`dough_bagel`/`bagel`、`dough_baguette`/`baguette`、`dough_bread_round`/`bread_round`、`dough_bread`、`dough_toast`（铁吐司模已对齐原版铁灰 `PAN_PAL`）/`toast`、`dough`、`dough_cookie`、`dough_ginger`、`dough_pastry`、`ginger_bread`、`ginger_bread_man_raw`/`ginger_bread_man`、`puff_raw`/`puff`、`hardtack_raw`/`hardtack`、`marshmallow`/`marshmallow_chocolate`/`marshmallow_roast`、`mille_feuille`、`coffee_instant_stick`）。
+  - 三明治与独立单品（10 张：7 张 `sandwich_*`、`tiramisu`、`brownie`、`gelatin`）。
+- **尚未升级（22 张）**：`croissant*`（4 张）、`cookie_black*`/`cookie_oreo`（3 张）、`butter`、`caramel`、`caramel_apple`、`cheese`、`chocolate_bar`、`cocoa_batter`、`coldbrew_bottle`、`d_bar`、`milk_foam`、`record_blank`、`record_cw`、`smore`，以及未引用旧图（`coffee_powder_light`、`dirty_pastry_bun`）与移植新增的 `raw_soda.png`。
 
 ---
 
@@ -65,8 +67,8 @@
 
 | 贴图文件 | 所属类别 | 差异说明 | 当前处理方式 |
 | :--- | :--- | :--- | :--- |
-| `tiramisu.png` | 成品蛋糕 | **独特的方形多层棋盘格手指饼干造型**，既不同于圆形蛋糕模板（`alpha_diff = 42`），也不同于普通枕头蛋糕；盲套模板会丢失提拉米苏的标志性侧面层次。 | **跳过脚本、保留原图**，后续应单独手绘 JAPPA 版本。 |
-| `brownie.png` | 成品蛋糕/点心 | 切成块状的布朗尼单品造型，与圆形蛋糕及枕头蛋糕模板无关。 | 未纳入蛋糕模板脚本，待单独升级。 |
+| `tiramisu.png` | 成品蛋糕 | **独特的方形多层棋盘格手指饼干造型**，既不同于圆形蛋糕模板（`alpha_diff = 42`），也不同于普通枕头蛋糕；盲套模板会丢失提拉米苏的标志性侧面层次。 | 已跳过蛋糕模板脚本，并**单独完成手绘 JAPPA 升级**。 |
+| `brownie.png` | 成品蛋糕/点心 | 切成块状的布朗尼单品造型，与圆形蛋糕及枕头蛋糕模板无关。 | 已跳过蛋糕模板脚本，并**单独完成手绘 JAPPA 升级**。 |
 
 ### 3.2 同轮廓但色彩/结构存在特殊差异（脚本已做特判）
 
