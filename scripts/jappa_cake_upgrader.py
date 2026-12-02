@@ -35,15 +35,27 @@ from PIL import Image, ImageDraw
 
 # ============================================================
 # 1. SHARED FIXED JAPPA METALLIC PAN / TRAY PALETTE
+#    Aligned with vanilla MC 1.14+ JAPPA iron (bucket / iron_ingot)
 # ============================================================
 PAN_PAL = {
-    '0': '#2a2e3d',  # deep iron outline (shadow/bottom-right)
-    '1': '#495066',  # lighter iron outline (lit top-left)
-    '2': '#5e6880',  # pan dark shadow / inner tray wall dark
-    '3': '#808ca6',  # pan mid shadow / inner tray wall mid
-    '4': '#a6b2c9',  # pan midtone
-    '5': '#cbd5e6',  # pan light
-    '6': '#edf2fa',  # pan specular highlight
+    '0': '#2b2d33',  # deep iron outline (shadow/bottom-right)
+    '1': '#474a52',  # lighter iron outline (lit top-left)
+    '2': '#5d6068',  # pan dark shadow / inner tray wall dark
+    '3': '#80838b',  # pan mid shadow / inner tray wall mid
+    '4': '#a9acb3',  # pan midtone
+    '5': '#d2d4d8',  # pan light
+    '6': '#f0f1f4',  # pan specular highlight
+}
+
+# Previous steel-blue PAN_PAL (used for lossless remapping of handcrafted berry/lemon packs)
+LEGACY_STEEL_PAN_PAL = {
+    '0': '#2a2e3d',
+    '1': '#495066',
+    '2': '#5e6880',
+    '3': '#808ca6',
+    '4': '#a6b2c9',
+    '5': '#cbd5e6',
+    '6': '#edf2fa',
 }
 
 
@@ -500,6 +512,134 @@ TEMPLATES = {
         "..533222242335..",
         "...5533333355...",
         ".....555555.....",
+        "................",
+        "................",
+    ],
+
+    # --- Empty Iron Containers & Molds (7) ---
+    "iron_bowl": [
+        "................",
+        "................",
+        "................",
+        "....11111100....",
+        "...1223333430...",
+        "..122333334430..",
+        "..122333344430..",
+        "..102333334400..",
+        "..150000000020..",
+        "..146544443220..",
+        "...1465444320...",
+        "...1454444320...",
+        "....14444320....",
+        ".....044330.....",
+        "......0000......",
+        "................",
+    ],
+    "cake_model": [
+        "................",
+        "................",
+        "................",
+        ".....111100.....",
+        "...1123333300...",
+        ".11223333334300.",
+        "1222333333344430",
+        "1222333333444430",
+        "1102333333444000",
+        "1650033333400020",
+        "1655400000033220",
+        "1665544443332220",
+        ".11655444433220.",
+        "...1154444300...",
+        ".....000000.....",
+        "................",
+    ],
+    "cake_model_square": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".11111111100000.",
+        "1222333333344430",
+        "1222333333344430",
+        "1222333333444430",
+        "1222333333444430",
+        "1110000000000000",
+        "1665544443332220",
+        "1665544443332220",
+        "1555444433332220",
+        ".11110000000000.",
+        "................",
+    ],
+    "cake_model_plate": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".11111111100000.",
+        "1222333333344430",
+        "1222333333344430",
+        "1222333333444430",
+        "1222333333444430",
+        "1110000000000000",
+        "1665544443332220",
+        ".11110000000000.",
+        "................",
+    ],
+    "small_model": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....111100.....",
+        "....12333430....",
+        "...1223334430...",
+        "...1223334430...",
+        "...1023334400...",
+        "...1500000020...",
+        "...1665443220...",
+        "...1565443220...",
+        "....14443220....",
+        ".....000000.....",
+        "................",
+    ],
+    "mixing_bowl": [
+        "................",
+        "................",
+        "................",
+        ".....111100.....",
+        "....12233430....",
+        "...1223334430...",
+        "...1223344430...",
+        "...1023344000...",
+        "...1500000020...",
+        "...1465443220...",
+        "....14644320....",
+        ".....144320.....",
+        "......0000......",
+        "................",
+        "................",
+        "................",
+    ],
+    "mooncake_model": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....111100.....",
+        "....12333430....",
+        "...1223334430...",
+        "...1223334430...",
+        "...1023334400...",
+        "...1500000020...",
+        "...1665443220...",
+        "...1555443220...",
+        "....10000000....",
         "................",
         "................",
     ],
@@ -1071,6 +1211,33 @@ BATCH_FLAVORS = [
     "harvest", "schwarzwald", "cheese",
 ]
 
+def upgrade_empty_container(template_key):
+    def _fn(_old_im):
+        pal = {k: hex_to_rgba(v) for k, v in PAN_PAL.items()}
+        return render_template(TEMPLATES[template_key], pal)
+    return _fn
+
+def remap_legacy_pan_palette(im):
+    """Losslessly remap steel-blue pan/cup pixels (cake & souffle packs) to vanilla-iron PAN_PAL."""
+    lut = {hex_to_rgba(LEGACY_STEEL_PAN_PAL[k]): hex_to_rgba(PAN_PAL[k]) for k in PAN_PAL}
+    # Extended steel-blue shades used by souffle ramekin textures
+    lut.update({
+        hex_to_rgba("#566078"): hex_to_rgba("#5d6068"),
+        hex_to_rgba("#727e99"): hex_to_rgba("#7a7d85"),
+        hex_to_rgba("#8f9cb8"): hex_to_rgba("#9699a1"),
+        hex_to_rgba("#aebad1"): hex_to_rgba("#b5b8bf"),
+        hex_to_rgba("#d0daeb"): hex_to_rgba("#d6d8dc"),
+        hex_to_rgba("#eef3fa"): hex_to_rgba("#f0f1f4"),
+    })
+    out = im.convert("RGBA").copy()
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            c = px[x, y]
+            if c in lut:
+                px[x, y] = lut[c]
+    return out
+
 SPECIAL_TARGETS = {
     "cake_roll.png":               upgrade_roll,
     "cake_slices.png":             upgrade_slices,
@@ -1096,6 +1263,14 @@ SPECIAL_TARGETS = {
     "brownie_model.png":           upgrade_brownie_model,
     "tiramisu_raw.png":            upgrade_raw,
     "tiramisu_model.png":          upgrade_model,
+    # Empty iron molds & bowls aligned with PAN_PAL
+    "iron_bowl.png":               upgrade_empty_container("iron_bowl"),
+    "cake_model.png":              upgrade_empty_container("cake_model"),
+    "cake_model_square.png":       upgrade_empty_container("cake_model_square"),
+    "cake_model_plate.png":        upgrade_empty_container("cake_model_plate"),
+    "small_model.png":             upgrade_empty_container("small_model"),
+    "mixing_bowl.png":             upgrade_empty_container("mixing_bowl"),
+    "mooncake_model.png":          upgrade_empty_container("mooncake_model"),
 }
 
 def _save_preview_sheet(results, out_path, label_strip=""):

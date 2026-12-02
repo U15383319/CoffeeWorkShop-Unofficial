@@ -8,10 +8,11 @@
 
 当前 [src/main/resources/assets/coffeework/textures/item](../src/main/resources/assets/coffeework/textures/item) 共 297 张物品贴图：
 
-- **已升级（193 张）**：
-  - `berry`（23 张）与 `lemon`（23 张）：来自手绘 JAPPA 成品包。
-  - 其余口味、无后缀原味及同模板模具/铁碗（147 张）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
-- **尚未升级（104 张）**：包含面包/面团、三明治、糖浆、舒芙蕾、可颂、月饼、棉花糖、模具工具、咖啡/可可原料、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`advancement_icon.png`、`raw_soda.png`）等。
+- **已升级（206 张）**：
+  - `berry`（23 张）与 `lemon`（23 张）：来自手绘 JAPPA 成品包，其中 18 张含金属模具/铁碗贴图已无损重映射至贴近 MC 原版 1.14+ 铁器的微冷中性灰 `PAN_PAL`。
+  - 其余口味、无后缀原味及同模板模具/铁碗（147 张）+ 7 个空铁器容器（`iron_bowl`、`cake_model`、`cake_model_square`、`cake_model_plate`、`small_model`、`mixing_bowl`、`mooncake_model`）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
+  - 月饼（2 张：`mooncake.png`、`mooncake_raw.png`）与舒芙蕾（4 张：`souffle*.png`，烤碗金属色调已对齐原版铁灰 `PAN_PAL`）：来自手绘 JAPPA 成品包。
+- **尚未升级（91 张）**：包含面包/面团、三明治、糖浆、可颂、棉花糖、咖啡/可可原料、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`advancement_icon.png`、`raw_soda.png`）等。
 
 ---
 
@@ -97,8 +98,8 @@
 
 | 贴图文件 | 共用该贴图的注册物品 | 备注 |
 | :--- | :--- | :--- |
-| `textures/item/mooncake.png` | `mooncake`、`mooncake_egg`、`mooncake_fruit`、`mooncake_ham` | 原图为索引色（`P` 模式），重绘时建议转为 `RGBA` |
-| `textures/item/mooncake_raw.png` | `mooncake_raw`、`mooncake_egg_raw`、`mooncake_fruit_raw`、`mooncake_ham_raw` | 原图为索引色（`P` 模式），重绘时建议转为 `RGBA` |
+| `textures/item/mooncake.png` | `mooncake`、`mooncake_egg`、`mooncake_fruit`、`mooncake_ham` | 已升级为 JAPPA `16×16 RGBA` |
+| `textures/item/mooncake_raw.png` | `mooncake_raw`、`mooncake_egg_raw`、`mooncake_fruit_raw`、`mooncake_ham_raw` | 已升级为 JAPPA `16×16 RGBA` |
 | `textures/item/record_cw.png` | `records_kusa_noshi_to_ne`、`records_lazy_lady_kaguya`、`records_the_grimoire_of_marisa` | 3 张唱片共用同一贴图 |
 | `textures/block/model/bag_*.png` | 7 组 `bag_*` 与 `double_bag_*` 方块物品 | 单袋与双袋共用同一套贴图，通过模型区分 |
 
