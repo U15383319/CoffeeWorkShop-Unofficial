@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "coffeework:item/seed_coffee"
+    "layer0": "coffeework:item/coffee_seeds"
   }
 }

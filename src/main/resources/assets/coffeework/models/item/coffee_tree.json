@@ -1,7 +1,7 @@
 {
     "parent": "item/generated",
     "textures": {
-        "layer0": "coffeework:block/coffee_stage_2"
+        "layer0": "coffeework:item/coffee_tree"
     },
     "display": {
         "ground": {
