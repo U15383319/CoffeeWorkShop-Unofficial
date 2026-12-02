@@ -22,6 +22,9 @@
 - **尚未升级（15 张，其中 13 张为实际使用物品）**：`croissant*`（4 张）、`cookie_black*`/`cookie_oreo`（3 张）、`caramel`、`caramel_apple`、`cheese`、`chocolate_bar`、`d_bar`、`smore`，以及未注册的旧残留图（`coffee_powder_light`、`dirty_pastry_bun`）。
 - **其他目录已升级**：
   - 状态效果图标 [textures/mob_effect/](../src/main/resources/assets/coffeework/textures/mob_effect)（3 / 3 张已全部升级：`golden_heart.png`、`relax.png`、`caffeine.png`）。
+  - 灌木 3D 叶片 [textures/block/model/](../src/main/resources/assets/coffeework/textures/block/model)（6 张：`leaves_blueberry1~3.png`、`leaves_coffee1~3.png`，参考原版 1.17+ 杜鹃树叶 `azalea_leaves` 无缝重绘）。
+  - 香草农作物生长阶段 [textures/block/](../src/main/resources/assets/coffeework/textures/block)（8 张：`vanilla_stage_1~8.png`，参考原版 1.14+ 小麦 `wheat_stage0~7` 生长节奏与透气枝叶风格重绘）。
+  - 放置型蛋糕方块 [textures/block/](../src/main/resources/assets/coffeework/textures/block)（92 / 92 张已全部升级：9 种海绵蛋糕 + 6 种淋面装饰蛋糕 + 4 种慕斯蛋糕 + `cake_cheese` / `cake_redvelvet` / `cake_schwarzwald` / `tiramisu`，由 [scripts/jappa_cake_block_upgrader.py](../scripts/jappa_cake_block_upgrader.py) 基于原版 1.20.1 `cake_*.png` 结构与各口味 JAPPA 色板生成）。
 
 ---
 
