@@ -8,11 +8,14 @@
 
 当前 [src/main/resources/assets/coffeework/textures/item](../src/main/resources/assets/coffeework/textures/item) 共 297 张物品贴图：
 
-- **已升级（206 张）**：
+- **已升级（228 张）**：
   - `berry`（23 张）与 `lemon`（23 张）：来自手绘 JAPPA 成品包，其中 18 张含金属模具/铁碗贴图已无损重映射至贴近 MC 原版 1.14+ 铁器的微冷中性灰 `PAN_PAL`。
   - 其余口味、无后缀原味及同模板模具/铁碗（147 张）+ 7 个空铁器容器（`iron_bowl`、`cake_model`、`cake_model_square`、`cake_model_plate`、`small_model`、`mixing_bowl`、`mooncake_model`）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
   - 月饼（2 张：`mooncake.png`、`mooncake_raw.png`）与舒芙蕾（4 张：`souffle*.png`，烤碗金属色调已对齐原版铁灰 `PAN_PAL`）：来自手绘 JAPPA 成品包。
-- **尚未升级（91 张）**：包含面包/面团、三明治、糖浆、可颂、棉花糖、咖啡/可可原料、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`advancement_icon.png`、`raw_soda.png`）等。
+  - 粉末类（8 张：`yeast`、`spices` 手绘 + `chocolate_chip`、`cocoa_powder`、`coffee_powder`、`flour`、`ice_slag`、`soda` 由 [scripts/jappa_powder_upgrader.py](../scripts/jappa_powder_upgrader.py) 生成）。
+  - 瓶装糖浆类（7 张：`syrup_brown`、`syrup_chocolate` 手绘 + `syrup_full`、`syrup_vanilla`、`syrup_fruit`、`syrup_mint`、`syrup_empty` 由 [scripts/jappa_syrup_upgrader.py](../scripts/jappa_syrup_upgrader.py) 生成）。
+  - 板类（7 张：`plate_dough` 手绘 + `plate_dough_pastry`、`plate_dough_ginger`、`plate_ginger`、`plate_pastry_raw`、`plate_pastry`、`plate_iron` 由 [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 生成）。
+- **尚未升级（69 张）**：包含面包/面团、三明治、可颂、棉花糖、咖啡/可可豆原料、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`advancement_icon.png`、`raw_soda.png`）等。
 
 ---
 
@@ -76,6 +79,10 @@
 | `cake_schwarzwald_slices.png`、`cake_coffee_slices.png`、`cake_harvest_slices.png`、`cake_cheese_slices.png` | 顶面非白色，且原图切面不含白/淡紫色奶油夹心层。 | 顶面明度 `v <= 0.78` 时不再硬编码淡紫白夹心，改用蛋糕体同色系浅层高光过渡。 |
 | `brownie_raw.png`、`brownie_model.png` | 方形模具内的面糊与成品高度比普通 `jiggy_cake_*` 低 1–2 行（`brownie_raw` 棕色面糊位于 `y=8..9`，`brownie_model` 位于 `y=6..8`）；默认采样会采到灰铁盘内壁导致变灰。 | 使用专用的 `upgrade_brownie_raw` / `upgrade_brownie_model` 下移采样区间。 |
 | `tiramisu_model.png` | 原图在深棕顶层下方有一条 1px 浅黄色海绵底，当前 `upgrade_model` 仅生成单色顶层（已保持深棕可可色，与 `tiramisu_raw.png` 一致）。 | 如需更忠实还原原图，后续可为 `tiramisu_model.png` 单独保留底部浅黄夹层。 |
+| `flour.png`、`ice_slag.png`、`soda.png` | 同属浅色粉末堆，但原版分别呈纯白（面粉）、青冰蓝（冰渣）和微冷蓝灰（小苏打）；若按通用无彩色规则一律偏蓝会互相撞色。 | [scripts/jappa_powder_upgrader.py](../scripts/jappa_powder_upgrader.py) 对纯白改用柔和中性灰阴影，对 `165°–230°` 淡冷色粉末保留原色相与高明度。 |
+| `syrup_empty.png` | 空玻璃糖浆瓶内部无液体，不能直接采样液体颜色。 | [scripts/jappa_syrup_upgrader.py](../scripts/jappa_syrup_upgrader.py) 自动识别空瓶并沿用同款玻璃/木塞色板生成中空瓶身（保留原反光点）。 |
+| `plate_pastry_raw.png`、`plate_pastry.png` | 与大张的 `plate_dough_pastry` 轮廓不同（`alpha_diff = 50`），原版为裁切后的小号斜角长方形酥皮片。 | [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 自动识别小酥皮片轮廓并切换 `PASTRY_SHEET_TEMPLATE`，避免与 `plate_dough_pastry` 撞图。 |
+| `plate_iron.png` | 虽与 `plate_dough` 共用同轮廓，但材质为硬质铁板而非柔软面皮。 | [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 单独采用 `PAN_PAL` 原版微冷铁灰 + 硬折边轮廓 + 斜向镜面高光带，与铁碗/铁模具质感统一。 |
 
 ### 3.3 命名不规则但共享同一套模板
 
