@@ -8,6 +8,8 @@ coffee_americano_fruit_ice
 coffee_americano_ice
 coffee_americano_nitro_fruit_ice
 coffee_americano_nitro_ice
+coffee_black_tea
+coffee_black_tea_ice
 coffee_cappuccino
 coffee_cappuccino_ice
 coffee_coldbrew
@@ -26,6 +28,8 @@ coffee_coldbrew_latte_mint
 coffee_coldbrew_latte_mint_ice
 coffee_coldbrew_latte_vanilla
 coffee_coldbrew_latte_vanilla_ice
+coffee_green_tea
+coffee_green_tea_ice
 coffee_instant
 coffee_instant_cup
 coffee_latte
@@ -44,6 +48,10 @@ coffee_latte_vanilla
 coffee_latte_vanilla_ice
 coffee_macchiato
 coffee_macchiato_ice
+coffee_mandarin_drink
+coffee_mandarin_drink_ice
+coffee_milk_tea
+coffee_milk_tea_ice
 coffee_mochaccino
 coffee_mochaccino_ice
 espresso
