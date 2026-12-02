@@ -84,6 +84,35 @@ PLATE_IRON_TEMPLATE = [
     "................",
 ]
 
+CLOTH_PAL = {
+    'h': (0xdb, 0xc1, 0x88, 255),  # lit hemp thread
+    'l': (0xc7, 0xa9, 0x6c, 255),  # light burlap fiber
+    'b': (0xb3, 0x91, 0x54, 255),  # burlap midtone
+    'w': (0x9c, 0x79, 0x40, 255),  # woven cross-thread groove
+    'm': (0x87, 0x64, 0x31, 255),  # shaded cloth fold
+    'o': (0x75, 0x53, 0x26, 255),  # lit hem outline
+    'O': (0x54, 0x39, 0x18, 255),  # shaded hem outline
+}
+
+BAG_CLOTH_TEMPLATE = [
+    "................",
+    "................",
+    "....ooo.........",
+    "....ohloooo.....",
+    "....ohblwbloooo.",
+    "...ohlblwblhblo.",
+    "...olwbwblbwlbO.",
+    "...ohblbwbwbmO..",
+    "...olwblwbwbmO..",
+    "..ohblwbwblbmO..",
+    "..olwbwblbwmmO..",
+    "..olblwbwmmmO...",
+    "..OOObwbmwmwO...",
+    ".....OOOOmmwO...",
+    ".........OOO....",
+    "................",
+]
+
 def clamp(x, lo=0.0, hi=1.0):
     return max(lo, min(hi, x))
 
@@ -135,6 +164,14 @@ def upgrade_plate_iron():
                 im.putpixel((x, y), IRON_PAL[ch])
     return im
 
+def upgrade_bag_cloth():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(BAG_CLOTH_TEMPLATE):
+        for x, ch in enumerate(row):
+            if ch != '.':
+                im.putpixel((x, y), CLOTH_PAL[ch])
+    return im
+
 def upgrade_pastry_sheet(old_im):
     base = sample_median(old_im, [(x, y) for y in range(5, 11) for x in range(5, 11)])
     pal = {
@@ -157,6 +194,8 @@ def upgrade_dough(old_im, filename=""):
     stem = os.path.splitext(os.path.basename(filename))[0].lower()
     if stem == "plate_iron":
         return upgrade_plate_iron()
+    if stem == "bag_cloth":
+        return upgrade_bag_cloth()
     # Auto-detect compact pastry sheet silhouette (plate_pastry / plate_pastry_raw)
     opaque = {(x, y) for y in range(16) for x in range(16) if old_im.getpixel((x, y))[3] >= 128}
     pastry_mask = {(x, y) for y, r in enumerate(PASTRY_SHEET_TEMPLATE) for x, ch in enumerate(r) if ch != '.'}

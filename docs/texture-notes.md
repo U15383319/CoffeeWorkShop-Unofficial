@@ -6,16 +6,16 @@
 
 ## 1. JAPPA 贴图升级进度概览
 
-当前 [src/main/resources/assets/coffeework/textures/item](../src/main/resources/assets/coffeework/textures/item) 共 297 张物品贴图：
+当前 [src/main/resources/assets/coffeework/textures/item](../src/main/resources/assets/coffeework/textures/item) 共 296 张物品贴图：
 
-- **已升级（228 张）**：
+- **已升级（230 张）**：
   - `berry`（23 张）与 `lemon`（23 张）：来自手绘 JAPPA 成品包，其中 18 张含金属模具/铁碗贴图已无损重映射至贴近 MC 原版 1.14+ 铁器的微冷中性灰 `PAN_PAL`。
-  - 其余口味、无后缀原味及同模板模具/铁碗（147 张）+ 7 个空铁器容器（`iron_bowl`、`cake_model`、`cake_model_square`、`cake_model_plate`、`small_model`、`mixing_bowl`、`mooncake_model`）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
+  - 其余口味、无后缀原味、同模板模具/铁碗及卡仕达酱（148 张，含 `custard.png`）+ 7 个空铁器容器（`iron_bowl`、`cake_model`、`cake_model_square`、`cake_model_plate`、`small_model`、`mixing_bowl`、`mooncake_model`）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
   - 月饼（2 张：`mooncake.png`、`mooncake_raw.png`）与舒芙蕾（4 张：`souffle*.png`，烤碗金属色调已对齐原版铁灰 `PAN_PAL`）：来自手绘 JAPPA 成品包。
   - 粉末类（8 张：`yeast`、`spices` 手绘 + `chocolate_chip`、`cocoa_powder`、`coffee_powder`、`flour`、`ice_slag`、`soda` 由 [scripts/jappa_powder_upgrader.py](../scripts/jappa_powder_upgrader.py) 生成）。
   - 瓶装糖浆类（7 张：`syrup_brown`、`syrup_chocolate` 手绘 + `syrup_full`、`syrup_vanilla`、`syrup_fruit`、`syrup_mint`、`syrup_empty` 由 [scripts/jappa_syrup_upgrader.py](../scripts/jappa_syrup_upgrader.py) 生成）。
-  - 板类（7 张：`plate_dough` 手绘 + `plate_dough_pastry`、`plate_dough_ginger`、`plate_ginger`、`plate_pastry_raw`、`plate_pastry`、`plate_iron` 由 [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 生成）。
-- **尚未升级（69 张）**：包含面包/面团、三明治、可颂、棉花糖、咖啡/可可豆原料、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`advancement_icon.png`、`raw_soda.png`）等。
+  - 板类与麻布（8 张：`plate_dough` 手绘 + `plate_dough_pastry`、`plate_dough_ginger`、`plate_ginger`、`plate_pastry_raw`、`plate_pastry`、`plate_iron`、`bag_cloth` 由 [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 生成）。
+- **尚未升级（66 张）**：包含面包/面团、三明治、可颂、棉花糖、咖啡/可可豆原料、奶泡/黄油/奶酪、提拉米苏成品、布朗尼成品、唱片以及移植版新增贴图（`raw_soda.png`）等。
 
 ---
 

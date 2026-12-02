@@ -1088,11 +1088,11 @@ MOUSSE_MUFFIN_UPGRADERS = {
 # --- Extra Dessert & Ingredient Upgraders (5) ---
 def upgrade_cream(old_im):
     base = median_rgb(old_im, [(x, y) for y in range(4, 9) for x in range(3, 12)])
-    _, _, bv = rgb_to_hsv_deg(*base)
-    # Dark creams (chocolate, coffee): preserve rich dark hue/value instead of forcing pastel v=0.90
-    if bv < 0.65:
+    _, bs, bv = rgb_to_hsv_deg(*base)
+    # Dark creams (chocolate, coffee) and rich saturated custards: preserve full base color instead of washing to pastel
+    if bv < 0.65 or bs >= 0.45:
         pal = {
-            'W': make_jappa_color(base, +0.24, -0.20),
+            'W': make_jappa_color(base, +0.24, -0.22),
             'h': make_jappa_color(base, +0.14, -0.10),
             'l': make_jappa_color(base, +0.04, -0.02),
             'b': make_jappa_color(base, -0.08, +0.06),
@@ -1263,6 +1263,7 @@ SPECIAL_TARGETS = {
     "brownie_model.png":           upgrade_brownie_model,
     "tiramisu_raw.png":            upgrade_raw,
     "tiramisu_model.png":          upgrade_model,
+    "custard.png":                 upgrade_cream,
     # Empty iron molds & bowls aligned with PAN_PAL
     "iron_bowl.png":               upgrade_empty_container("iron_bowl"),
     "cake_model.png":              upgrade_empty_container("cake_model"),

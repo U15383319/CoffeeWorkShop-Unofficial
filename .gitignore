@@ -26,3 +26,7 @@ forge*changelog.txt
 
 # Local agent instructions
 /AGENTS.md
+
+# Python cache
+__pycache__/
+*.pyc
