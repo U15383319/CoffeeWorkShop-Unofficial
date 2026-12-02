@@ -8,7 +8,7 @@
 
 当前 [src/main/resources/assets/coffeework/textures/item](../src/main/resources/assets/coffeework/textures/item) 共 297 张物品贴图：
 
-- **已升级（275 张）**：
+- **已升级（280 张）**：
   - `berry`（23 张）与 `lemon`（23 张）：来自手绘 JAPPA 成品包，其中 18 张含金属模具/铁碗贴图已无损重映射至贴近 MC 原版 1.14+ 铁器的微冷中性灰 `PAN_PAL`。
   - 其余口味、无后缀原味、同模板模具/铁碗及卡仕达酱（148 张，含 `custard.png`）+ 7 个空铁器容器（`iron_bowl`、`cake_model`、`cake_model_square`、`cake_model_plate`、`small_model`、`mixing_bowl`、`mooncake_model`）：由 [scripts/jappa_cake_upgrader.py](../scripts/jappa_cake_upgrader.py) 自动生成。
   - 月饼（2 张：`mooncake.png`、`mooncake_raw.png`）与舒芙蕾（4 张：`souffle*.png`，烤碗金属色调已对齐原版铁灰 `PAN_PAL`）：来自手绘 JAPPA 成品包。
@@ -17,8 +17,11 @@
   - 板类与麻布（8 张：`plate_dough` 手绘 + `plate_dough_pastry`、`plate_dough_ginger`、`plate_ginger`、`plate_pastry_raw`、`plate_pastry`、`plate_iron`、`bag_cloth` 由 [scripts/jappa_dough_upgrader.py](../scripts/jappa_dough_upgrader.py) 生成）。
   - 植物与豆/种子类（10 张：`blueberry`、`blueberry_bush`、`coffee_tree`、`cocoa_bean`、`coffee_bean`、`coffee_bean_light`、`coffee_bean_raw`、`coffee_seeds`、`vanilla_seeds`、`vanilla`；其中 `seed_coffee.png` 已重命名为 `coffee_seeds.png`，`blueberry_bush` 与 `coffee_tree` 已加浓蓝莓/咖啡果点）。
   - 面包与烘焙点心类（25 张：`dough_bagel`/`bagel`、`dough_baguette`/`baguette`、`dough_bread_round`/`bread_round`、`dough_bread`、`dough_toast`（铁吐司模已对齐原版铁灰 `PAN_PAL`）/`toast`、`dough`、`dough_cookie`、`dough_ginger`、`dough_pastry`、`ginger_bread`、`ginger_bread_man_raw`/`ginger_bread_man`、`puff_raw`/`puff`、`hardtack_raw`/`hardtack`、`marshmallow`/`marshmallow_chocolate`/`marshmallow_roast`、`mille_feuille`、`coffee_instant_stick`）。
-  - 三明治与独立单品（10 张：7 张 `sandwich_*`、`tiramisu`、`brownie`、`gelatin`）。
-- **尚未升级（22 张）**：`croissant*`（4 张）、`cookie_black*`/`cookie_oreo`（3 张）、`butter`、`caramel`、`caramel_apple`、`cheese`、`chocolate_bar`、`cocoa_batter`、`coldbrew_bottle`、`d_bar`、`milk_foam`、`record_blank`、`record_cw`、`smore`，以及未引用旧图（`coffee_powder_light`、`dirty_pastry_bun`）与移植新增的 `raw_soda.png`。
+  - 三明治与独立单品（15 张：7 张 `sandwich_*`、`tiramisu`、`brownie`、`gelatin`，以及参考原版 JAPPA 贴图重绘的 `butter`、`milk_foam`、`record_blank`、`record_cw`、`coldbrew_bottle`）。
+- **无需升级 / 已达标（2 张）**：`cocoa_batter.png`（可可膏）、`raw_soda.png`（粗碳酸氢钠，移植新增，已为原版 1.17+ 粗矿风格）。
+- **尚未升级（15 张，其中 13 张为实际使用物品）**：`croissant*`（4 张）、`cookie_black*`/`cookie_oreo`（3 张）、`caramel`、`caramel_apple`、`cheese`、`chocolate_bar`、`d_bar`、`smore`，以及未注册的旧残留图（`coffee_powder_light`、`dirty_pastry_bun`）。
+- **其他目录已升级**：
+  - 状态效果图标 [textures/mob_effect/](../src/main/resources/assets/coffeework/textures/mob_effect)（3 / 3 张已全部升级：`golden_heart.png`、`relax.png`、`caffeine.png`）。
 
 ---
 
