@@ -53,6 +53,6 @@
 
 ## 📜 Credits & Licensing
 
-- **Original Mod**: [Coffee Workshop](https://www.curseforge.com/minecraft/mc-mods/coffee-workshop) ([GitHub](https://github.com/0999312/CoffeeWorkshop)) by **langball** (original metadata credits: *MCMOD Modding Group — Syameimaru_Zheng, Limuliya.Izefia.lillian*).
+- **Original Mod**: [Coffee Workshop](https://www.curseforge.com/minecraft/mc-mods/coffee-workshop) ([GitHub](https://github.com/0999312/CoffeeWorkshop)) by **langball** (based on **v1.2.8.1** for Minecraft 1.12.2; original metadata credits: *MCMOD Modding Group — Syameimaru_Zheng, Limuliya.Izefia.lillian*).
 - **1.20.1 Port & Remaster**: **Gvxwsur** ([Source & Issue Tracker](https://github.com/U15383319/CoffeeWorkShop-Unofficial)).
 - **License**: This unofficial port is licensed under **LGPL-3.0-or-later** (`LICENSE.txt`). Original Coffee Workshop code and assets are retained under their original **MIT License** as declared on the original CurseForge release page (see `THIRD_PARTY_NOTICES.txt`).
