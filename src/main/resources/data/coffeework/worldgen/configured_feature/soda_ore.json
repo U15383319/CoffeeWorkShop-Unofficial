@@ -12,6 +12,15 @@
         "state": {
           "Name": "coffeework:soda_ore"
         }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "minecraft:deepslate_ore_replaceables"
+        },
+        "state": {
+          "Name": "coffeework:deepslate_soda_ore"
+        }
       }
     ]
   }

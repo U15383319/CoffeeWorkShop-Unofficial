@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "coffeework:soda_ore"
+    "coffeework:soda_ore",
+    "coffeework:deepslate_soda_ore"
   ]
 }

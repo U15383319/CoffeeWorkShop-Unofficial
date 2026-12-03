@@ -423,6 +423,7 @@ small_model
 smore
 soda
 soda_ore
+deepslate_soda_ore
 souffle
 souffle_chocolate
 souffle_chocolate_raw

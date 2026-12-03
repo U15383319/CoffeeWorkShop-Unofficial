@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "coffeework:soda_ore",
+    "coffeework:deepslate_soda_ore",
     "coffeework:grinder_off",
     "coffeework:coffeemachine_off",
     "coffeework:icecreammachine_off",

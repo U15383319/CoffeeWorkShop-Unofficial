@@ -83,6 +83,10 @@ public final class ModBlocks {
             return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.STONE);
         }
+        if (id.equals("deepslate_soda_ore")) {
+            return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE);
+        }
         return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion();
     }
 }
