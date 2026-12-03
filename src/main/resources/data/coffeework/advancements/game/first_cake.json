@@ -7,7 +7,15 @@
         "items": [
           {
             "items": [
-              "coffeework:cake_sponge"
+              "coffeework:cake_sponge",
+              "coffeework:cake_sponge_berry",
+              "coffeework:cake_sponge_carrot",
+              "coffeework:cake_sponge_chocolate",
+              "coffeework:cake_sponge_coffee",
+              "coffeework:cake_sponge_lemon",
+              "coffeework:cake_sponge_pumpkin",
+              "coffeework:cake_sponge_redvelvet",
+              "coffeework:cake_sponge_tea"
             ]
           }
         ]
@@ -25,8 +33,8 @@
       "translate": "advancement.coffeework.first_cake.desc"
     },
     "frame": "task",
-    "show_toast": false,
-    "announce_to_chat": false,
+    "show_toast": true,
+    "announce_to_chat": true,
     "hidden": false
   },
   "requirements": [

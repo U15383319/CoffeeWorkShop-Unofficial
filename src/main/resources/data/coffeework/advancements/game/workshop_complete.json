@@ -1,7 +1,7 @@
 {
-  "parent": "coffeework:game/grinder",
+  "parent": "coffeework:game/root",
   "criteria": {
-    "six_machines": {
+    "grinder": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -9,27 +9,62 @@
             "items": [
               "coffeework:grinder_off"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "coffee_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:coffeemachine_off"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:roller_off"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "clay_oven": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:oven_off"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "icecream_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:icecreammachine_off"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "cold_brew_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:coldbrew_pot"
@@ -50,13 +85,28 @@
       "translate": "advancement.coffeework.workshop_complete.desc"
     },
     "frame": "goal",
-    "show_toast": false,
-    "announce_to_chat": false,
+    "show_toast": true,
+    "announce_to_chat": true,
     "hidden": false
   },
   "requirements": [
     [
-      "six_machines"
+      "grinder"
+    ],
+    [
+      "coffee_machine"
+    ],
+    [
+      "roller"
+    ],
+    [
+      "clay_oven"
+    ],
+    [
+      "icecream_machine"
+    ],
+    [
+      "cold_brew_pot"
     ]
   ]
 }

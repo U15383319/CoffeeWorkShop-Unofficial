@@ -1,7 +1,7 @@
 {
   "parent": "coffeework:game/bag",
   "criteria": {
-    "all_double_bags": {
+    "coffee_raw": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -9,32 +9,74 @@
             "items": [
               "coffeework:double_bag_coffee_raw"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:double_bag_coffee"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "coffee_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:double_bag_coffee_powder"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "cocoa": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:double_bag_cocoa"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "cocoa_powder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:double_bag_cocoa_powder"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "flour": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:double_bag_flour"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "sugar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:double_bag_sugar"
@@ -55,13 +97,31 @@
       "translate": "advancement.coffeework.bag_monster.desc"
     },
     "frame": "goal",
-    "show_toast": false,
-    "announce_to_chat": false,
+    "show_toast": true,
+    "announce_to_chat": true,
     "hidden": false
   },
   "requirements": [
     [
-      "all_double_bags"
+      "coffee_raw"
+    ],
+    [
+      "coffee"
+    ],
+    [
+      "coffee_powder"
+    ],
+    [
+      "cocoa"
+    ],
+    [
+      "cocoa_powder"
+    ],
+    [
+      "flour"
+    ],
+    [
+      "sugar"
     ]
   ]
 }

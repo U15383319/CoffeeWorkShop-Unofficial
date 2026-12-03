@@ -1,37 +1,23 @@
 {
   "parent": "coffeework:game/clay_oven",
   "criteria": {
-    "croissant": {
+    "first_bake": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": [
-              "coffeework:croissant"
-            ]
-          }
-        ]
-      }
-    },
-    "baguette": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "coffeework:baguette"
-            ]
-          }
-        ]
-      }
-    },
-    "muffin": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "coffeework:muffin"
+              "coffeework:croissant",
+              "coffeework:croissant_chocolate",
+              "coffeework:baguette",
+              "coffeework:bagel",
+              "coffeework:bread_round",
+              "coffeework:toast",
+              "coffeework:muffin",
+              "coffeework:puff",
+              "coffeework:hardtack",
+              "coffeework:ginger_bread",
+              "coffeework:ginger_bread_man"
             ]
           }
         ]
@@ -49,15 +35,13 @@
       "translate": "advancement.coffeework.first_bake.desc"
     },
     "frame": "task",
-    "show_toast": false,
-    "announce_to_chat": false,
+    "show_toast": true,
+    "announce_to_chat": true,
     "hidden": false
   },
   "requirements": [
     [
-      "croissant",
-      "baguette",
-      "muffin"
+      "first_bake"
     ]
   ]
 }

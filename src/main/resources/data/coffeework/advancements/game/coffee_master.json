@@ -1,7 +1,7 @@
 {
   "parent": "coffeework:game/coffee_milk",
   "criteria": {
-    "five_classics": {
+    "americano": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -9,22 +9,50 @@
             "items": [
               "coffeework:coffee_americano"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "latte": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:coffee_latte"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "cappuccino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:coffee_cappuccino"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "macchiato": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:coffee_macchiato"
             ]
-          },
+          }
+        ]
+      }
+    },
+    "mochaccino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
           {
             "items": [
               "coffeework:coffee_mochaccino"
@@ -45,13 +73,25 @@
       "translate": "advancement.coffeework.coffee_master.desc"
     },
     "frame": "goal",
-    "show_toast": false,
-    "announce_to_chat": false,
+    "show_toast": true,
+    "announce_to_chat": true,
     "hidden": false
   },
   "requirements": [
     [
-      "five_classics"
+      "americano"
+    ],
+    [
+      "latte"
+    ],
+    [
+      "cappuccino"
+    ],
+    [
+      "macchiato"
+    ],
+    [
+      "mochaccino"
     ]
   ]
 }
