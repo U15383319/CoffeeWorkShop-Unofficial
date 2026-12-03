@@ -9,6 +9,11 @@ The original code and assets are licensed under the MIT License, as stated
 on the original mod's CurseForge release page. This notice preserves that
 license and attribution for the original work included in this port.
 
+Note on bundled music disc audio:
+The three `.ogg` music disc tracks under `assets/coffeework/sounds/records/`
+(credited in the original mod metadata to 沁墨蓝汐 / Lanxi) are inherited
+unchanged from the original Coffee Workshop release assets.
+
 MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

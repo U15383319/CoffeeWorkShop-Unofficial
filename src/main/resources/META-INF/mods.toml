@@ -11,7 +11,7 @@ loaderVersion="${loader_version_range}" #mandatory This is typically bumped ever
 # Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.
 license="${mod_license}"
 # A URL to refer people to when problems occur with this mod
-issueTrackerURL="https://github.com/0999312/CoffeeWorkshop/issues"
+issueTrackerURL="https://github.com/U15383319/CoffeeWorkShop-Unofficial/issues"
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]] #mandatory
 # The modid of the mod
@@ -23,11 +23,11 @@ displayName="${mod_name}" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification https://docs.minecraftforge.net/en/latest/misc/updatechecker/
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional
 # A URL for the "homepage" for this mod, displayed in the mod UI
-displayURL="https://github.com/0999312/CoffeeWorkshop"
+displayURL="https://github.com/U15383319/CoffeeWorkShop-Unofficial"
 # A file name (in the root of the mod JAR) containing a logo for display
 logoFile="logo.png"
 # A text field displayed in the mod UI
-credits="Original mod and assets by langball. Ported from the Forge 1.12.2 source."
+credits="Original mod and assets by langball (MCMOD Modding Group: Syameimaru_Zheng, Limuliya.Izefia.lillian). Ported to Forge 1.20.1 and visually remastered by Gvxwsur."
 # A text field displayed in the mod UI
 authors="${mod_authors}" #optional
 # Display Test controls the display for your mod in the server connection screen

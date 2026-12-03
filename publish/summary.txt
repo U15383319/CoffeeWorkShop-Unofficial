@@ -1,0 +1,1 @@
+An unofficial Forge 1.20.1 port & JAPPA texture overhaul of Coffee Workshop — featuring 50+ coffee & café drinks, 140+ pastries & cakes, baking machines, crops, and broad mod integrations.

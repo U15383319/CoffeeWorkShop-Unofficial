@@ -1,4 +1,4 @@
-Coffee Workshop Unofficial
+Coffee Workshop: Rebrewed
 SPDX-License-Identifier: LGPL-3.0-or-later
 
 This project is free software: you can redistribute it and/or modify it
