@@ -1,0 +1,20 @@
+{
+  "name": "Effects & Placeable Cakes",
+  "category": "coffeework:drinks_food",
+  "icon": "coffeework:tiramisu",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "coffeework:coffee_americano,coffeework:coffee_cappuccino",
+      "title": "Caffeine & Drink Buffs",
+      "text": "Coffee grants Speed, Haste, and Caffeine—while caffeinated, you cannot sleep in beds, and extreme overconsumption causes damage. Certain pastries and iced drinks also grant Relax or Golden Heart, which clears harmful effects."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "coffeework:tiramisu,coffeework:cake_redvelvet,coffeework:mousse_berry",
+      "title": "Placeable Cakes",
+      "text": "Whole sponge cakes, decorated cakes, mousse cakes, and tiramisu can be placed in the world and eaten slice by slice just like vanilla cake, making them great café display pieces."
+    }
+  ]
+}

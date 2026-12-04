@@ -1,6 +1,6 @@
 {
-  "name": "饮品与摆盘",
-  "description": "咖啡份数和可重复使用的餐具。",
+  "name": "饮品、甜点与效果",
+  "description": "饮品份数、餐桌摆盘、状态效果与放置型蛋糕。",
   "icon": "coffeework:coffee_latte",
   "sortnum": 2
 }

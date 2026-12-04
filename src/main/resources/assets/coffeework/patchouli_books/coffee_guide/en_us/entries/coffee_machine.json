@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:coffeemachine_off",
-      "text": "The coffee machine brews espresso and prepares milk foam."
+      "text": "The Coffee Machine extracts espresso from coffee powder and steams milk into milk foam."
     },
     {
       "type": "patchouli:text",
-      "text": "This machine does not consume solid fuel. Insert a supported ingredient in the input slot and collect the prepared component from the output."
+      "text": "No fuel is required. Insert a supported ingredient into the input slot and collect the finished espresso or foam from the output."
     }
   ]
 }

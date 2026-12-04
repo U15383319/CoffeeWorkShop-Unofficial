@@ -1,6 +1,6 @@
 {
-  "name": "Drinks and Serving",
-  "description": "Coffee servings and reusable tableware.",
+  "name": "Drinks, Cakes & Effects",
+  "description": "Servings, table plating, status effects, and placeable cakes.",
   "icon": "coffeework:coffee_latte",
   "sortnum": 2
 }

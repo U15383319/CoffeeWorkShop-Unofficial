@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:coffeemachine_off",
-      "text": "咖啡机用于冲煮浓缩咖啡和制作奶泡。"
+      "text": "咖啡机用于将咖啡粉萃取为浓缩咖啡，也可将牛奶打发成奶泡。"
     },
     {
       "type": "patchouli:text",
-      "text": "该机器不消耗固体燃料。把支持的原料放入输入槽，即可从输出槽取得加工后的饮品组件。"
+      "text": "咖啡机无需燃料。把支持的原料放入输入槽，片刻后即可从输出槽取出成品。"
     }
   ]
 }

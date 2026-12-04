@@ -7,18 +7,18 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:empty_coldbrew_pot",
-      "text": "First craft an empty cold brew pot from four iron plates and three glass panes."
+      "text": "First craft an empty Cold Brew Pot using four iron plates and three glass panes."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:coldbrew_pot",
-      "text": "Load the empty pot with four portions of coffee powder and a water bucket, then place the prepared pot in the world."
+      "text": "Combine the empty pot with four coffee powder and a water bucket, then place the filled pot in the world to steep."
     },
     {
       "type": "patchouli:spotlight",
       "item": "coffeework:coldbrew_bottle",
-      "title": "Steeping and Bottling",
-      "text": "The placed pot advances through seven cold-brew stages. When the coffee appears in the pot, use a glass bottle on it to collect one cold brew bottle."
+      "title": "Steeping & Bottling",
+      "text": "A placed pot slowly advances through seven brewing stages. Once finished, right-click the pot with a glass bottle to collect a Cold Brew Bottle."
     }
   ]
 }

@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:oven_off",
-      "text": "The Clay Oven bakes breads, cookies, muffins, mooncakes and pastries."
+      "text": "The Clay Oven bakes breads, cookies, muffins, mooncakes, soufflés, cakes, and pastries."
     },
     {
       "type": "patchouli:text",
-      "text": "Insert shaped dough or a prepared model in the input slot and furnace fuel below it. Many containers and moulds are returned after processing or crafting."
+      "text": "Place shaped dough or a filled baking mold in the input slot with furnace fuel below. Most bowls and baking molds are returned once unmolded or crafted."
     }
   ]
 }

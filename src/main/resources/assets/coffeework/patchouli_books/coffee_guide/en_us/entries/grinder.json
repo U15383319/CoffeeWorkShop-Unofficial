@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:grinder_off",
-      "text": "The Thermal Grinder processes beans, cocoa, grain, chocolate and soda materials."
+      "text": "The Thermal Grinder mills coffee seeds, roasted coffee beans, cocoa, wheat, chocolate, as well as sodium bicarbonate ore and raw soda."
     },
     {
       "type": "patchouli:text",
-      "text": "Place the material in the upper input slot and furnace fuel in the lower slot. The result appears on the right."
+      "text": "Place ingredients in the upper input slot and ordinary furnace fuel in the lower slot; collect the milled powder on the right."
     }
   ]
 }

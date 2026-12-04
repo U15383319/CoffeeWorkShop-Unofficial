@@ -1,18 +1,24 @@
 {
-  "name": "Crops and Ingredients",
+  "name": "Crops & Ores",
   "category": "coffeework:basics",
   "icon": "coffeework:vanilla_seeds",
   "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Coffee trees, blueberry bushes, and vanilla are cultivated plants. Cocoa, milk, sugar, fruit and wheat become the foundations of syrups, cream, dough, chocolate and desserts."
+      "text": "Coffee trees, blueberry bushes, and vanilla are the workshop’s core crops. Combined with cocoa, milk, sugar, fruit, and wheat, they form the base of syrups, creams, doughs, chocolate, and pastries."
     },
     {
       "type": "patchouli:spotlight",
       "item": "coffeework:coffee_seeds,coffeework:blueberry_bush,coffeework:vanilla_seeds",
       "title": "Cultivated Crops",
-      "text": "Coffee trees and blueberry bushes grow on dirt, grass blocks, or farmland; vanilla seeds require farmland. Mature coffee and blueberry plants can be harvested without breaking them, and bone meal accelerates growth."
+      "text": "Coffee trees and blueberry bushes generate in the wild, grow on dirt, grass, or farmland, and can be right-click harvested when mature. Vanilla seeds are craftable and require farmland. Bone meal works on all three."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "coffeework:soda_ore,coffeework:deepslate_soda_ore,coffeework:raw_soda",
+      "title": "Sodium Bicarbonate Ore",
+      "text": "Sodium Bicarbonate Ore spawns across stone layers, with a rarer deepslate variant near upper deepslate. Mine it with a stone pickaxe or better for Raw Sodium Bicarbonate (affected by Fortune), then mill it into baking soda."
     }
   ]
 }

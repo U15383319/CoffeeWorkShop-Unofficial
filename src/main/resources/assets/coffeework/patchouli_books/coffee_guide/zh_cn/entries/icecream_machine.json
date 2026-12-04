@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:icecreammachine_off",
-      "text": "将奶油混合物冷冻成七种口味的冰淇淋。"
+      "text": "冰淇淋机可将鲜奶油、牛奶或各口味调制奶油冷冻成七种口味的冰淇淋。"
     },
     {
       "type": "patchouli:text",
-      "text": "燃料槽可放雪球、冰、浮冰或蓝冰；密度更高的冰能够让机器持续工作更久。"
+      "text": "下方冷源槽可放入雪球、冰、浮冰或蓝冰；越致密的冰块可持续制冷更长时间。"
     }
   ]
 }

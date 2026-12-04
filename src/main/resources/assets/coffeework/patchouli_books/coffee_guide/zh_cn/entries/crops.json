@@ -1,18 +1,24 @@
 {
-  "name": "作物与原料",
+  "name": "作物与矿石",
   "category": "coffeework:basics",
   "icon": "coffeework:vanilla_seeds",
   "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "咖啡树、蓝莓丛和香草都是可栽培植物。可可、牛奶、糖、水果和小麦则是糖浆、奶油、面团、巧克力及各种甜点的基础。"
+      "text": "咖啡树、蓝莓丛和香草是工坊的核心作物；搭配可可、牛奶、糖、水果和小麦，可以制作糖浆、奶油、面团、巧克力与各类甜点。"
     },
     {
       "type": "patchouli:spotlight",
       "item": "coffeework:coffee_seeds,coffeework:blueberry_bush,coffeework:vanilla_seeds",
       "title": "栽培作物",
-      "text": "咖啡树和蓝莓丛可种在泥土、草方块或耕地上；香草种子必须种在耕地上。成熟的咖啡树与蓝莓丛可直接收获而不破坏植株，骨粉可以加速生长。"
+      "text": "咖啡树与蓝莓丛在野外自然生成，可种在泥土、草方块或耕地上，成熟后可直接右击采收；香草种子可通过工作台合成，需种在耕地上。三者均可用骨粉催熟。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "coffeework:soda_ore,coffeework:deepslate_soda_ore,coffeework:raw_soda",
+      "title": "碳酸氢钠矿石",
+      "text": "碳酸氢钠矿主要生成在石头层（并在深板岩上层稀有出现深板岩变种），需用石镐及以上挖掘，掉落受时运加成的粗碳酸氢钠。送入火力研磨器即可磨出烘焙与苏打水所需的碳酸氢钠粉。"
     }
   ]
 }

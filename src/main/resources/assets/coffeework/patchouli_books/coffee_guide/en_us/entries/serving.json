@@ -1,18 +1,18 @@
 {
-  "name": "Drinks and Servings",
+  "name": "Drinks & Table Service",
   "category": "coffeework:drinks_food",
   "icon": "coffeework:coffee_latte",
-  "sortnum": 1,
+  "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Most coffee drinks hold three servings. Americanos and cocoa hold four, while espresso is a single serving. The durability-style bar shows how much remains."
+      "text": "Most coffee drinks hold three servings, Americanos and cocoa hold four, and espresso is a single shot. A bar at the bottom of the item shows remaining servings, and finishing a drink returns the empty cup."
     },
     {
       "type": "patchouli:spotlight",
       "item": "coffeework:plate",
-      "title": "Table Service",
-      "text": "Use a fresh drink on an empty plate to display it. Interact with the served drink to pick it up again, leaving the reusable plate behind."
+      "title": "Table Plating",
+      "text": "Right-click a placed empty plate with a full drink to display it on the table. Right-click again to pick the drink back up while leaving the reusable plate behind."
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "name": "状态效果与放置蛋糕",
+  "category": "coffeework:drinks_food",
+  "icon": "coffeework:tiramisu",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "coffeework:coffee_americano,coffeework:coffee_cappuccino",
+      "title": "咖啡因与饮品效果",
+      "text": "饮用咖啡会提供速度、急迫与「咖啡因」效果；带有咖啡因时无法上床睡觉，过量摄入还会造成反噬伤害。部分甜点与冰饮还可赋予「放松」或清除负面状态的「金心」效果。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "coffeework:tiramisu,coffeework:cake_redvelvet,coffeework:mousse_berry",
+      "title": "放置型蛋糕",
+      "text": "完整的海绵蛋糕、装饰蛋糕、慕斯蛋糕与提拉米苏都可以像原版蛋糕一样放置在世界中，右击逐片享用，同时也是装点咖啡馆柜台的绝佳摆件。"
+    }
+  ]
+}

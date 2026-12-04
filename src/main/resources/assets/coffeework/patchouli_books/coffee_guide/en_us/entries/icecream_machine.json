@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "coffeework:icecreammachine_off",
-      "text": "Freeze cream mixtures into seven ice cream flavours."
+      "text": "The Ice Cream Machine freezes fresh cream, milk, or flavored creams into seven flavors of ice cream."
     },
     {
       "type": "patchouli:text",
-      "text": "Use snowballs, ice, packed ice or blue ice in the fuel slot. Denser ice keeps the machine cold for longer."
+      "text": "Place snowballs, ice, packed ice, or blue ice in the lower cooling slot; denser ice keeps the machine running longer."
     }
   ]
 }
