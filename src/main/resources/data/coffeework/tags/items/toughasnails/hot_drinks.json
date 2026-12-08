@@ -28,6 +28,10 @@
     "coffeework:coffee_green_tea",
     "coffeework:coffee_black_tea",
     "coffeework:coffee_milk_tea",
-    "coffeework:coffee_mandarin_drink"
+    "coffeework:coffee_mandarin_drink",
+    "coffeework:coffee_turkey",
+    "coffeework:cocoa_gingerbread",
+    "coffeework:cocoa_marshmallow",
+    "coffeework:coffee_cheese"
   ]
 }

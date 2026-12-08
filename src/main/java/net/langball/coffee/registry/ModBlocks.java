@@ -1,6 +1,7 @@
 package net.langball.coffee.registry;
 
 import net.langball.coffee.CoffeeWork;
+import net.langball.coffee.block.BarCounterBlock;
 import net.langball.coffee.block.ColdBrewPotBlock;
 import net.langball.coffee.block.DrinkServingBlock;
 import net.langball.coffee.block.FourStageCropBlock;
@@ -68,6 +69,7 @@ public final class ModBlocks {
                             .instabreak().sound(SoundType.CROP));
             case "ferment" -> new ColdBrewPotBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.METAL).noOcclusion().randomTicks());
+            case "bar" -> new BarCounterBlock(barProperties(id));
             default -> new Block(plainProperties(id));
         };
     }
@@ -76,6 +78,15 @@ public final class ModBlocks {
         SoundType sound = id.startsWith("bag_") || id.startsWith("double_bag_") ? SoundType.WOOL : SoundType.STONE;
         float strength = id.endsWith("_plate") || id.equals("plate") ? 0.2F : 1.5F;
         return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(strength).sound(sound).noOcclusion();
+    }
+
+    private static BlockBehaviour.Properties barProperties(String id) {
+        if (id.contains("stone")) {
+            return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F)
+                    .requiresCorrectToolForDrops().sound(SoundType.STONE).noOcclusion();
+        }
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3.0F)
+                .sound(SoundType.WOOD).noOcclusion();
     }
 
     private static BlockBehaviour.Properties plainProperties(String id) {

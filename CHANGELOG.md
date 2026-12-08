@@ -6,6 +6,23 @@ This project is an unofficial Minecraft Forge 1.20.1 port and visual remaster ba
 
 ---
 
+## [1.1.0+forge.1.20.1]
+
+### Added
+- **Turkish Coffee Brewing Line** (standalone open-heat route separate from the Coffee Machine):
+  - Restored **Turkish Coffee Pot** (`turkey_coffee_pot`, craftable from copper ingots and sticks), unheated filled pot (`turkey_coffee_pot_unheated`, filled with coffee powder, spices, sugar, and water), and brewed pot (`turkey_coffee_pot_heated`, cookable in furnaces, smokers, or over campfires).
+  - Restored **Turkish Coffee** (`coffee_turkey`) and its placeable plated block (`coffee_turkey_plate`), returning the empty pot upon pouring and granting bold Speed II, Haste II, Caffeine II, Relax II, and brief Fire Resistance.
+- **Restored Specialty Drinks & Desserts**:
+  - Restored **Gingerbread Cocoa** (`cocoa_gingerbread`), **Marshmallow Cocoa** (`cocoa_marshmallow`), **Cheese Foam Coffee** (`coffee_cheese`), and **Ice Cream Coffee** (`coffee_icecream`), each with handheld cup models, placeable plated blocks, distinctive drink buffs, and Tough As Nails hydration/temperature support.
+  - Restored placeable **Carrot Cake** (`cake_carrot`) with a new JAPPA-style item icon and frosting recipe.
+  - Restored **Dirty Chocolate Bun** (`dirty_pastry_bun`) crafted from a Chocolate Croissant, Chocolate Cream, and Cocoa Powder.
+- **Café Bar Counters**:
+  - Restored **Wooden Café Bar Counter** (`bar_wooden`) and **Stone Café Bar Counter** (`bar_stone`) with automatic straight, outer-corner, and inner-corner connections and full countertop support for machines, cakes, and plated drinks.
+- **Guidebook & Localization**:
+  - Added a **Turkish Coffee Pot** entry and **Café Bar Counters** spotlight page to the bilingual Patchouli guidebook (`en_us` / `zh_cn`), plus full `en_us`, `zh_cn`, and `ja_jp` translations for all restored items and blocks.
+
+---
+
 ## [1.0.0+forge.1.20.1]
 
 ### Added

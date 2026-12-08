@@ -55,3 +55,8 @@ coffee_milk_tea_ice
 coffee_mochaccino
 coffee_mochaccino_ice
 espresso
+coffee_turkey
+cocoa_gingerbread
+cocoa_marshmallow
+coffee_cheese
+coffee_icecream

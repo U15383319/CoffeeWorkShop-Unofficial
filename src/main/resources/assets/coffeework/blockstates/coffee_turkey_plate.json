@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "coffeework:block/coffee_cheese_plate"
+      "model": "coffeework:block/coffee_turkey_plate"
     },
     "facing=south": {
-      "model": "coffeework:block/coffee_cheese_plate",
+      "model": "coffeework:block/coffee_turkey_plate",
       "y": 180
     },
     "facing=west": {
-      "model": "coffeework:block/coffee_cheese_plate",
+      "model": "coffeework:block/coffee_turkey_plate",
       "y": 270
     },
     "facing=east": {
-      "model": "coffeework:block/coffee_cheese_plate",
+      "model": "coffeework:block/coffee_turkey_plate",
       "y": 90
     }
   }

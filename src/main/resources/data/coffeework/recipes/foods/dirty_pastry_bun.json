@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:croissant_chocolate"
+    },
+    {
+      "item": "coffeework:cream_chocolate"
+    },
+    {
+      "item": "coffeework:cocoa_powder"
+    }
+  ],
+  "result": {
+    "item": "coffeework:dirty_pastry_bun",
+    "count": 1
+  }
+}

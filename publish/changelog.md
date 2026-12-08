@@ -1,22 +1,19 @@
-## Coffee Workshop: Rebrewed `1.0.0+forge.1.20.1`
+## Coffee Workshop: Rebrewed `1.1.0+forge.1.20.1`
 
-Initial release of **Coffee Workshop: Rebrewed** for **Minecraft Forge 1.20.1** (based on **Coffee Workshop v1.2.8.1** for 1.12.2 by **langball**).
+Legacy classics return! This update restores curated, distinctive café items and blocks from Coffee Workshop's history without adding redundant machine overlap.
 
-### ✨ Highlights
-- **Complete 1.20.1 Forge Port**: All 5 café machines (**Thermal Grinder**, **Coffee Machine**, **Ice Cream Machine**, **Thermal Roller**, **Clay Oven**), the **Cold Brew Pot**, 50+ beverages, 140+ pastries & foods, 20+ placeable sliceable cakes, 3 crops, and 3 status effects (**Caffeine**, **Relax**, **Golden Heart**), keeping the original `coffeework` mod ID.
-- **Full JAPPA-Style Visual Remaster**: Redesigned all item textures, placed cake blocks, crop growth stages, 3D bush foliage, ores, status effect icons, and mod logo to blend seamlessly with Minecraft 1.20.1.
-- **Modernized Ore Generation**: Added **Raw Sodium Bicarbonate** (with Fortune/Silk Touch support) and rare **Deepslate Sodium Bicarbonate Ore** with a trapezoid Overworld distribution peaking around `Y = 32`.
-- **Polished Advancements & Guidebook**: 25-node advancement tree plus a craftable **Patchouli** guidebook (**Book + Coffee Seeds**, `en_us` / `zh_cn`).
-- **Localization**: Full **English (`en_us`)**, **Simplified Chinese (`zh_cn`)**, and **Japanese (`ja_jp`)** support.
-
-### 🔌 Optional Mod Integrations
-- **JEI** — Custom recipe tabs, GUI arrow shortcuts, and `+` recipe transfer for all 5 machines.
-- **Patchouli** — Craftable in-game café guidebook.
-- **Jade** — HUD info for machines, crops, and cold brew pots.
-- **Create, Mekanism, Thermal Expansion & Immersive Engineering** — Optional crushing/pulverizing recipes.
-- **Tough As Nails** — Thirst and temperature effects for hot & iced drinks.
-- **Tea Story** — Extra tea-inspired café beverages.
-- **AppleSkin** & **Torcherino** — Food HUD and machine tick-acceleration support.
+### ✨ What's New
+- **Turkish Coffee Brewing Line**: Craft a copper **Turkish Coffee Pot**, fill it with coffee powder, spices, sugar, and water, brew it in a **Furnace, Smoker, or Campfire**, and pour **Turkish Coffee** (returning the empty pot!). Grants bold Speed II, Haste II, Caffeine II, Relax II, and brief Fire Resistance.
+- **4 Restored Specialty Drinks** (all supporting multi-serving cups, table plating, custom buffs, and Tough As Nails temperature/thirst):
+  - **Gingerbread Cocoa** (cozy cocoa + Regeneration)
+  - **Marshmallow Cocoa** (cozy cocoa + Absorption)
+  - **Cheese Foam Coffee** (espresso + milk + cheese → Golden Heart & Resistance)
+  - **Ice Cream Coffee** (espresso + milk + vanilla ice cream → cooling dessert coffee with Regeneration & Fire Resistance)
+- **2 Restored Desserts**:
+  - **Carrot Cake** (`cake_carrot`) — Placeable, sliceable decorated carrot cake with a new JAPPA-style item icon.
+  - **Dirty Chocolate Bun** (`dirty_pastry_bun`) — Rich chocolate-coated pastry crafted from a Chocolate Croissant, Chocolate Cream, and Cocoa Powder.
+- **Auto-Connecting Café Bar Counters**: Added **Wooden** and **Stone Café Bar Counters** that automatically connect at inner and outer corners, providing full tabletop support for machines, cakes, and plated drinks.
+- **Guidebook & Localization**: Updated the Patchouli guidebook (`en_us` / `zh_cn`) with Turkish Coffee Pot and Café Bar Counter sections, with full `en_us`, `zh_cn`, and `ja_jp` translations.
 
 ### 📋 Requirements
 - **Minecraft**: `1.20.1`

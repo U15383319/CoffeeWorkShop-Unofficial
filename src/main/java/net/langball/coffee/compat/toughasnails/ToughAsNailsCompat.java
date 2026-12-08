@@ -20,7 +20,7 @@ public final class ToughAsNailsCompat {
         TemperatureLevel current = temperature.getLevel();
         TemperatureLevel adjusted = current;
 
-        if (drinkId.endsWith("_ice")) {
+        if (drinkId.endsWith("_ice") || drinkId.equals("coffee_icecream")) {
             if (current == TemperatureLevel.WARM || current == TemperatureLevel.HOT) {
                 adjusted = current.decrement(1);
             }

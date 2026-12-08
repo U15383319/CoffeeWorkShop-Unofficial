@@ -1,0 +1,23 @@
+{
+  "name": "Turkish Coffee Pot",
+  "category": "coffeework:machines",
+  "icon": "coffeework:turkey_coffee_pot",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "coffeework:turkey_coffee_pot",
+      "text": "Craft a Turkish Coffee Pot from copper ingots and sticks for a traditional open-heat brewing line separate from the espresso machine."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "coffeework:turkey_coffee_pot_unheated",
+      "text": "Fill the pot with coffee powder, spices, sugar, and a water bucket, then heat it in a furnace, smoker, or over a campfire."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "coffeework:drinks/coffee_turkey",
+      "text": "Combine the brewed pot with a cup to pour Turkish Coffee and recover the empty pot. It grants stronger Speed, Haste, and brief Fire Resistance."
+    }
+  ]
+}

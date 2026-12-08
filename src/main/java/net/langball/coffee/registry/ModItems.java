@@ -96,6 +96,9 @@ public final class ModItems {
                 && id.endsWith("_model")) {
             return "cake_model";
         }
+        if (id.equals("turkey_coffee_pot_heated")) {
+            return "turkey_coffee_pot";
+        }
         return null;
     }
 
@@ -114,10 +117,12 @@ public final class ModItems {
     private static Item.Properties properties(String id) {
         Item.Properties properties = new Item.Properties();
         if (id.contains("model") || id.equals("iron_bowl") || id.equals("small_model")
-                || id.equals("mixing_bowl") || id.equals("cup") || id.equals("cup_glass")) {
+                || id.equals("mixing_bowl") || id.equals("cup") || id.equals("cup_glass")
+                || id.equals("turkey_coffee_pot")) {
             properties.stacksTo(16);
         }
-        if (id.startsWith("record_") || id.startsWith("records_")) {
+        if (id.startsWith("record_") || id.startsWith("records_")
+                || id.equals("turkey_coffee_pot_unheated") || id.equals("turkey_coffee_pot_heated")) {
             properties.stacksTo(1);
         }
         if (id.equals("mixing_bowl") || id.equals("mooncake_model")) {
@@ -144,7 +149,8 @@ public final class ModItems {
         } else if (id.startsWith("sandwich") || id.startsWith("pie_")) {
             nutrition = 10;
             saturation = 0.8F;
-        } else if (id.contains("cake") || id.contains("muffin") || id.contains("icecream")) {
+        } else if (id.contains("cake") || id.contains("muffin") || id.contains("icecream")
+                || id.equals("dirty_pastry_bun")) {
             nutrition = 6;
             saturation = 0.6F;
         } else {

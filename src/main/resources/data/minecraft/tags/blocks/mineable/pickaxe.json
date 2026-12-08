@@ -7,6 +7,7 @@
     "coffeework:coffeemachine_off",
     "coffeework:icecreammachine_off",
     "coffeework:roller_off",
-    "coffeework:oven_off"
+    "coffeework:oven_off",
+    "coffeework:bar_stone"
   ]
 }

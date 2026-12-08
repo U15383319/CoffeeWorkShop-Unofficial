@@ -109,3 +109,11 @@ deepslate_soda_ore
 tiramisu
 vanilla_crop
 xmas_tree
+cake_carrot
+bar_wooden
+bar_stone
+coffee_turkey_plate
+cocoa_gingerbread_plate
+cocoa_marshmallow_plate
+coffee_cheese_plate
+coffee_icecream_plate

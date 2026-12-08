@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:turkey_coffee_pot"
+    },
+    {
+      "item": "coffeework:coffee_powder"
+    },
+    {
+      "item": "coffeework:spices"
+    },
+    {
+      "tag": "coffeework:ingredients/sugar"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    }
+  ],
+  "result": {
+    "item": "coffeework:turkey_coffee_pot_unheated",
+    "count": 1
+  }
+}

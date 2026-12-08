@@ -138,34 +138,37 @@ public final class CoffeeDrinkItem extends Item {
         }
 
         boolean coldBrew = id.contains("coldbrew");
+        boolean turkish = id.equals("coffee_turkey");
         int relaxDuration = relaxDuration();
         int relaxAmplifier = coldBrew ? 2 : id.startsWith("coffee_instant") ? 0 : 1;
         int caffeineDuration = id.startsWith("coffee_instant") ? 1200
                 : id.startsWith("cocoa_strong") ? 1500
                 : id.startsWith("cocoa") ? 1200 : 3600;
-        int caffeineAmplifier = coldBrew || id.equals("espresso") ? 1 : 0;
+        int caffeineAmplifier = coldBrew || turkish || id.equals("espresso") ? 1 : 0;
 
         addStackingEffect(consumer, ModEffects.RELAX.get(), relaxDuration, relaxAmplifier);
         addStackingEffect(consumer, ModEffects.CAFFEINE.get(), caffeineDuration, caffeineAmplifier);
 
         boolean coffeeBuffs = !id.startsWith("coffee_instant") && !id.startsWith("cocoa");
-        int vanillaAmplifier = coldBrew ? 1 : 0;
+        int vanillaAmplifier = coldBrew || turkish ? 1 : 0;
         if (coffeeBuffs) {
             addStackingEffect(consumer, MobEffects.DIG_SPEED, relaxDuration, vanillaAmplifier);
             addStackingEffect(consumer, MobEffects.MOVEMENT_SPEED, relaxDuration, vanillaAmplifier);
         }
-        if (id.startsWith("coffee_americano") && id.endsWith("_ice")) {
-            addStackingEffect(consumer, MobEffects.FIRE_RESISTANCE, relaxDuration, 0);
+        if ((id.startsWith("coffee_americano") && id.endsWith("_ice"))
+                || turkish || id.equals("coffee_icecream")) {
+            addStackingEffect(consumer, MobEffects.FIRE_RESISTANCE, turkish ? 600 : relaxDuration, 0);
         }
 
         boolean hasMilk = id.contains("latte") || id.contains("cappuccino")
-                || id.contains("macchiato") || id.contains("mochaccino") || id.startsWith("cocoa");
+                || id.contains("macchiato") || id.contains("mochaccino") || id.startsWith("cocoa")
+                || id.equals("coffee_cheese") || id.equals("coffee_icecream");
         if (hasMilk) {
             addStackingEffect(consumer, ModEffects.GOLDEN_HEART.get(), goldenHeartDuration(), vanillaAmplifier);
         }
 
         addFruitEffects(consumer, vanillaAmplifier);
-        if (id.contains("caramel") || id.contains("macchiato")) {
+        if (id.contains("caramel") || id.contains("macchiato") || id.equals("coffee_cheese")) {
             addStackingEffect(consumer, MobEffects.DAMAGE_RESISTANCE, relaxDuration, vanillaAmplifier);
         }
         if (id.contains("chocolate") || id.contains("mochaccino") || id.startsWith("cocoa")) {
@@ -174,12 +177,15 @@ public final class CoffeeDrinkItem extends Item {
         if (id.contains("mint")) {
             addStackingEffect(consumer, MobEffects.JUMP, relaxDuration, vanillaAmplifier);
         }
-        if (id.contains("vanilla")) {
+        if (id.contains("vanilla") || id.equals("cocoa_marshmallow")) {
             addStackingEffect(consumer, MobEffects.ABSORPTION, relaxDuration, vanillaAmplifier);
         }
         if (id.contains("sakura")) {
             addStackingEffect(consumer, MobEffects.DAMAGE_BOOST, relaxDuration, 0);
             addStackingEffect(consumer, MobEffects.REGENERATION, relaxDuration, 0);
+        }
+        if (id.equals("cocoa_gingerbread") || id.equals("coffee_icecream")) {
+            addStackingEffect(consumer, MobEffects.REGENERATION, 600, 0);
         }
     }
 
@@ -197,7 +203,8 @@ public final class CoffeeDrinkItem extends Item {
             if (id.contains("latte")) return iced ? 1200 : 900;
             return iced ? 900 : 600;
         }
-        boolean specialty = id.contains("cappuccino") || id.contains("macchiato") || id.contains("mochaccino");
+        boolean specialty = id.contains("cappuccino") || id.contains("macchiato") || id.contains("mochaccino")
+                || id.equals("coffee_turkey");
         return iced ? specialty ? 1500 : 1200 : specialty ? 1200 : 900;
     }
 

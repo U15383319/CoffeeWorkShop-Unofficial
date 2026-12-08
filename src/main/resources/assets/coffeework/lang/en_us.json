@@ -712,5 +712,21 @@
   "advancement.coffeework.bag_monster": "A Mountain of Bags!",
   "advancement.coffeework.bag_monster.desc": "Craft all seven kinds of double ingredient bags to stock your workshop.",
   "advancement.coffeework.workshop_complete": "The Workshop Awakens",
-  "advancement.coffeework.workshop_complete.desc": "Craft all six core machines and brewing vessels of the Coffee Workshop."
+  "advancement.coffeework.workshop_complete.desc": "Craft all six core machines and brewing vessels of the Coffee Workshop.",
+  "item.coffeework.turkey_coffee_pot": "Turkish Coffee Pot",
+  "item.coffeework.turkey_coffee_pot_unheated": "Turkish Coffee Pot (Unheated)",
+  "item.coffeework.turkey_coffee_pot_heated": "Turkish Coffee Pot (Brewed)",
+  "item.coffeework.coffee_turkey": "Turkish Coffee",
+  "block.coffeework.coffee_turkey_plate": "Turkish Coffee (Plated)",
+  "item.coffeework.cocoa_gingerbread": "Gingerbread Cocoa",
+  "block.coffeework.cocoa_gingerbread_plate": "Gingerbread Cocoa (Plated)",
+  "item.coffeework.cocoa_marshmallow": "Marshmallow Cocoa",
+  "block.coffeework.cocoa_marshmallow_plate": "Marshmallow Cocoa (Plated)",
+  "item.coffeework.coffee_cheese": "Cheese Foam Coffee",
+  "block.coffeework.coffee_cheese_plate": "Cheese Foam Coffee (Plated)",
+  "item.coffeework.coffee_icecream": "Ice Cream Coffee",
+  "block.coffeework.coffee_icecream_plate": "Ice Cream Coffee (Plated)",
+  "item.coffeework.dirty_pastry_bun": "Dirty Chocolate Bun",
+  "block.coffeework.bar_wooden": "Wooden Café Bar Counter",
+  "block.coffeework.bar_stone": "Stone Café Bar Counter"
 }
