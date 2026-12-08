@@ -11,7 +11,7 @@ This project is an unofficial Minecraft Forge 1.20.1 port and visual remaster ba
 ### Added
 - **Full 1.20.1 Forge Port (based on v1.2.8.1)**:
   - All five GUI processing machines (**Thermal Grinder**, **Coffee Machine**, **Ice Cream Machine**, **Thermal Roller**, and **Clay Oven**) with hopper automation support, plus the 7-stage placeable **Cold Brew Pot**.
-  - Complete café roster: 50+ beverages (multi-serving cups, plated drinks, cold brew, cocoa, sodas), 140+ baking ingredients, breads, sandwiches, and pastries, and 20+ placeable, sliceable cake blocks.
+  - Complete café roster: 50+ beverages (multi-serving cups, plated drinks, cold brew, hot & iced cocoa, and seasonal specialties), 140+ baking ingredients, breads, sandwiches, and pastries, and 20+ placeable, sliceable cake blocks.
   - Crops & worldgen: naturally generating **Coffee Trees** and **Blueberry Bushes**, novice Farmer villager trades for coffee seeds, craftable **Vanilla Seeds** (8 growth stages), and **Sodium Bicarbonate Ore** generation.
   - Custom status effects (**Caffeine**, **Relax**, and **Golden Heart**) and music disc support.
   - Full **English (`en_us`)**, **Simplified Chinese (`zh_cn`)**, and **Japanese (`ja_jp`)** localization.

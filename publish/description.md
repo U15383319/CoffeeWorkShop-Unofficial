@@ -16,7 +16,7 @@
 ## ☕ Core Features
 
 ### Drinks & Brewing (50+ Beverages)
-- Brew classic café favorites including **Espresso, Americano, Nitro Americano, Latte, Cappuccino, Macchiato, Mochaccino, Cold Brew**, hot/iced **Cocoa**, flavored **Sodas**, and seasonal specialties.
+- Brew classic café favorites including **Espresso, Americano, Nitro Americano, Latte, Cappuccino, Macchiato, Mochaccino, Cold Brew**, hot/iced **Cocoa**, **Instant Coffee**, and seasonal specialties.
 - Steep smooth **Cold Brew Coffee** using the **Cold Brew Pot**.
 - Place plated cups and iced glasses directly in the world as cozy 3D café decorations.
 
