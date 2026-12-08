@@ -126,4 +126,4 @@
 
 - **未实装的胡萝卜蛋糕方块资源**：`blockstates/cake_carrot.json`、`models/block/cake_carrot_*.json`、`textures/block/cake_carrot_{bottom,inner,side,top}.png`。
 - **未注册的物品贴图**：`textures/item/dirty_pastry_bun.png`、`textures/item/coffee_bean_light.png`、`textures/item/coffee_powder_light.png`。
-- **其他未引用方块/饮品模型贴图**：`textures/block/model/coffee/lemon_beverage.png`、若干未被引用的 `textures/block/model/coffee/texture*.png`、`textures/block/model/texture{6,7,23}.png`，以及未注册的 `soda_machine_*`、`moka_*`、`turkey_coffee_pot_*`、`phonograph` 模型。
+- **其他未引用方块/饮品模型贴图**：`textures/block/model/coffee/lemon_beverage.png`、已重命名为 `legacy_*.png` 的历史遗留饮品/苏打/水面贴图，以及未注册的 `soda_machine_*`、`moka_*`、`phonograph` 模型。

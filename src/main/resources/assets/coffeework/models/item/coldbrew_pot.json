@@ -1,11 +1,11 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "coffeework:block/model/coffee/texture29",
+		"0": "coffeework:block/model/coffee/dark_lid",
 		"1": "coffeework:block/model/coffee/glass",
 		"2": "coffeework:block/model/coffee/coffee_americano",
-		"3": "coffeework:block/model/coffee/texture2",
-		"particle": "coffeework:block/model/coffee/texture29"
+		"3": "coffeework:block/model/coffee/coldbrew_water",
+		"particle": "coffeework:block/model/coffee/dark_lid"
 	},
 	"elements": [
 		{

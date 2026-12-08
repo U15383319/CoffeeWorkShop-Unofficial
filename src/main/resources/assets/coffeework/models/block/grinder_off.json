@@ -4,7 +4,7 @@
 		"0": "minecraft:block/oak_log",
 		"1": "minecraft:block/oak_planks",
 		"2": "minecraft:block/anvil",
-		"3": "coffeework:block/model/texture4",
+		"3": "coffeework:block/model/grinder_drawer",
 		"particle": "minecraft:block/oak_log"
 	},
 	"elements": [

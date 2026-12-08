@@ -191,9 +191,9 @@ TEMPLATES = {
         "....oowvuuoo....",
         "..oowvuuuuttoo..",
         ".owvuuuutttttto.",
-        ".orruuuttttTTto.",
-        ".OhlrrTTTToolbO.",
-        ".OhlllrrrroobbO.",
+        ".orruuutttttTTo.",
+        ".OhlrrttttTTbbO.",
+        ".OhllprrTTpbbBO.",
         ".OllpppppppbbbO.",
         ".OllppppppbbbBO.",
         "..OOpppppbbBOO..",
@@ -863,6 +863,29 @@ def upgrade_cake(old_im):
         'O': make_jappa_color(base, -0.44, +0.16),
     }
     if has_dots:
+        pal['r'] = make_jappa_color(dot_color, +0.14, -0.06)
+        pal['R'] = make_jappa_color(dot_color, -0.08, +0.06)
+    else:
+        pal['r'] = pal['B']
+        pal['R'] = pal['C']
+    return render_template(TEMPLATES["cake"], pal)
+
+def build_cake_from_colors(top, base, dot_color=None):
+    """Generate a JAPPA decorated cake icon directly from TEMPLATES['cake'] using explicit RGB colors."""
+    pal = {
+        'H': make_jappa_color(top,  +0.12, -0.10),
+        'B': make_jappa_color(top,  +0.04, -0.04),
+        'C': make_jappa_color(top,  -0.05, +0.04),
+        'D': make_jappa_color(top,  -0.14, +0.08),
+        'e': make_jappa_color(top,  -0.09, +0.05),
+        'E': make_jappa_color(top,  -0.16, +0.08),
+        'o': make_jappa_color(top,  -0.36, +0.14),
+        'L': make_jappa_color(base, +0.10, -0.06),
+        'M': make_jappa_color(base, -0.02,  0.00),
+        'S': make_jappa_color(base, -0.16, +0.08),
+        'O': make_jappa_color(base, -0.44, +0.16),
+    }
+    if dot_color is not None:
         pal['r'] = make_jappa_color(dot_color, +0.14, -0.06)
         pal['R'] = make_jappa_color(dot_color, -0.08, +0.06)
     else:

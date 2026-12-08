@@ -726,7 +726,5 @@
   "block.coffeework.coffee_cheese_plate": "チーズコーヒー（プレート）",
   "item.coffeework.coffee_icecream": "アイスクリームコーヒー",
   "block.coffeework.coffee_icecream_plate": "アイスクリームコーヒー（プレート）",
-  "item.coffeework.dirty_pastry_bun": "チョコまみれパン",
-  "block.coffeework.bar_wooden": "木製カフェバーカウンター",
-  "block.coffeework.bar_stone": "石製カフェバーカウンター"
+  "item.coffeework.dirty_pastry_bun": "チョコまみれパン"
 }

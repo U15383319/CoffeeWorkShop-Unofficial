@@ -13,12 +13,6 @@
       "item": "coffeework:plate",
       "title": "餐桌摆盘",
       "text": "手持整杯未饮用的饮品右击放置好的空盘子，即可将其作为 3D 装饰摆上桌。再次右击可取回整杯饮品，空盘会留在原地重复使用。"
-    },
-    {
-      "type": "patchouli:spotlight",
-      "item": "coffeework:bar_wooden,coffeework:bar_stone",
-      "title": "咖啡吧台",
-      "text": "木制与石制咖啡吧台可根据相邻吧台的朝向自动拼接转角，宽大的完整台面可直接摆放机器、蛋糕与摆盘饮品。"
     }
   ]
 }

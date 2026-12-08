@@ -4,7 +4,7 @@
 		"0": "minecraft:block/oak_log",
 		"1": "minecraft:block/oak_planks",
 		"2": "minecraft:block/smooth_stone",
-		"3": "coffeework:block/model/texture22",
+		"3": "coffeework:block/model/roller_slot",
 		"particle": "minecraft:block/oak_log"
 	},
 	"elements": [

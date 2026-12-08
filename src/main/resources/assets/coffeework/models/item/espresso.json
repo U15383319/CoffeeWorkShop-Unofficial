@@ -2,7 +2,7 @@
 	"credit": "Made with Blockbench",
 	"textures": {
 		"0": "minecraft:block/white_concrete",
-		"1": "coffeework:block/model/texture5",
+		"1": "coffeework:block/model/coffee/espresso",
 		"particle": "minecraft:block/white_concrete"
 	},
 	"elements": [

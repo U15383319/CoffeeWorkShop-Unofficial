@@ -12,8 +12,7 @@ Legacy classics return! This update restores curated, distinctive café items an
 - **2 Restored Desserts**:
   - **Carrot Cake** (`cake_carrot`) — Placeable, sliceable decorated carrot cake with a new JAPPA-style item icon.
   - **Dirty Chocolate Bun** (`dirty_pastry_bun`) — Rich chocolate-coated pastry crafted from a Chocolate Croissant, Chocolate Cream, and Cocoa Powder.
-- **Auto-Connecting Café Bar Counters**: Added **Wooden** and **Stone Café Bar Counters** that automatically connect at inner and outer corners, providing full tabletop support for machines, cakes, and plated drinks.
-- **Guidebook & Localization**: Updated the Patchouli guidebook (`en_us` / `zh_cn`) with Turkish Coffee Pot and Café Bar Counter sections, with full `en_us`, `zh_cn`, and `ja_jp` translations.
+- **Guidebook & Localization**: Updated the Patchouli guidebook (`en_us` / `zh_cn`) with a Turkish Coffee Pot entry, with full `en_us`, `zh_cn`, and `ja_jp` translations.
 
 ### 📋 Requirements
 - **Minecraft**: `1.20.1`

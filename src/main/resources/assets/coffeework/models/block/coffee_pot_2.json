@@ -4,7 +4,7 @@
 		"0": "minecraft:block/anvil",
 		"1": "minecraft:block/iron_block",
 		"2": "minecraft:block/white_wool",
-		"3": "coffeework:block/model/texture6",
+		"3": "coffeework:block/model/coffee_grounds",
 		"particle": "minecraft:block/anvil"
 	},
 	"elements": [

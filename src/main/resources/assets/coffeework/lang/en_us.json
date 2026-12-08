@@ -726,7 +726,5 @@
   "block.coffeework.coffee_cheese_plate": "Cheese Foam Coffee (Plated)",
   "item.coffeework.coffee_icecream": "Ice Cream Coffee",
   "block.coffeework.coffee_icecream_plate": "Ice Cream Coffee (Plated)",
-  "item.coffeework.dirty_pastry_bun": "Dirty Chocolate Bun",
-  "block.coffeework.bar_wooden": "Wooden Café Bar Counter",
-  "block.coffeework.bar_stone": "Stone Café Bar Counter"
+  "item.coffeework.dirty_pastry_bun": "Dirty Chocolate Bun"
 }

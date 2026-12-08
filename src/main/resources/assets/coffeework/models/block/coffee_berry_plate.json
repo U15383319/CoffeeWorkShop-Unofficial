@@ -1,9 +1,9 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "coffeework:block/model/texture27",
+		"0": "coffeework:block/model/coffee/legacy_coffee_berry",
 		"1": "minecraft:block/white_concrete",
-		"particle": "coffeework:block/model/texture27",
+		"particle": "coffeework:block/model/coffee/legacy_coffee_berry",
 		"1_1": "minecraft:block/white_concrete"
 	},
 	"elements": [

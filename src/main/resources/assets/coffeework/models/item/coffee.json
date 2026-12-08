@@ -1,7 +1,7 @@
 {
 	"textures": {
 		"1": "coffeework:block/model/coffee/cup",
-		"2": "coffeework:block/model/coffee/texture",
+		"2": "coffeework:block/model/coffee/instant_cup_body",
 		"particle": "coffeework:block/model/coffee/cup"
 	},
 	"elements": [

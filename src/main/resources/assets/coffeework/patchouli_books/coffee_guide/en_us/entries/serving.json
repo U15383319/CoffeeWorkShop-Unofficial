@@ -13,12 +13,6 @@
       "item": "coffeework:plate",
       "title": "Table Plating",
       "text": "Right-click a placed empty plate with a full drink to display it on the table. Right-click again to pick the drink back up while leaving the reusable plate behind."
-    },
-    {
-      "type": "patchouli:spotlight",
-      "item": "coffeework:bar_wooden,coffeework:bar_stone",
-      "title": "Café Bar Counters",
-      "text": "Wooden and Stone Café Bar Counters automatically connect at inner and outer corners, offering a full countertop for machines, cakes, and plated drinks."
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
    "credit" : "Made with Blockbench",
    "textures" : {
-      "0" : "coffeework:block/model/coffee/texture",
+      "0" : "coffeework:block/model/coffee/instant_cup_body",
       "2" : "coffeework:block/model/coffee/coffee_instant",
-      "particle" : "coffeework:block/model/coffee/texture"
+      "particle" : "coffeework:block/model/coffee/instant_cup_body"
    },
    "elements" : [
       {
