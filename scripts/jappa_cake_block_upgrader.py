@@ -208,27 +208,29 @@ FROSTED_TOP_BERRY_GRID = [
     "................",
 ]
 
-# Mousse smooth glossy top (14x14, tones 0..4: 0=rim shadow, 1=soft bevel, 2=velvet body, 3=silky gloss, 4=mirror highlight)
+# Mousse misty-silk top (14x14, richer/deeper than side, snow+terracotta misty-silk JAPPA pattern)
+# Tones 0..5: 0=corners, 1=1px soft rim, 2=mist valley, 3=main velvety top, 4=mist wave, 5=mist sheen
 MOUSSE_TOP_GRID = [
     "................",
-    ".11222222222110.",
-    ".12333332222210.",
-    ".23443333222210.",
-    ".23433322222210.",
-    ".23332222222210.",
-    ".23322222222110.",
-    ".22222222222110.",
-    ".22222222222110.",
-    ".22222222221110.",
-    ".22222222211110.",
-    ".22222222111110.",
-    ".12222221111100.",
-    ".11222111110000.",
-    ".00111110000000.",
+    ".01111111111110.",
+    ".13433455543221.",
+    ".13322344543331.",
+    ".12333334433341.",
+    ".12333344333441.",
+    ".13334443334431.",
+    ".13344333344331.",
+    ".13443334443221.",
+    ".14433344332231.",
+    ".14333443323331.",
+    ".13334433333431.",
+    ".13234333344431.",
+    ".12233334443321.",
+    ".01111111111110.",
     "................",
 ]
 
-# Mousse side: velvety smooth mousse body (y=8..13, tones 0..4) over crisp toasted biscuit crust (y=14..15, tones a..d)
+# Mousse side: faithful 6:2 split — bright silky mousse body (y=8..13, tones A..D, brighter than top)
+# over distinct deeper 2px base layer (y=14..15, tones a..c)
 MOUSSE_SIDE_GRID = [
     "................",
     "................",
@@ -238,17 +240,17 @@ MOUSSE_SIDE_GRID = [
     "................",
     "................",
     "................",
-    ".23444444443321.",
-    ".23344333333221.",
-    ".12333333332210.",
-    ".12233333222110.",
-    ".11222222221100.",
-    ".01112222111000.",
-    ".abccddccddcbba.",
-    ".aabbbccccbbbaa.",
+    ".DCBBAAAAAABBCD.",
+    ".DCBBBBBBBBBBCD.",
+    ".DCBAAAAAAAABCD.",
+    ".DCBBBBBBBBBBCD.",
+    ".DCCBBBBBBBBCCD.",
+    ".DCCBBAAAABBCCD.",
+    ".cbabccccccbabc.",
+    ".ccbbbbbbbbbbcc.",
 ]
 
-# Mousse inner cut: thin glossy mirror glaze top (y=8), airy silky mousse interior (y=9..13), toasted biscuit base (y=14..15)
+# Mousse inner cut: faithful 6:2 split — smooth cut mousse interior (y=8..13) over 2px deeper base (y=14..15)
 MOUSSE_INNER_GRID = [
     "................",
     "................",
@@ -258,14 +260,34 @@ MOUSSE_INNER_GRID = [
     "................",
     "................",
     "................",
-    ".23444444443321.",
-    ".12332333323220.",
-    ".12233323332210.",
-    ".12323333233210.",
-    ".11222322222110.",
-    ".01122222211100.",
-    ".abccddccddcbba.",
-    ".aabbbccccbbbaa.",
+    ".CBBBAAAAAABBBC.",
+    ".CBBBBBBBBBBBBC.",
+    ".CBAAAAAAAAAABC.",
+    ".CBBBBBBBBBBBBC.",
+    ".CCBBBBBBBBBBCC.",
+    ".CBBBBAAAABBBBC.",
+    ".baaaaaaaaaaaab.",
+    ".cbbbbbbbbbbbbc.",
+]
+
+# Mousse bottom: clean, bright, velvety mousse underside (tones x=corners, y=1px rim & subtle specks, z=main)
+MOUSSE_BOTTOM_GRID = [
+    "................",
+    ".xyyyyyyyyyyyyx.",
+    ".yzzzzzzzzzzzzy.",
+    ".yzzzzyzzzzzzzy.",
+    ".yzzzzzzzzyzzzy.",
+    ".yzzyzzzzzzzzzy.",
+    ".yzzzzzyzzzzzzy.",
+    ".yzzzzzzzzzyzzy.",
+    ".yzzzyzzzzzzzzy.",
+    ".yzzzzzzzyzzzzy.",
+    ".yzzzzzzzzzzzzy.",
+    ".yzzyzzzzzyzzzy.",
+    ".yzzzzzyzzzzzzy.",
+    ".yzzzzzzzzzzzzy.",
+    ".xyyyyyyyyyyyyx.",
+    "................",
 ]
 
 
@@ -354,23 +376,35 @@ FROSTED_CAKES = [
     ("cake_tea",     "tea",     "cream_white",   "clean"),
 ]
 
-# Mousse flavors: 5 mousse tones (0..4) + 4 biscuit base tones (a..d)
+# Mousse flavors (top misty-silk richer than bright silky side; 6:2 deeper base; clean mousse bottom):
+#   "t": 6 top misty-silk tones (0..5: corner -> rim -> valley -> main -> wave -> sheen)
+#   "s": 4 bright silky side mousse tones (A=highlight, B=main, C=mid, D=1px edge wrap)
+#   "c": 3 deeper 2px base tones (a=bright base, b=mid base, c=edge/corner base)
+#   "b": 3 clean mousse bottom tones (x=corner, y=rim/speck, z=main bright underside)
 MOUSSE_FLAVORS = {
     "mousse_berry": {
-        "m": ["#4d1678", "#68249c", "#8538bd", "#a154d9", "#bf78f0"],
-        "c": ["#3a194f", "#4f2569", "#663485", "#7d469e"],
+        "t": ["#4a1b6e", "#5b2485", "#6a2e99", "#7839ab", "#8545ba", "#9252c7"],
+        "s": ["#c88ef7", "#b775f0", "#a35de0", "#8e48cc"],
+        "c": ["#63288f", "#531f7a", "#421663"],
+        "b": ["#8a47c2", "#a263d9", "#b57be8"],
     },
     "mousse_chocolate": {
-        "m": ["#2b1105", "#421b09", "#5c280f", "#783818", "#944d28"],
-        "c": ["#240e04", "#361708", "#4a220e", "#5e2f16"],
+        "t": ["#301509", "#3d1c0d", "#4a2311", "#572b16", "#64331c", "#703c23"],
+        "s": ["#a3623d", "#915331", "#7e4425", "#6b371d"],
+        "c": ["#451e0e", "#38170a", "#2b1107"],
+        "b": ["#66351c", "#7a4427", "#8c5233"],
     },
     "mousse_coffee": {
-        "m": ["#542909", "#753d10", "#965419", "#b56d26", "#cf893c"],
-        "c": ["#3d1e07", "#542c0c", "#6e3c14", "#854d1e"],
+        "t": ["#5c3010", "#6e3b15", "#7f461b", "#8f5121", "#9e5c29", "#ad6832"],
+        "s": ["#dea059", "#d18f45", "#c27d34", "#ad6b28"],
+        "c": ["#733d15", "#61310f", "#4f260b"],
+        "b": ["#a6682c", "#ba7a3a", "#cc8c4b"],
     },
     "mousse_lemon": {
-        "m": ["#947c0c", "#b89f16", "#d9c226", "#f0de43", "#faf070"],
-        "c": ["#7a5b14", "#99741f", "#b58d2d", "#cca641"],
+        "t": ["#a4941a", "#b6a622", "#c6b62a", "#d2c230", "#dccd38", "#e5d741"],
+        "s": ["#fef87e", "#f8f066", "#eee454", "#e0d442"],
+        "c": ["#b09e20", "#a08e1a", "#8c7a14"],
+        "b": ["#d2c636", "#e4da48", "#f2ea5c"],
     },
 }
 
@@ -428,21 +462,42 @@ def generate_frosted_cake(out_dir, prefix, sponge_key, frost_key, top_kind):
 
 
 def generate_mousse_cake(out_dir, prefix, spec):
-    m_pal = {str(i): c for i, c in enumerate(spec["m"])}
-    side_pal = dict(m_pal)
-    for i, ch in enumerate("abcd"):
+    t_pal = {str(i): c for i, c in enumerate(spec["t"])}
+    side_pal = {}
+    for i, ch in enumerate("ABCD"):
+        side_pal[ch] = spec["s"][i]
+    for i, ch in enumerate("abc"):
         side_pal[ch] = spec["c"][i]
-    b_pal = {str(i): c for i, c in enumerate(spec["c"])}
+    b_pal = {ch: spec["b"][i] for i, ch in enumerate("xyz")}
 
-    build_grid(MOUSSE_TOP_GRID, m_pal).save(os.path.join(out_dir, f"{prefix}_top.png"))
+    build_grid(MOUSSE_TOP_GRID, t_pal).save(os.path.join(out_dir, f"{prefix}_top.png"))
     build_grid(MOUSSE_SIDE_GRID, side_pal).save(os.path.join(out_dir, f"{prefix}_side.png"))
     build_grid(MOUSSE_INNER_GRID, side_pal).save(os.path.join(out_dir, f"{prefix}_inner.png"))
-    build_grid(VANILLA_BOTTOM_GRID, b_pal).save(os.path.join(out_dir, f"{prefix}_bottom.png"))
+    build_grid(MOUSSE_BOTTOM_GRID, b_pal).save(os.path.join(out_dir, f"{prefix}_bottom.png"))
 
 
 # ============================================================
 # 4. SIGNATURE CUSTOM CAKES (4 CAKES / 16 TEXTURES)
 # ============================================================
+
+CHEESE_TOP_GRID = [
+    "................",
+    ".11222222222110.",
+    ".12333332222210.",
+    ".23443333222210.",
+    ".23433322222210.",
+    ".23332222222210.",
+    ".23322222222110.",
+    ".22222222222110.",
+    ".22222222222110.",
+    ".22222222221110.",
+    ".22222222211110.",
+    ".22222222111110.",
+    ".12222221111100.",
+    ".11222111110000.",
+    ".00111110000000.",
+    "................",
+]
 
 def generate_cake_cheese(out_dir):
     # Golden caramelized baked top + thick velvety creamy-yellow body + toasted graham cracker crust
@@ -453,7 +508,7 @@ def generate_cake_cheese(out_dir):
         "3": "#e09424",  # golden center highlight
         "4": "#edae3b",  # sunlit baked center glow
     }
-    build_grid(MOUSSE_TOP_GRID, top_pal).save(os.path.join(out_dir, "cake_cheese_top.png"))
+    build_grid(CHEESE_TOP_GRID, top_pal).save(os.path.join(out_dir, "cake_cheese_top.png"))
 
     # Side: caramelized thin top lip (y=8), thick pale creamy cheesecake (y=9..13), graham crust (y=14..15)
     cheese_side_grid = [

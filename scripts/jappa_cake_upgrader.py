@@ -131,20 +131,20 @@ TEMPLATES = {
     ],
     "cake": [
         "................",
-        ".....oooooo.....",
-        "...ooHBBBCCoo...",
-        ".ooHBBrCBRCCCoo.",
-        "oHBBrBBBBBBBRCCo",
-        "oHBBBBBBBBBBCCDo",
-        "oeeBrBBBBBBRCEEo",
-        "oBHeeBrCCRCEEDDo",
-        "OBHBBeeEEEEDDDDO",
-        "OMBHBBCCCCDDDDSO",
-        "OMMLBBCCCCDDMSSO",
-        "OMMLLMMMMMMMSSSO",
-        ".OOMMLMMMMMSSOO.",
-        "...OOMMMMMSSO...",
-        ".....OOOOOO.....",
+        "....oooooooo....",
+        "..ooDBBBBBBDoo..",
+        ".oDHHHrBBBrHHDo.",
+        "oDHHBHHHHHBHBHDo",
+        "oDBHBrHBBHHrHHHo",
+        "oDHBHHHBHHHHBHDo",
+        "oDBBBHBBBBBBHDDo",
+        "OBBBBBBBDBDDDDDO",
+        "OMDBBBBBDDDDDDOP",
+        "OMSLBBBDDDBDSPOP",
+        "OMMMJDSMMJDMSSOP",
+        ".OMLLLLMMSSJJMP.",
+        "..OOMLLLLMMJPP..",
+        "....PPPPPPPP....",
         "................",
     ],
     "roll": [
@@ -205,20 +205,20 @@ TEMPLATES = {
     # --- Cake Sponge Series (7) ---
     "sponge": [
         "................",
-        ".....ooooOO.....",
-        "...oohllbbbOO...",
-        ".oohllbbbbbbmOO.",
-        "ohllbbbbbbbbbmmO",
-        "ohlbbbbbbbbbbmmO",
-        "oeeebbbbbbbmmEEO",
-        "olheeebbbmmEEssO",
-        "OllbbbeEEEEEsssO",
-        "OllbbbbbbbbmsssO",
-        "OmllbbbbbbmmsssO",
-        "OmmllbbbbbmmsssO",
-        ".OOmmlmmmmsssOO.",
-        "...OOmmmmmssO...",
-        ".....OOOOOO.....",
+        "....oooooooo....",
+        "..oobbbbbbbboo..",
+        ".obbhbbbbbhbbbo.",
+        "obbbmbbhbbbmbbbo",
+        "obhbbbbbmbbbbhbo",
+        "obbbhbbbbbbmbbbo",
+        "obmbbbbhbbbbbmbo",
+        "ombbhbbbbbhbbbmO",
+        "ombbbbbmbbbbhbbO",
+        "ombmbbbbhbbmbbsO",
+        "OmbbhbbbbbbbbbsO",
+        ".OmmbmbbhbbmssO.",
+        "..OOmmbbbbssOO..",
+        "....OOOOOOOO....",
         "................",
     ],
     "sponge_base": [
@@ -242,14 +242,14 @@ TEMPLATES = {
     "sponge_model": [
         "................",
         ".....ooooOO.....",
-        "...oohllbbbOO...",
-        ".oohllbbbbbbmOO.",
-        "ohllbbbbbbbbbmmO",
-        "ohlbbbbbbbbbbmmO",
-        "olbbbbbbbbbbmmmO",
-        "1lbbbbbbbbbbmm0.",
-        "110bbbbbbbbmm00.",
-        "16500bbbbbmm0020",
+        "...oobbbbbboo...",
+        ".oobhbbbbbhbboo.",
+        "obbbmbbhbbbmbbbO",
+        "obhbbbbbmbbbbhbO",
+        "obbbhbbbbbbmbbbO",
+        "1bmbbbbhbbbbbbm0",
+        "110bbhbbbbbhbm00",
+        "16500bbmbbbb0020",
         "1655400000033220",
         "1665544443332220",
         ".11655444433220.",
@@ -315,15 +315,15 @@ TEMPLATES = {
         "................",
         "................",
         ".....oo.........",
-        "....ohlo........",
-        "...ohllbo.......",
-        "..ohllbbbo......",
-        "..ollbbbbmo.....",
+        "....obho........",
+        "...obbbmo.......",
+        "..obhbbbbo......",
+        "..obbmbhbbo.....",
         "..oeeebbbbmO....",
-        "..oLbbEEbbmmO...",
-        "..OMLbmmEEmmOO..",
-        "..OMLLbbmmEEsO..",
-        "...OOMLLbbmmsO..",
+        "..oLbbEEbbmbO...",
+        "..OMLbmmEEbhOO..",
+        "..OMLLbmbbEEsO..",
+        "...OOMLLbmbmsO..",
         "......OOOMmssO..",
         ".........OOOO...",
         "................",
@@ -333,33 +333,33 @@ TEMPLATES = {
     # --- Mousse Series (3) ---
     "mousse": [
         "................",
-        ".....ooooOO.....",
-        "...ooGhlbbbOO...",
-        ".ooGhllbbbbbmOO.",
-        "oGhlbbbbbbbbbmmO",
-        "oeeebbbbbbbbmEEO",
-        "oGheeebbbbbEEmmO",
-        "OGhbbbeEEEEEmmmO",
-        "OllbbbbbbbbmmssO",
-        "OllbbbbbbbbmmssO",
-        "OmlbbbbbbbmmmssO",
-        "OmmllbbbbbmmmssO",
-        ".OOmmlmmmmsssOO.",
-        "...OOmmmmmssO...",
-        ".....OOOOOO.....",
+        "....oooooooo....",
+        "..oottTTTTuuoo..",
+        ".otttTTTuuTTTto.",
+        "ottTTTuuTTTtttTo",
+        "oTTTuuTTTtttTTuo",
+        "oDuuTTTtttTTuuDo",
+        "o1DDTtttTTuuDD2o",
+        "o111DDDDDDDD222O",
+        "o10000011111222O",
+        "o10000011111222O",
+        "OL110001111222MO",
+        ".OLL11111112MMO.",
+        "..OOLLLLLLMMOO..",
+        "....OOOOOOOO....",
         "................",
     ],
     "mousse_model": [
         "................",
-        ".....ooooOO.....",
-        "...ooGhlbbbOO...",
-        ".ooGhllbbbbbmOO.",
-        "oGhlbbbbbbbbbmmO",
-        "oeeebbbbbbbbmEEO",
-        "oGheeebbbbbEEmmO",
-        "1GlbbbeEEEEEmmm0",
-        "110bbbbbbbbbmm00",
-        "16500bbbbbmm0020",
+        ".....oooooo.....",
+        "...oottTTuuoo...",
+        ".ootttTTuuTTtoo.",
+        "ottTTuuTTtttTTto",
+        "oTTuuTTtttTTuuTo",
+        "oDuuTTtttTTuuDDo",
+        "1bDDTtttTTuuDDc0",
+        "110bDDDDDDDDcc00",
+        "16500baaaabc0020",
         "1655400000033220",
         "1665544443332220",
         ".11655444433220.",
@@ -646,7 +646,7 @@ TEMPLATES = {
 }
 
 # Fix exact 16-char width on sponge_model rows 7,8 and sponge_plate_model rows 9,10,11 (matching original x=0..15)
-TEMPLATES["sponge_model"][7] = "1lbbbbbbbbbbmmm0"
+TEMPLATES["sponge_model"][7] = "1bmbbbbhbbbbbbm0"
 TEMPLATES["sponge_model"][8] = "110bbbbbbbbbmm00"
 TEMPLATES["sponge_plate_model"][9]  = "1hhlllbbbbbbmmo0".replace("mmo0", "mmmo")
 TEMPLATES["sponge_plate_model"][10] = "1hlllbbbbbbbbmmo"
@@ -741,7 +741,24 @@ def render_template(grid, pal):
             im.putpixel((x, y), hex_to_rgba(val) if isinstance(val, str) else val)
     return im
 
+def harmonize_jappa_sponge_base(rgb):
+    """Soften overly saturated 1.12 cake bases (e.g. Sat 0.96 -> ~0.82) to match JAPPA placed blocks."""
+    h, s, v = rgb_to_hsv_deg(*rgb)
+    if s > 0.84 and v > 0.50:
+        s = 0.81 + (s - 0.84) * 0.12
+        v = min(0.90, v + 0.05)
+        return hsv_deg_to_rgb(h, s, v)[:3]
+    return rgb
+
+def harmonize_jappa_cream(rgb):
+    """Warm cool blue-gray 1.12 near-white frostings/creams to match JAPPA placed cream blocks."""
+    h, s, v = rgb_to_hsv_deg(*rgb)
+    if v > 0.80 and s < 0.12:
+        return (252, 248, 232)
+    return rgb
+
 def sponge_ramp(base):
+    base = harmonize_jappa_sponge_base(base)
     return {
         'h': make_jappa_color(base, +0.22, -0.16),  # top-left warm highlight
         'l': make_jappa_color(base, +0.11, -0.07),  # lit sponge
@@ -826,6 +843,28 @@ def upgrade_roll(old_im):
     }
     return render_template(TEMPLATES["roll"], pal)
 
+def build_cake_from_colors(top, base, dot_color=None):
+    """Generate a JAPPA decorated cake icon directly from TEMPLATES['cake'] using explicit RGB colors."""
+    top = harmonize_jappa_cream(top)
+    base = harmonize_jappa_sponge_base(base)
+    pal = {
+        'H': make_jappa_color(top,  +0.06, -0.06),  # bright cream peak
+        'B': make_jappa_color(top,  -0.02, +0.02),  # soft cream swirl ridge
+        'D': make_jappa_color(top,  -0.08, +0.06),  # cream front shade & drips
+        'o': make_jappa_color(top,  -0.18, +0.10),  # 1px top frosting rim
+        'L': make_jappa_color(base, +0.08, -0.05),  # bright left-center sponge
+        'M': make_jappa_color(base,  0.00,  0.00),  # mid sponge
+        'S': make_jappa_color(base, -0.10, +0.05),  # right-center sponge
+        'J': make_jappa_color(base, -0.20, +0.09),  # deep right sponge / under-drip shadow
+        'O': make_jappa_color(base, -0.36, +0.14),  # far-left outline
+        'P': make_jappa_color(base, -0.48, +0.18),  # far-right & bottom outline
+    }
+    if dot_color is not None:
+        pal['r'] = make_jappa_color(dot_color, +0.08, -0.04)
+    else:
+        pal['r'] = pal['B']
+    return render_template(TEMPLATES["cake"], pal)
+
 def upgrade_cake(old_im):
     top = median_rgb(old_im, [(x, y) for y in range(4, 7) for x in range(5, 11)])
     base = median_rgb(old_im, [(x, y) for y in range(11, 13) for x in range(4, 12)])
@@ -849,53 +888,11 @@ def upgrade_cake(old_im):
         dot_color = median_rgb(old_im, dot_coords)
         has_dots = color_dist(dot_color, top) > 45.0
 
-    pal = {
-        'H': make_jappa_color(top,  +0.12, -0.10),
-        'B': make_jappa_color(top,  +0.04, -0.04),
-        'C': make_jappa_color(top,  -0.05, +0.04),
-        'D': make_jappa_color(top,  -0.14, +0.08),
-        'e': make_jappa_color(top,  -0.09, +0.05),
-        'E': make_jappa_color(top,  -0.16, +0.08),
-        'o': make_jappa_color(top,  -0.36, +0.14),
-        'L': make_jappa_color(base, +0.10, -0.06),
-        'M': make_jappa_color(base, -0.02,  0.00),
-        'S': make_jappa_color(base, -0.16, +0.08),
-        'O': make_jappa_color(base, -0.44, +0.16),
-    }
-    if has_dots:
-        pal['r'] = make_jappa_color(dot_color, +0.14, -0.06)
-        pal['R'] = make_jappa_color(dot_color, -0.08, +0.06)
-    else:
-        pal['r'] = pal['B']
-        pal['R'] = pal['C']
-    return render_template(TEMPLATES["cake"], pal)
-
-def build_cake_from_colors(top, base, dot_color=None):
-    """Generate a JAPPA decorated cake icon directly from TEMPLATES['cake'] using explicit RGB colors."""
-    pal = {
-        'H': make_jappa_color(top,  +0.12, -0.10),
-        'B': make_jappa_color(top,  +0.04, -0.04),
-        'C': make_jappa_color(top,  -0.05, +0.04),
-        'D': make_jappa_color(top,  -0.14, +0.08),
-        'e': make_jappa_color(top,  -0.09, +0.05),
-        'E': make_jappa_color(top,  -0.16, +0.08),
-        'o': make_jappa_color(top,  -0.36, +0.14),
-        'L': make_jappa_color(base, +0.10, -0.06),
-        'M': make_jappa_color(base, -0.02,  0.00),
-        'S': make_jappa_color(base, -0.16, +0.08),
-        'O': make_jappa_color(base, -0.44, +0.16),
-    }
-    if dot_color is not None:
-        pal['r'] = make_jappa_color(dot_color, +0.14, -0.06)
-        pal['R'] = make_jappa_color(dot_color, -0.08, +0.06)
-    else:
-        pal['r'] = pal['B']
-        pal['R'] = pal['C']
-    return render_template(TEMPLATES["cake"], pal)
+    return build_cake_from_colors(top, base, dot_color if has_dots else None)
 
 def upgrade_slices(old_im):
-    glaze = median_rgb(old_im, [(x, y) for y in range(4, 7) for x in range(4, 9)])
-    sponge = median_rgb(old_im, [(x, y) for y in range(10, 12) for x in range(6, 11)])
+    glaze = harmonize_jappa_cream(median_rgb(old_im, [(x, y) for y in range(4, 7) for x in range(4, 9)]))
+    sponge = harmonize_jappa_sponge_base(median_rgb(old_im, [(x, y) for y in range(10, 12) for x in range(6, 11)]))
     _, gs, gv = rgb_to_hsv_deg(*glaze)
     if gv > 0.78:
         cream_base = glaze
@@ -943,8 +940,17 @@ def upgrade_slices(old_im):
 
 # --- Sponge Variant Upgraders (7) ---
 def upgrade_sponge(old_im):
-    base = median_rgb(old_im, [(x, y) for y in range(4, 11) for x in range(4, 12)])
-    return render_template(TEMPLATES["sponge"], sponge_ramp(base))
+    base = harmonize_jappa_sponge_base(median_rgb(old_im, [(x, y) for y in range(4, 11) for x in range(4, 12)]))
+    pal = {
+        'h': make_jappa_color(base, +0.12, -0.18),  # sparse bright sponge crumb highlight
+        'l': make_jappa_color(base,  0.00,  0.00),
+        'b': make_jappa_color(base,  0.00,  0.00),  # main sponge base (aligned with placed block)
+        'm': make_jappa_color(base, -0.11, +0.06),  # soft darker sponge pores & gentle wrap
+        's': make_jappa_color(base, -0.24, +0.10),  # lower-right edge shadow
+        'o': make_jappa_color(base, -0.36, +0.12),  # upper 1px baked outline
+        'O': make_jappa_color(base, -0.48, +0.16),  # lower/bottom 1px baked outline
+    }
+    return render_template(TEMPLATES["sponge"], pal)
 
 def upgrade_sponge_base(old_im):
     base = median_rgb(old_im, [(x, y) for y in range(8, 11) for x in range(4, 12)])
@@ -960,9 +966,15 @@ def upgrade_sponge_base(old_im):
     return render_template(TEMPLATES["sponge_base"], pal)
 
 def upgrade_sponge_model(old_im):
-    base = median_rgb(old_im, [(x, y) for y in range(3, 8) for x in range(4, 12)])
+    base = harmonize_jappa_sponge_base(median_rgb(old_im, [(x, y) for y in range(3, 8) for x in range(4, 12)]))
     pal = {k: hex_to_rgba(v) for k, v in PAN_PAL.items()}
-    pal.update(sponge_ramp(base))
+    pal.update({
+        'h': make_jappa_color(base, +0.12, -0.18),  # sparse bright sponge crumb
+        'b': make_jappa_color(base,  0.00,  0.00),  # main sponge base
+        'm': make_jappa_color(base, -0.11, +0.06),  # soft darker sponge pores
+        'o': make_jappa_color(base, -0.36, +0.12),  # upper 1px outline
+        'O': make_jappa_color(base, -0.48, +0.16),  # right/lower 1px outline
+    })
     return render_template(TEMPLATES["sponge_model"], pal)
 
 def upgrade_sponge_raw(old_im):
@@ -984,15 +996,16 @@ def upgrade_sponge_plate_raw(old_im):
     return render_template(TEMPLATES["sponge_plate_raw"], pal)
 
 def upgrade_sponge_slices(old_im):
-    base = median_rgb(old_im, [(x, y) for y in range(4, 7) for x in range(4, 9)])
+    base = harmonize_jappa_sponge_base(median_rgb(old_im, [(x, y) for y in range(4, 7) for x in range(4, 9)]))
     pal = sponge_ramp(base)
     pal.update({
-        'h': make_jappa_color(base, +0.24, -0.17),  # lit top crust highlight
-        'l': make_jappa_color(base, +0.13, -0.08),  # lit top crust
-        'e': make_jappa_color(base, -0.18, +0.08),  # clearer soft bevel edge (lit)
-        'E': make_jappa_color(base, -0.26, +0.12),  # clearer soft bevel edge (shaded)
+        'h': make_jappa_color(base, +0.14, -0.18),  # sparse bright crumb highlight
+        'b': make_jappa_color(base,  0.00,  0.00),  # main sponge body
+        'm': make_jappa_color(base, -0.11, +0.06),  # soft darker sponge pore
+        'e': make_jappa_color(base, -0.18, +0.08),  # soft bevel edge (lit)
+        'E': make_jappa_color(base, -0.26, +0.12),  # soft bevel edge (shaded)
         'L': make_jappa_color(base, +0.06, -0.04),  # lit cut side face
-        'M': make_jappa_color(base, -0.08, +0.04),  # mid cut side face
+        'M': make_jappa_color(base, -0.09, +0.05),  # mid cut side face
     })
     return render_template(TEMPLATES["sponge_slices"], pal)
 
@@ -1015,12 +1028,34 @@ def mousse_ramp(base):
 
 def upgrade_mousse(old_im):
     base = median_rgb(old_im, [(x, y) for y in range(3, 10) for x in range(4, 12)])
-    return render_template(TEMPLATES["mousse"], mousse_ramp(base))
+    pal = {
+        'o': make_jappa_color(base, -0.34, +0.10),  # crisp upper 1px outline
+        'O': make_jappa_color(base, -0.48, +0.14),  # crisp lower & bottom 1px outline
+        't': make_jappa_color(base, -0.05, +0.02),  # misty highlight ribbon
+        'T': make_jappa_color(base, -0.11, +0.05),  # main velvety top
+        'u': make_jappa_color(base, -0.16, +0.07),  # misty valley
+        'D': make_jappa_color(base, -0.22, +0.09),  # symmetric 1px top/side dividing arc
+        '0': make_jappa_color(base, +0.12, -0.18),  # bright silky highlight
+        '1': make_jappa_color(base, +0.06, -0.08),  # main bright silky mousse
+        '2': make_jappa_color(base, -0.02, +0.02),  # right-side soft shade
+        'L': make_jappa_color(base, -0.25, +0.10),  # deeper base center
+        'M': make_jappa_color(base, -0.34, +0.12),  # deeper base right/edges
+    }
+    return render_template(TEMPLATES["mousse"], pal)
 
 def upgrade_mousse_model(old_im):
     base = median_rgb(old_im, [(x, y) for y in range(3, 8) for x in range(4, 12)])
     pal = {k: hex_to_rgba(v) for k, v in PAN_PAL.items()}
-    pal.update(mousse_ramp(base))
+    pal.update({
+        'o': make_jappa_color(base, -0.34, +0.10),  # crisp upper 1px outline
+        't': make_jappa_color(base, -0.05, +0.02),  # misty highlight ribbon
+        'T': make_jappa_color(base, -0.11, +0.05),  # main velvety top
+        'u': make_jappa_color(base, -0.16, +0.07),  # misty valley
+        'D': make_jappa_color(base, -0.22, +0.09),  # symmetric 1px dividing arc
+        'a': make_jappa_color(base, +0.12, -0.18),  # bright silky mousse side highlight
+        'b': make_jappa_color(base, +0.06, -0.08),  # main bright silky mousse side
+        'c': make_jappa_color(base, -0.02, +0.02),  # right-side soft mousse shade
+    })
     return render_template(TEMPLATES["mousse_model"], pal)
 
 def upgrade_mousse_raw(old_im):
