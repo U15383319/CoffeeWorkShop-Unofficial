@@ -6,7 +6,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:coffee_americano_nitro_fruit_ice"
+      "item": "coffeework:coffee_americano_nitro_fruit_ice",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {

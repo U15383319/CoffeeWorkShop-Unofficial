@@ -32,9 +32,13 @@ public final class MachineMenu extends AbstractContainerMenu {
 
         addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_INPUT,
                 layout.inputX(), layout.inputY()));
-        if (layout.hasFuelSlot()) {
+        if (layout.hasFuelSlot() || layout.soda()) {
             addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_FUEL,
                     layout.secondaryX(), layout.secondaryY()));
+        }
+        if (layout.soda()) {
+            addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_WATER,
+                    layout.waterX(), layout.waterY()));
         }
         addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_OUTPUT,
                 layout.outputX(), layout.outputY()) {
@@ -96,6 +100,10 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     public int processingTicks() {
         return machine.getBlockState().getValue(MachineBlock.LIT) ? data.get(2) : 0;
+    }
+
+    public int waterAmount() {
+        return data.get(4);
     }
 
     public int burnPixels(int height) {

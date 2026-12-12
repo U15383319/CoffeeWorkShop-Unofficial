@@ -115,6 +115,7 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
             case ICECREAM_MACHINE -> "icecreammachine_off";
             case ROLLER -> "roller_off";
             case OVEN -> "oven_off";
+            case SODA_MACHINE -> "soda_machine_bottom";
         };
     }
 }

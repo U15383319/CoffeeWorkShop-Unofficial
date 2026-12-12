@@ -115,3 +115,13 @@ cocoa_gingerbread_plate	directional
 cocoa_marshmallow_plate	directional
 coffee_cheese_plate	directional
 coffee_icecream_plate	directional
+soda_machine_bottom	soda_machine
+soda_machine_top	soda_machine_top
+soda_drink_plate	directional
+soda_drink_cola_plate	directional
+soda_drink_lemon_plate	directional
+soda_drink_berry_plate	directional
+soda_drink_cherry_plate	directional
+soda_drink_vanilla_plate	directional
+soda_drink_apple_plate	directional
+soda_drink_chocolate_plate	directional

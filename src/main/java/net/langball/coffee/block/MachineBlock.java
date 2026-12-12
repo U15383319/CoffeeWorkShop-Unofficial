@@ -115,7 +115,8 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
         COFFEE_MACHINE("coffee_machine"),
         ICECREAM_MACHINE("icecream_machine"),
         ROLLER("roller"),
-        OVEN("oven");
+        OVEN("oven"),
+        SODA_MACHINE("soda_machine");
 
         private final String serializedName;
 
@@ -133,6 +134,7 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
             if (id.startsWith("icecreammachine")) return ICECREAM_MACHINE;
             if (id.startsWith("roller")) return ROLLER;
             if (id.startsWith("oven")) return OVEN;
+            if (id.equals("soda_machine_bottom")) return SODA_MACHINE;
             throw new IllegalArgumentException("Not a Coffee Workshop machine block: " + id);
         }
     }

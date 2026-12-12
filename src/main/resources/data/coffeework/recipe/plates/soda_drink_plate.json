@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:plate"
+    },
+    {
+      "item": "coffeework:soda_drink",
+      "type": "coffeework:full_drink"
+    }
+  ],
+  "result": {
+    "id": "coffeework:soda_drink_plate",
+    "count": 1
+  }
+}

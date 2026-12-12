@@ -751,5 +751,17 @@
   "block.coffeework.coffee_cheese_plate": "芝士咖啡（摆盘）",
   "item.coffeework.coffee_icecream": "冰淇淋咖啡",
   "block.coffeework.coffee_icecream_plate": "冰淇淋咖啡（摆盘）",
-  "item.coffeework.dirty_pastry_bun": "脏脏包"
+  "item.coffeework.dirty_pastry_bun": "脏脏包",
+  "block.coffeework.soda_machine_bottom": "汽水机",
+  "block.coffeework.soda_machine_top": "汽水机",
+  "jei.coffeework.category.soda_machine": "汽水机",
+  "block.coffeework.soda_drink_plate": "盘装苏打水",
+  "block.coffeework.soda_drink_cola_plate": "盘装可乐",
+  "block.coffeework.soda_drink_lemon_plate": "盘装柠檬苏打",
+  "block.coffeework.soda_drink_berry_plate": "盘装莓果苏打",
+  "block.coffeework.soda_drink_cherry_plate": "盘装樱桃可乐",
+  "block.coffeework.soda_drink_vanilla_plate": "盘装香草苏打",
+  "block.coffeework.soda_drink_apple_plate": "盘装苹果苏打",
+  "block.coffeework.soda_drink_chocolate_plate": "盘装可可苏打",
+  "gui.coffeework.water": "%s / %s mB"
 }

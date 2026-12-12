@@ -29,6 +29,14 @@
     "coffeework:coffee_black_tea_ice",
     "coffeework:coffee_milk_tea_ice",
     "coffeework:coffee_mandarin_drink_ice",
-    "coffeework:coffee_icecream"
+    "coffeework:coffee_icecream",
+    "coffeework:soda_drink",
+    "coffeework:soda_drink_cola",
+    "coffeework:soda_drink_lemon",
+    "coffeework:soda_drink_berry",
+    "coffeework:soda_drink_cherry",
+    "coffeework:soda_drink_vanilla",
+    "coffeework:soda_drink_apple",
+    "coffeework:soda_drink_chocolate"
   ]
 }

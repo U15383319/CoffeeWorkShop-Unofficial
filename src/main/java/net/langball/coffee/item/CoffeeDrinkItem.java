@@ -89,7 +89,7 @@ public final class CoffeeDrinkItem extends Item {
         if (id.equals("espresso") || id.equals("coffee_instant_cup")) {
             return stack;
         }
-        String cupId = id.endsWith("_ice") ? "cup_glass" : "cup";
+        String cupId = id.endsWith("_ice") || id.startsWith("soda_drink") ? "cup_glass" : "cup";
         return new ItemStack(ModItems.get(cupId).get());
     }
 
@@ -130,12 +130,17 @@ public final class CoffeeDrinkItem extends Item {
         return 3;
     }
 
-    private static int servingsUsed(ItemStack stack) {
+    public static int servingsUsed(ItemStack stack) {
         return Math.max(0, stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(SERVINGS_USED));
     }
 
     private void applyDrinkEffects(LivingEntity consumer) {
         if (TeaStoryCompat.applyDrinkEffects(consumer, id)) {
+            return;
+        }
+
+        if (id.startsWith("soda_drink")) {
+            applySodaEffects(consumer);
             return;
         }
 
@@ -188,6 +193,23 @@ public final class CoffeeDrinkItem extends Item {
         }
         if (id.equals("cocoa_gingerbread") || id.equals("coffee_icecream")) {
             addStackingEffect(consumer, MobEffects.REGENERATION, 600, 0);
+        }
+    }
+
+    private void applySodaEffects(LivingEntity consumer) {
+        addStackingEffect(consumer, ModEffects.RELAX, 600, 0);
+        addStackingEffect(consumer, MobEffects.MOVEMENT_SPEED, 400, 0);
+        if (id.equals("soda_drink_cola") || id.equals("soda_drink_cherry")) {
+            addStackingEffect(consumer, ModEffects.CAFFEINE, 1200, 0);
+        }
+        if (id.equals("soda_drink")) {
+            addStackingEffect(consumer, MobEffects.FIRE_RESISTANCE, 400, 0);
+        } else if (id.equals("soda_drink_vanilla")) {
+            addStackingEffect(consumer, MobEffects.ABSORPTION, 600, 0);
+        } else if (id.equals("soda_drink_chocolate")) {
+            addStackingEffect(consumer, MobEffects.DAMAGE_BOOST, 600, 0);
+        } else if (id.equals("soda_drink_lemon") || id.equals("soda_drink_berry") || id.equals("soda_drink_apple")) {
+            addStackingEffect(consumer, MobEffects.REGENERATION, 200, 0);
         }
     }
 

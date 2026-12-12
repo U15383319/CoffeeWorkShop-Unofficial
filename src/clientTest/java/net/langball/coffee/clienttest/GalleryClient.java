@@ -35,8 +35,19 @@ public final class GalleryClient {
         new Shot("03-coffee-garden", 26.8, 122.0, 2.7, 24, 16, 52)
     };
     private static int ticks, stage = -2, since;
+    private static boolean capturedFullTank;
     private static boolean capturedDrop;
     private static int emptyStage = -1;
+    private static int finishedAt;
+    private static int hoverAt;
+    private static boolean hovered;
+
+    @SubscribeEvent
+    public static void hoverTank(net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre event) {
+        if (hoverAt == 0 || !(event.getScreen() instanceof MachineScreen screen)) return;
+        event.setCanceled(true);
+        screen.render(event.getGuiGraphics(), screen.getGuiLeft() + 32, screen.getGuiTop() + 35, event.getPartialTick());
+    }
     private static CompletableFuture<Void> task = CompletableFuture.completedFuture(null);
     private static final Minecraft MC = Minecraft.getInstance();
 
@@ -118,14 +129,14 @@ public final class GalleryClient {
             check(MC.screen instanceof MachineScreen, "wrong machine screen " + MC.screen);
             var menu = ((MachineScreen) MC.screen).getMenu();
             check(menu.kind() == MachineBlock.Kind.fromBlockId(GallerySet.MACHINES[index]), "machine kind");
-            check(menu.slots.size() == (index == 1 ? 38 : 39), "slot count");
+            check(menu.slots.size() == (index == 1 ? 38 : index == 5 ? 40 : 39), "slot count");
             check(!menu.getSlot(menu.layout().machineSlotCount()-1).mayPlace(new ItemStack(ModItems.get("cup").get())), "output slot");
             if (age < 30) return;
-            if (index == 2 && emptyStage != stage) {
+            if ((index == 2 || index == 5) && emptyStage != stage) {
                 for (int slot = 0; slot < menu.layout().machineSlotCount(); slot++) {
                     check(!menu.getSlot(slot).hasItem(), "expected empty machine slot " + slot);
                 }
-                check(menu.burnPixels(14) == 0, "expected idle machine");
+                check(menu.waterAmount() == 0 && menu.burnPixels(14) == 0, "expected idle machine");
                 Path emptyDir = Files.createDirectories(Path.of(output, "machines"));
                 try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
                     image.writeToFile(emptyDir.resolve(menu.kind().serializedName() + "_empty.png"));
@@ -133,8 +144,15 @@ public final class GalleryClient {
                 emptyStage = stage;
                 task = server.submit(() -> {
                     var machine = (MachineBlockEntity) server.overworld().getBlockEntity(pos);
-                    machine.items().setStackInSlot(0, new ItemStack(ModItems.get("cream_apple").get()));
-                    machine.items().setStackInSlot(1, new ItemStack(net.minecraft.world.item.Items.ICE, 4));
+                    if (index == 2) {
+                        machine.items().setStackInSlot(0, new ItemStack(ModItems.get("cream_apple").get()));
+                        machine.items().setStackInSlot(1, new ItemStack(net.minecraft.world.item.Items.ICE, 4));
+                    }
+                    if (index == 5) {
+                        machine.items().setStackInSlot(0, new ItemStack(ModItems.get("soda").get(), 8));
+                        machine.items().setStackInSlot(1, new ItemStack(ModItems.get("cup_glass").get(), 8));
+                        machine.items().setStackInSlot(3, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+                    }
                 });
                 return;
             }
@@ -145,14 +163,42 @@ public final class GalleryClient {
                 }
                 capturedDrop = true;
             }
-            if (index == 1 || index == 2) {
+            if (index == 1 || index == 2 || (index == 5 && !capturedFullTank)) {
                 if (menu.progressPixels(100) < 45) return;
                 check(menu.processingTicks() > 0, "active machine animation");
                 if (index == 1 && (!capturedDrop || menu.processingTicks() % 20 < 17)) return;
+                if (index == 5 && menu.processingTicks() % 14 < 10) return;
+            }
+            if (index == 5) {
+                if (capturedFullTank && (menu.waterAmount() == 1000 || menu.processingTicks() > 0)) return;
+                check(menu.waterAmount() == (capturedFullTank ? 875 : 1000), "tank sync");
+                if (capturedFullTank) {
+                    check(menu.getSlot(3).getItem().is(ModItems.get("soda_drink").get()), "missing soda output");
+                    // A client tick can receive inventory updates before the next frame is rendered.
+                    if (finishedAt == 0) finishedAt = ticks;
+                    if (ticks - finishedAt < 8) return;
+                }
+                check(menu.getSlot(2).getItem().is(net.minecraft.world.item.Items.BUCKET), "refill container");
             }
             Path dir = Files.createDirectories(Path.of(output, "machines"));
+            if (index == 5 && capturedFullTank && !hovered) {
+                if (hoverAt == 0) hoverAt = ticks;
+                if (ticks - hoverAt < 8) return;
+                try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
+                    image.writeToFile(dir.resolve("soda_tank_hover.png"));
+                }
+                hovered = true;
+                hoverAt = 0;
+                finishedAt = ticks;
+                return;
+            }
             try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
-                image.writeToFile(dir.resolve(menu.kind().serializedName() + ".png"));
+                String suffix = index == 5 && capturedFullTank ? "_finished.png" : ".png";
+                image.writeToFile(dir.resolve(menu.kind().serializedName() + suffix));
+            }
+            if (index == 5 && !capturedFullTank) {
+                capturedFullTank = true;
+                return;
             }
             CoffeeWork.LOGGER.info("Gallery verified {} screen, {} slots", menu.kind(), menu.slots.size());
             MC.player.closeContainer();

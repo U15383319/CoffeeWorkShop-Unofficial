@@ -3,12 +3,15 @@ package net.langball.coffee.block.entity;
 import com.mojang.serialization.Codec;
 import net.langball.coffee.CoffeeWork;
 import net.langball.coffee.block.MachineBlock.Kind;
+import net.langball.coffee.block.SodaMachineBlock;
 import net.langball.coffee.registry.ModBlockEntities;
+import net.langball.coffee.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -26,6 +29,23 @@ public record MachinePorts(MachineBlockEntity machine, @Nullable Direction side)
 
     public static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.MACHINE.get(), MachinePorts::new);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.MACHINE.get(),
+                (machine, side) -> machine.waterTank());
+        var top = ModBlocks.get("soda_machine_top").get();
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
+            var bottom = bottom(level.getBlockEntity(pos.below()));
+            return bottom == null ? null : new MachinePorts(bottom, side);
+        }, top);
+        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, be, side) -> {
+            var bottom = bottom(level.getBlockEntity(pos.below()));
+            return bottom == null ? null : bottom.waterTank();
+        }, top);
+    }
+
+    @Nullable
+    private static MachineBlockEntity bottom(BlockEntity be) {
+        return be instanceof MachineBlockEntity machine && machine.getBlockState().getBlock() instanceof SodaMachineBlock
+                ? machine : null;
     }
 
     @Override

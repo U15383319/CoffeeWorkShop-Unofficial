@@ -7,6 +7,8 @@
     "coffeework:coffeemachine_off",
     "coffeework:icecreammachine_off",
     "coffeework:roller_off",
-    "coffeework:oven_off"
+    "coffeework:oven_off",
+    "coffeework:soda_machine_bottom",
+    "coffeework:soda_machine_top"
   ]
 }

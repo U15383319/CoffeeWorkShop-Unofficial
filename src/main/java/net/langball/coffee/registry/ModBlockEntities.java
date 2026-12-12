@@ -29,7 +29,8 @@ public final class ModBlockEntities {
                         || entry.getKey().startsWith("coffeemachine")
                         || entry.getKey().startsWith("icecreammachine")
                         || entry.getKey().startsWith("roller")
-                        || entry.getKey().startsWith("oven"))
+                        || entry.getKey().startsWith("oven")
+                        || entry.getKey().equals("soda_machine_bottom"))
                 .map(entry -> entry.getValue().get())
                 .toArray(Block[]::new);
     }

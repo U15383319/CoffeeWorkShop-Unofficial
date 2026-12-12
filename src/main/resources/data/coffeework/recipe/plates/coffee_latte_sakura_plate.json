@@ -6,7 +6,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:coffee_latte_sakura"
+      "item": "coffeework:coffee_latte_sakura",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {

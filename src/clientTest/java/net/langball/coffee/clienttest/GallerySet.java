@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 final class GallerySet {
-    static final String[] MACHINES = {"grinder_off", "coffeemachine_off", "icecreammachine_off", "roller_off", "oven_off"};
+    static final String[] MACHINES = {"grinder_off", "coffeemachine_off", "icecreammachine_off", "roller_off", "oven_off", "soda_machine_bottom"};
     static BlockPos machine(int i) { return new BlockPos(6 + i, 122, 10); }
     private final ServerLevel level;
 
@@ -59,14 +59,15 @@ final class GallerySet {
         }
         for (int i = 0; i < MACHINES.length; i++) display(6 + i, 122, 10, MACHINES[i]);
         display(5, 122, 10, "double_bag_coffee");
-        display(11, 122, 10, "coldbrew_pot");
-        display(12, 122, 10, "bag_sugar");
+        display(11, 123, 10, "soda_machine_top");
+        display(12, 122, 10, "coldbrew_pot");
+
         display(4, 122, 10, "bag_cocoa");
         put(3, 122, 10, Blocks.POTTED_FERN);
         put(13, 122, 10, Blocks.POTTED_POPPY);
-        String[] treats = {"cake_lemon", "coffee_latte_ice_plate", "cake_schwarzwald",
+        String[] treats = {"cake_lemon", "soda_drink_apple_plate", "cake_schwarzwald",
                 "coffee_turkey_plate", "cake_berry", "coffee_latte_plate", "cake_carrot",
-                "cocoa_ice_plate", "mousse_chocolate", "espresso_plate", "cake_redvelvet"};
+                "soda_drink_cola_plate", "mousse_chocolate", "espresso_plate", "cake_redvelvet"};
         for (int i = 0; i < treats.length; i++) display(i + 3, 122, 7, treats[i]);
         for (int x : new int[]{2, 14}) {
             put(x, 122, 7, Blocks.LANTERN);

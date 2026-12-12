@@ -3,6 +3,9 @@ package net.langball.coffee.registry;
 import net.langball.coffee.CoffeeWork;
 import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.recipe.MachineRecipe;
+import net.langball.coffee.recipe.FullDrinkIngredient;
+import net.neoforged.neoforge.common.crafting.IngredientType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
@@ -41,6 +44,10 @@ public final class ModRecipes {
     }
 
     public static void register(IEventBus bus) {
+        DeferredRegister<IngredientType<?>> ingredients =
+                DeferredRegister.create(NeoForgeRegistries.INGREDIENT_TYPES, CoffeeWork.MODID);
+        ingredients.register("full_drink", () -> FullDrinkIngredient.TYPE);
+        ingredients.register(bus);
         TYPES.register(bus);
         SERIALIZERS.register(bus);
     }

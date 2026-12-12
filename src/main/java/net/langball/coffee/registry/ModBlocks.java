@@ -8,6 +8,8 @@ import net.langball.coffee.block.LegacyCakeBlock;
 import net.langball.coffee.block.LegacyDirectionalBlock;
 import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.block.PlateBlock;
+import net.langball.coffee.block.SodaMachineBlock;
+import net.langball.coffee.block.SodaMachineTopBlock;
 import net.langball.coffee.block.VanillaCropBlock;
 import net.langball.coffee.content.ContentCatalog;
 import net.minecraft.world.level.block.Block;
@@ -53,6 +55,8 @@ public final class ModBlocks {
         String kind = ContentCatalog.BLOCK_KINDS.getOrDefault(id, "plain");
         return switch (kind) {
             case "machine" -> new MachineBlock(MachineBlock.Kind.fromBlockId(id), id.endsWith("_on"));
+            case "soda_machine" -> new SodaMachineBlock();
+            case "soda_machine_top" -> new SodaMachineTopBlock();
             case "directional" -> id.endsWith("_plate")
                     ? new DrinkServingBlock(id, directionalProperties(id))
                     : id.equals("plate")

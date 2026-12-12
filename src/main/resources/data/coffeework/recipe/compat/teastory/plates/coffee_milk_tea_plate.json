@@ -12,7 +12,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:coffee_milk_tea"
+      "item": "coffeework:coffee_milk_tea",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {
