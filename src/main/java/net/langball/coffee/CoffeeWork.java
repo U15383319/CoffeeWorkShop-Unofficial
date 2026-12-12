@@ -14,8 +14,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.langball.coffee.block.entity.MachinePorts;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.slf4j.Logger;
 
 @Mod(CoffeeWork.MODID)
@@ -24,9 +24,8 @@ public final class CoffeeWork {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public CoffeeWork(IEventBus modBus, ModContainer container) {
-        modBus.addListener((RegisterCapabilitiesEvent event) ->
-                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.MACHINE.get(),
-                        (machine, side) -> machine.items()));
+        modBus.addListener(MachinePorts::register);
+        modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(MachinePorts.COOLANT_TICKS));
 
         ModBlocks.register(modBus);
         ModSounds.register(modBus);

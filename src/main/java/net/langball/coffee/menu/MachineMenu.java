@@ -63,8 +63,19 @@ public final class MachineMenu extends AbstractContainerMenu {
         ItemStack copy = source.copy();
         if (index < layout.machineSlotCount()) {
             if (!moveItemStackTo(source, layout.machineSlotCount(), slots.size(), true)) return ItemStack.EMPTY;
-        } else if (!moveItemStackTo(source, 0, layout.insertionSlotEnd(), false)) {
-            return ItemStack.EMPTY;
+        } else {
+            int target = machine.hasRecipe(source) ? 0 : -1;
+            for (int i = 1; target < 0 && i < layout.machineSlotCount() - 1; i++) {
+                if (getSlot(i).mayPlace(source)) target = i;
+            }
+            if (target >= 0) {
+                if (!moveItemStackTo(source, target, target + 1, false)) return ItemStack.EMPTY;
+            } else {
+                int start = layout.machineSlotCount();
+                boolean hotbar = index >= start + 27;
+                if (!moveItemStackTo(source, hotbar ? start : start + 27,
+                        hotbar ? start + 27 : slots.size(), false)) return ItemStack.EMPTY;
+            }
         }
 
         if (source.isEmpty()) slot.set(ItemStack.EMPTY);

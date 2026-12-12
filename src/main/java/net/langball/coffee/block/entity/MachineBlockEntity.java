@@ -19,7 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -32,20 +31,29 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_FUEL = 1;
     public static final int SLOT_OUTPUT = 2;
-    public static final int SLOT_COUNT = 3;
     public static final int DATA_COUNT = 4;
 
-    private final ItemStackHandler items = new ItemStackHandler(SLOT_COUNT) {
-        @Override
-        public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            return slot != SLOT_OUTPUT;
-        }
+    private final ItemStackHandler items;
+    private int remainders;
 
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
+    private ItemStackHandler createInventory() {
+        return new ItemStackHandler(3) {
+            @Override
+            public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+                return switch (slot) {
+                    case SLOT_INPUT -> true;
+                    case SLOT_FUEL -> kind() != MachineBlock.Kind.COFFEE_MACHINE && fuelDuration(kind(), stack) > 0;
+                    default -> false;
+                };
+            }
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                remainders &= ~(1 << slot);
+                setChanged();
+            }
+        };
+    }
 
     private int burnTime;
     private int burnTimeTotal;
@@ -83,6 +91,16 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MACHINE.get(), pos, state);
+        items = createInventory();
+    }
+
+    public boolean hasRecipe(ItemStack stack) {
+        return level != null && !stack.isEmpty() && level.getRecipeManager()
+                .getRecipeFor(ModRecipes.type(kind()).get(), new SingleRecipeInput(stack), level).isPresent();
+    }
+
+    public boolean isRemainder(int slot) {
+        return (remainders & (1 << slot)) != 0;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity machine) {
@@ -96,12 +114,13 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             machine.burnTime--;
         }
 
+        boolean requiresFuel = kind != MachineBlock.Kind.COFFEE_MACHINE;
         boolean canProcess = recipe.filter(machine::canAcceptResult).isPresent();
-        if (canProcess && kind != MachineBlock.Kind.COFFEE_MACHINE && machine.burnTime <= 0) {
+        if (canProcess && requiresFuel && machine.burnTime <= 0) {
             machine.consumeFuel(kind);
         }
 
-        boolean running = canProcess && (kind == MachineBlock.Kind.COFFEE_MACHINE || machine.burnTime > 0);
+        boolean running = canProcess && (!requiresFuel || machine.burnTime > 0);
         if (running) {
             MachineRecipe activeRecipe = recipe.orElseThrow();
             machine.progressTotal = Math.max(1, activeRecipe.processingTime());
@@ -132,16 +151,13 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         returnCraftingRemainder(SLOT_FUEL, consumed);
     }
 
-    private static int fuelDuration(MachineBlock.Kind kind, ItemStack stack) {
+    public static int fuelDuration(MachineBlock.Kind kind, ItemStack stack) {
         if (stack.isEmpty()) {
             return 0;
         }
         if (kind == MachineBlock.Kind.ICECREAM_MACHINE) {
-            if (stack.is(Items.SNOWBALL)) return 100;
-            if (stack.is(Blocks.ICE.asItem())) return 200;
-            if (stack.is(Blocks.PACKED_ICE.asItem())) return 400;
-            if (stack.is(Blocks.BLUE_ICE.asItem())) return 800;
-            return 0;
+            Integer ticks = stack.getItemHolder().getData(MachinePorts.COOLANT_TICKS);
+            return ticks == null ? 0 : ticks;
         }
         return stack.getBurnTime(RecipeType.SMELTING);
     }
@@ -171,7 +187,12 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         if (!consumed.hasCraftingRemainingItem()) {
             return;
         }
-        ItemStack remaining = items.insertItem(preferredSlot, consumed.getCraftingRemainingItem(), false);
+        ItemStack remaining = consumed.getCraftingRemainingItem();
+        if (items.getStackInSlot(preferredSlot).isEmpty()) {
+            items.setStackInSlot(preferredSlot, remaining);
+            remainders |= 1 << preferredSlot;
+            return;
+        }
         if (!remaining.isEmpty() && level != null) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), remaining);
         }
@@ -229,6 +250,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Items", items.serializeNBT(registries));
+        tag.putInt("Remainders", remainders);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnTimeTotal", burnTimeTotal);
         tag.putInt("Progress", progress);
@@ -238,7 +260,10 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     @Override
     public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        items.deserializeNBT(registries, tag.getCompound("Items"));
+        CompoundTag inventory = tag.getCompound("Items").copy();
+        inventory.putInt("Size", items.getSlots());
+        items.deserializeNBT(registries, inventory);
+        remainders = tag.getInt("Remainders");
         burnTime = tag.getInt("BurnTime");
         burnTimeTotal = tag.getInt("BurnTimeTotal");
         progress = tag.getInt("Progress");
