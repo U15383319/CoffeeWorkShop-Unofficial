@@ -1,19 +1,16 @@
-## Coffee Workshop: Rebrewed `1.1.0+forge.1.20.1`
+# Coffee Workshop: Rebrewed
 
-Legacy classics return! This update restores curated, distinctive café items and blocks from Coffee Workshop's history without adding redundant machine overlap.
+## 1.1.0+forge.1.20.1
 
-### ✨ What's New
-- **Turkish Coffee Brewing Line**: Craft a copper **Turkish Coffee Pot**, fill it with coffee powder, spices, sugar, and water, brew it in a **Furnace, Smoker, or Campfire**, and pour **Turkish Coffee** (returning the empty pot!). Grants bold Speed II, Haste II, Caffeine II, Relax II, and brief Fire Resistance.
-- **4 Restored Specialty Drinks** (all supporting multi-serving cups, table plating, custom buffs, and Tough As Nails temperature/thirst):
-  - **Gingerbread Cocoa** (cozy cocoa + Regeneration)
-  - **Marshmallow Cocoa** (cozy cocoa + Absorption)
-  - **Cheese Foam Coffee** (espresso + milk + cheese → Golden Heart & Resistance)
-  - **Ice Cream Coffee** (espresso + milk + vanilla ice cream → cooling dessert coffee with Regeneration & Fire Resistance)
-- **2 Restored Desserts**:
-  - **Carrot Cake** (`cake_carrot`) — Placeable, sliceable decorated carrot cake with a new JAPPA-style item icon.
-  - **Dirty Chocolate Bun** (`dirty_pastry_bun`) — Rich chocolate-coated pastry crafted from a Chocolate Croissant, Chocolate Cream, and Cocoa Powder.
-- **Guidebook & Localization**: Updated the Patchouli guidebook (`en_us` / `zh_cn`) with a Turkish Coffee Pot entry, with full `en_us`, `zh_cn`, and `ja_jp` translations.
+**Minecraft 1.20.1 · Forge 47.3.0 or later in the 47.x series · Java 17**
 
-### 📋 Requirements
-- **Minecraft**: `1.20.1`
-- **Forge**: `47.3.0+` (47.x)
+### Drinks and desserts
+
+- Brew Turkish coffee in a copper pot. Fill it with coffee powder, spices, sugar and water, heat it in a furnace, smoker or over a campfire, then pour a cup and reuse the pot.
+- Serve gingerbread cocoa, marshmallow cocoa, cheese foam coffee and ice cream coffee. Each drink has its own effects and can be served on a plate.
+- Slice a carrot cake at the table or coat a chocolate croissant with chocolate cream and cocoa powder to make a dirty chocolate bun.
+
+### Art and translations
+
+- Refined cake, mousse and dough textures, corrected cake icons and fixed texture alignment on processing machines.
+- Added a Turkish coffee pot entry to the English and Simplified Chinese Patchouli guides. The new items and blocks also have Japanese translations.

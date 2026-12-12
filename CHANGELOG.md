@@ -1,23 +1,19 @@
-# Changelog
+# Coffee Workshop: Rebrewed
 
-All notable changes to **Coffee Workshop: Rebrewed** (`coffeework`) are documented in this file.
+## 1.1.0+forge.1.20.1
 
-This project is an unofficial Minecraft Forge 1.20.1 port and visual remaster based on **Coffee Workshop v1.2.8.1** (Minecraft 1.12.2) by **langball**.
+**Minecraft 1.20.1 · Forge 47.3.0 or later in the 47.x series · Java 17**
 
----
+### Drinks and desserts
 
-## [1.1.0+forge.1.20.1]
+- Brew Turkish coffee in a copper pot. Fill it with coffee powder, spices, sugar and water, heat it in a furnace, smoker or over a campfire, then pour a cup and reuse the pot.
+- Serve gingerbread cocoa, marshmallow cocoa, cheese foam coffee and ice cream coffee. Each drink has its own effects and can be served on a plate.
+- Slice a carrot cake at the table or coat a chocolate croissant with chocolate cream and cocoa powder to make a dirty chocolate bun.
 
-### Added
-- **Turkish Coffee Brewing Line** (standalone open-heat route separate from the Coffee Machine):
-  - Restored **Turkish Coffee Pot** (`turkey_coffee_pot`, craftable from copper ingots and sticks), unheated filled pot (`turkey_coffee_pot_unheated`, filled with coffee powder, spices, sugar, and water), and brewed pot (`turkey_coffee_pot_heated`, cookable in furnaces, smokers, or over campfires).
-  - Restored **Turkish Coffee** (`coffee_turkey`) and its placeable plated block (`coffee_turkey_plate`), returning the empty pot upon pouring and granting bold Speed II, Haste II, Caffeine II, Relax II, and brief Fire Resistance.
-- **Restored Specialty Drinks & Desserts**:
-  - Restored **Gingerbread Cocoa** (`cocoa_gingerbread`), **Marshmallow Cocoa** (`cocoa_marshmallow`), **Cheese Foam Coffee** (`coffee_cheese`), and **Ice Cream Coffee** (`coffee_icecream`), each with handheld cup models, placeable plated blocks, distinctive drink buffs, and Tough As Nails hydration/temperature support.
-  - Restored placeable **Carrot Cake** (`cake_carrot`) with a new JAPPA-style item icon and frosting recipe.
-  - Restored **Dirty Chocolate Bun** (`dirty_pastry_bun`) crafted from a Chocolate Croissant, Chocolate Cream, and Cocoa Powder.
-- **Guidebook & Localization**:
-  - Added a **Turkish Coffee Pot** entry to the bilingual Patchouli guidebook (`en_us` / `zh_cn`), plus full `en_us`, `zh_cn`, and `ja_jp` translations for all restored items and blocks.
+### Art and translations
+
+- Refined cake, mousse and dough textures, corrected cake icons and fixed texture alignment on processing machines.
+- Added a Turkish coffee pot entry to the English and Simplified Chinese Patchouli guides. The new items and blocks also have Japanese translations.
 
 ---
 
