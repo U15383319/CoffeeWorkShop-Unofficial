@@ -1,0 +1,17 @@
+{
+  "name": "Soda Machine",
+  "category": "coffeework:machines",
+  "icon": "coffeework:soda_machine_bottom",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "coffeework:soda_machine_bottom",
+      "text": "The Soda Machine uses snowballs or ice to turn baking soda into soda water."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place a glass cup on the left, baking soda above the snowflake and a coolant below it. At a crafting table, flavor a full glass of soda water with syrup or mix it with espresso and ice slag for a sparkling Americano."
+    }
+  ]
+}

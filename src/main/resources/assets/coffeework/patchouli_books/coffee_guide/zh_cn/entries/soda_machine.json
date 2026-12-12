@@ -1,0 +1,17 @@
+{
+  "name": "汽水机",
+  "category": "coffeework:machines",
+  "icon": "coffeework:soda_machine_bottom",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "coffeework:soda_machine_bottom",
+      "text": "汽水机以雪球或冰块为冷源，将小苏打制成苏打水。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "左侧放入玻璃杯，上方放入小苏打，下方添入冷源。取出整杯苏打水，可在工作台上加糖浆调味，也可与浓缩咖啡、冰渣调成气泡美式。"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/grinder",
+  "criteria": {
+    "soda_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:soda_machine_bottom"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:soda_machine_bottom"
+    },
+    "title": {
+      "translate": "advancement.coffeework.soda_machine"
+    },
+    "description": {
+      "translate": "advancement.coffeework.soda_machine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "soda_machine"
+    ]
+  ]
+}

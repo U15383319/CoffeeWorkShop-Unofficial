@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/coffee_powder",
+  "criteria": {
+    "turkish_coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:coffee_turkey"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:coffee_turkey"
+    },
+    "title": {
+      "translate": "advancement.coffeework.turkish_coffee"
+    },
+    "description": {
+      "translate": "advancement.coffeework.turkish_coffee.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "turkish_coffee"
+    ]
+  ]
+}
