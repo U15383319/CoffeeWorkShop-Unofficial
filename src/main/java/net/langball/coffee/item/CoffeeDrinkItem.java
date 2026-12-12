@@ -175,7 +175,8 @@ public final class CoffeeDrinkItem extends Item {
         }
 
         addFruitEffects(consumer, vanillaAmplifier);
-        if (id.contains("caramel") || id.contains("macchiato") || id.equals("coffee_cheese")) {
+        if (id.contains("caramel") || id.contains("cappuccino") || id.contains("macchiato")
+                || id.equals("coffee_cheese")) {
             addStackingEffect(consumer, MobEffects.DAMAGE_RESISTANCE, relaxDuration, vanillaAmplifier);
         }
         if (id.contains("chocolate") || id.contains("mochaccino") || id.startsWith("cocoa")) {
@@ -199,16 +200,16 @@ public final class CoffeeDrinkItem extends Item {
     private void applySodaEffects(LivingEntity consumer) {
         addStackingEffect(consumer, ModEffects.RELAX, 600, 0);
         addStackingEffect(consumer, MobEffects.MOVEMENT_SPEED, 400, 0);
+        addStackingEffect(consumer, MobEffects.FIRE_RESISTANCE, 400, 0);
         if (id.equals("soda_drink_cola") || id.equals("soda_drink_cherry")) {
             addStackingEffect(consumer, ModEffects.CAFFEINE, 1200, 0);
         }
-        if (id.equals("soda_drink")) {
-            addStackingEffect(consumer, MobEffects.FIRE_RESISTANCE, 400, 0);
-        } else if (id.equals("soda_drink_vanilla")) {
+        if (id.equals("soda_drink_vanilla")) {
             addStackingEffect(consumer, MobEffects.ABSORPTION, 600, 0);
         } else if (id.equals("soda_drink_chocolate")) {
             addStackingEffect(consumer, MobEffects.DAMAGE_BOOST, 600, 0);
-        } else if (id.equals("soda_drink_lemon") || id.equals("soda_drink_berry") || id.equals("soda_drink_apple")) {
+        } else if (id.equals("soda_drink_lemon") || id.equals("soda_drink_berry")
+                || id.equals("soda_drink_apple") || id.equals("soda_drink_cherry")) {
             addStackingEffect(consumer, MobEffects.REGENERATION, 200, 0);
         }
     }
