@@ -86,6 +86,11 @@ minecraft {
         }
 
         client {
+            if (project.hasProperty('clientTest')) {
+                workingDirectory project.file('build/forge-client-test')
+                property 'coffeework.clientTest', 'true'
+                args '--width', '1440', '--height', '810'
+            }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
         }
@@ -294,4 +299,32 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Only the isolated development client should load the test driver.
+if (project.hasProperty('clientTest')) {
+    sourceSets.main.java.srcDir 'src/clientTest/java'
+    tasks.named('jar') { exclude 'net/langball/coffee/clienttest/**' }
+    tasks.matching { it.name == 'runClient' }.configureEach {
+        doFirst {
+            def dir = file('build/forge-client-test')
+            dir.mkdirs()
+            new File(dir, 'options.txt').text = '''onboardAccessibility:false
+tutorialStep:none
+pauseOnLostFocus:false
+renderDistance:6
+simulationDistance:5
+enableVsync:false
+maxFps:60
+guiScale:3
+soundCategory_master:0.0
+'''
+        }
+        doLast {
+            def log = file('build/forge-client-test/logs/latest.log')
+            if (!log.isFile() || !log.getText('ISO-8859-1').contains('Forge client test passed')) {
+                throw new GradleException('Forge client exited before completing the tests')
+            }
+        }
+    }
 }

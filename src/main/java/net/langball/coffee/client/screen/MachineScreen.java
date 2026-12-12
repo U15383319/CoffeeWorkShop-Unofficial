@@ -2,6 +2,7 @@ package net.langball.coffee.client.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.langball.coffee.CoffeeWork;
+import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.menu.MachineGuiLayout;
 import net.langball.coffee.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,6 +14,18 @@ import net.minecraft.world.entity.player.Inventory;
 public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     public MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        // The ice cream machine's cooling indicator occupies the center of the title row.
+        if (menu.kind() == MachineBlock.Kind.ICECREAM_MACHINE && font.width(title) > 70) {
+            graphics.drawWordWrap(font, title, titleLabelX, titleLabelY,
+                    menu.layout().inputX() - titleLabelX - 3, 0x404040);
+            graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
+        } else {
+            super.renderLabels(graphics, mouseX, mouseY);
+        }
     }
 
     @Override
