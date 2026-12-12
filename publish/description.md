@@ -15,7 +15,7 @@ Install the file that matches your Minecraft version and loader. All integration
 
 - **Grow your ingredients.** Find wild coffee trees and blueberry bushes, trade with farmers for coffee seeds and grow vanilla. Mine sodium bicarbonate ore for baking soda.
 - **Brew more than 50 drinks.** Pull espresso, make flavored lattes, steep cold brew or heat a Turkish coffee pot over a campfire. Try iced cocoa in summer and gingerbread cocoa in winter.
-- **Make soda on 1.21.1.** One bucket of water makes eight servings. Add baking soda and glass cups to the soda machine, then mix the sparkling water with fruit or syrup at a crafting table.
+- **Make soda on 1.21.1.** Add baking soda, glass cups and a coolant such as ice to the soda machine, then mix the sparkling water with fruit or syrup at a crafting table.
 - **Run a bakery.** Use the thermal grinder, thermal roller, clay oven, coffee machine and ice cream machine to turn raw ingredients into pastries, ice cream and drinks. Connect hoppers to keep production moving.
 - **Set the table.** Place cups and iced glasses on plates and share more than 20 sliceable cakes, including carrot cake, red velvet and tiramisu.
 

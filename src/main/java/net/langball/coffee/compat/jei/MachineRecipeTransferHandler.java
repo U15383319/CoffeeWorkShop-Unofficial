@@ -1,5 +1,6 @@
 package net.langball.coffee.compat.jei;
 
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferContext;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
 import java.util.Optional;
 import java.util.function.BiPredicate;
 
@@ -22,16 +24,22 @@ public final class MachineRecipeTransferHandler<R> implements IRecipeTransferHan
     private final BiPredicate<MachineBlock.Kind, R> matches;
     private final RecipeType<R> recipeType;
     private final IRecipeTransferHandlerHelper helper;
-    private final IRecipeTransferHandler<MachineMenu, R> delegate;
+    private final EnumMap<MachineBlock.Kind, IRecipeTransferHandler<MachineMenu, R>> delegates =
+            new EnumMap<>(MachineBlock.Kind.class);
 
     public MachineRecipeTransferHandler(RecipeType<R> recipeType, IRecipeTransferHandlerHelper helper,
-                                        MachineBlock.Kind layoutKind, int first, int count, BiPredicate<MachineBlock.Kind, R> matches) {
+                                        BiPredicate<MachineBlock.Kind, R> matches, MachineBlock.Kind... kinds) {
         this.matches = matches;
         this.recipeType = recipeType;
         this.helper = helper;
-        int inventoryStart = MachineGuiLayout.forKind(layoutKind).machineSlotCount();
-        this.delegate = helper.createUnregisteredRecipeTransferHandler(helper.createBasicRecipeTransferInfo(
-                MachineMenu.class, ModMenus.MACHINE.get(), recipeType, first, count, inventoryStart, 36));
+        boolean supply = recipeType.equals(CoolantCategory.TYPE) || recipeType.equals(RecipeTypes.FUELING);
+        for (var kind : kinds) {
+            var layout = MachineGuiLayout.forKind(kind);
+            int inputs = layout.soda() ? 2 : 1;
+            delegates.put(kind, helper.createUnregisteredRecipeTransferHandler(helper.createBasicRecipeTransferInfo(
+                    MachineMenu.class, ModMenus.MACHINE.get(), recipeType, supply ? inputs : 0, supply ? 1 : inputs,
+                    layout.machineSlotCount(), 36)));
+        }
     }
 
     @Override
@@ -52,7 +60,8 @@ public final class MachineRecipeTransferHandler<R> implements IRecipeTransferHan
     @Override
     public IRecipeTransferError transferRecipe(IRecipeTransferContext<R, MachineMenu> context,
                                                boolean doTransfer) {
-        if (!matches.test(context.getContainer().kind(), context.getRecipe())) {
+        var delegate = delegates.get(context.getContainer().kind());
+        if (delegate == null || !matches.test(context.getContainer().kind(), context.getRecipe())) {
             return wrongMachine();
         }
         return delegate.transferRecipe(context, doTransfer);
@@ -69,7 +78,8 @@ public final class MachineRecipeTransferHandler<R> implements IRecipeTransferHan
     public IRecipeTransferError transferRecipe(MachineMenu menu, R recipe,
                                                IRecipeSlotsView recipeSlots, Player player,
                                                boolean maxTransfer, boolean doTransfer) {
-        if (!matches.test(menu.kind(), recipe)) {
+        var delegate = delegates.get(menu.kind());
+        if (delegate == null || !matches.test(menu.kind(), recipe)) {
             return wrongMachine();
         }
         return delegate.transferRecipe(menu, recipe, recipeSlots, player, maxTransfer, doTransfer);

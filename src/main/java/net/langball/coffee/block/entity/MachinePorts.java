@@ -29,16 +29,10 @@ public record MachinePorts(MachineBlockEntity machine, @Nullable Direction side)
 
     public static void register(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.MACHINE.get(), MachinePorts::new);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.MACHINE.get(),
-                (machine, side) -> machine.waterTank());
         var top = ModBlocks.get("soda_machine_top").get();
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
             var bottom = bottom(level.getBlockEntity(pos.below()));
             return bottom == null ? null : new MachinePorts(bottom, side);
-        }, top);
-        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, be, side) -> {
-            var bottom = bottom(level.getBlockEntity(pos.below()));
-            return bottom == null ? null : bottom.waterTank();
         }, top);
     }
 

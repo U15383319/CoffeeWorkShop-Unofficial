@@ -13,9 +13,6 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -95,24 +92,39 @@ public final class CoffeeGameTests {
         var top = level.getCapability(Capabilities.ItemHandler.BLOCK, pos.above(), Direction.UP);
         var side = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.WEST);
         var bottom = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.DOWN);
-        var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos.above(), Direction.WEST);
-        helper.assertTrue(tank.fill(new FluidStack(Fluids.LAVA, 1000), FluidAction.SIMULATE) == 0
-                && tank.fill(new FluidStack(Fluids.WATER, 2000), FluidAction.SIMULATE) == 1000, "Tank filtering");
+        helper.assertTrue(level.getCapability(Capabilities.FluidHandler.BLOCK, pos, Direction.WEST) == null
+                && level.getCapability(Capabilities.FluidHandler.BLOCK, pos.above(), Direction.WEST) == null, "Fluid handler");
         helper.assertTrue(!top.isItemValid(0, new ItemStack(Items.DIRT)) && !side.isItemValid(0, item("soda"))
-                && !top.isItemValid(1, item("cup_glass")) && !bottom.isItemValid(0, item("soda")), "Port filtering");
-        helper.assertTrue(side.insertItem(3, new ItemStack(Items.WATER_BUCKET), false).isEmpty(), "Water rejected");
-        for (int cup = 1; cup <= 8; cup++) {
-            helper.assertTrue(top.insertItem(0, item("soda"), false).isEmpty()
-                    && side.insertItem(1, item("cup_glass"), false).isEmpty(), "Inputs rejected");
-            helper.assertTrue(bottom.extractItem(0, 1, true).isEmpty(), "Raw ingredient exposed");
-            for (int tick = 0; tick < 100; tick++) {
-                MachineBlockEntity.serverTick(level, pos, level.getBlockState(pos), machine);
+                && !top.isItemValid(3, item("cup_glass")) && !bottom.isItemValid(0, item("soda"))
+                && !top.isItemValid(1, new ItemStack(Items.ICE)) && !side.isItemValid(1, new ItemStack(Items.COAL))
+                && !side.isItemValid(1, new ItemStack(Items.WATER_BUCKET)), "Port filtering");
+        Runnable tick = () -> MachineBlockEntity.serverTick(level, pos, level.getBlockState(pos), machine);
+        int cups = 1;
+        for (var coolant : List.of(Items.SNOWBALL, Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE)) {
+            helper.assertTrue(side.insertItem(1, new ItemStack(coolant), false).isEmpty(), "Coolant rejected");
+            tick.run();
+            helper.assertTrue(side.getStackInSlot(1).is(coolant), "Idle coolant consumed");
+            for (int cup = 0; cup < cups; cup++) {
+                helper.assertTrue(top.insertItem(0, item("soda"), false).isEmpty()
+                        && side.insertItem(3, item("cup_glass"), false).isEmpty(), "Inputs rejected");
+                helper.assertTrue(bottom.extractItem(0, 1, true).isEmpty(), "Raw ingredient exposed");
+                for (int t = 0; t < 99; t++) tick.run();
+                helper.assertTrue(bottom.getStackInSlot(2).isEmpty(), "Early output");
+                tick.run();
+                helper.assertTrue(bottom.extractItem(2, 1, false).is(ModItems.get("soda_drink").get()), "Cup " + cup);
             }
-            helper.assertTrue(bottom.extractItem(2, 1, false).is(ModItems.get("soda_drink").get()), "Cup " + cup);
-            helper.assertTrue(tank.getFluidInTank(0).getAmount() == 1000 - cup * 125, "Water after cup " + cup);
+            helper.assertTrue(machine.data().get(0) == 1 && side.getStackInSlot(1).isEmpty(), "Duration " + coolant);
+            cups *= 2;
         }
-        helper.assertTrue(bottom.extractItem(3, 1, false).is(Items.BUCKET), "Missing bucket");
-        helper.assertTrue(tank.fill(new FluidStack(Fluids.WATER, 250), FluidAction.EXECUTE) == 250, "Pipe refill");
+        top.insertItem(0, item("soda").copyWithCount(2), false);
+        side.insertItem(3, item("cup_glass").copyWithCount(2), false);
+        tick.run();
+        helper.assertTrue(machine.processingProgress() == 0, "Started without coolant");
+        side.insertItem(1, new ItemStack(Items.ICE, 2), false);
+        for (int t = 0; t < 210; t++) tick.run();
+        helper.assertTrue(machine.data().get(0) == 0 && side.getStackInSlot(1).getCount() == 1
+                && top.getStackInSlot(0).getCount() == 1 && side.getStackInSlot(3).getCount() == 1
+                && bottom.extractItem(2, 1, false).is(ModItems.get("soda_drink").get()), "Blocked consumption");
         level.destroyBlock(pos.above(), true);
         helper.assertTrue(level.isEmptyBlock(pos) && level.isEmptyBlock(pos.above()), "Orphaned machine");
         helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
@@ -133,6 +145,21 @@ public final class CoffeeGameTests {
             helper.assertContainerContains(local.below(), Items.BUCKET);
             helper.assertContainerContains(local.below(), ModItems.get("milk_form").get());
         });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 160)
+    public static void hopperCollectsSoda(GameTestHelper helper) {
+        var local = new BlockPos(1, 1, 1);
+        helper.setBlock(local.below(), Blocks.HOPPER);
+        helper.setBlock(local, ModBlocks.get("soda_machine_bottom").get());
+        helper.setBlock(local.above(), ModBlocks.get("soda_machine_top").get());
+        var pos = helper.absolutePos(local);
+        var top = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, pos.above(), Direction.UP);
+        var side = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, pos.above(), Direction.WEST);
+        top.insertItem(0, item("soda"), false);
+        side.insertItem(1, new ItemStack(Items.SNOWBALL), false);
+        side.insertItem(3, item("cup_glass"), false);
+        helper.succeedWhen(() -> helper.assertContainerContains(local.below(), ModItems.get("soda_drink").get()));
     }
 
     @GameTest(template = "empty")

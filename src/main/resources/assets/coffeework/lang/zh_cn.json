@@ -763,7 +763,6 @@
   "block.coffeework.soda_drink_vanilla_plate": "盘装香草苏打",
   "block.coffeework.soda_drink_apple_plate": "盘装苹果苏打",
   "block.coffeework.soda_drink_chocolate_plate": "盘装可可苏打",
-  "gui.coffeework.water": "%s / %s mB",
   "jei.coffeework.category.coolant": "冷源",
   "jei.coffeework.cooling_time": "制冷 %s 秒"
 }

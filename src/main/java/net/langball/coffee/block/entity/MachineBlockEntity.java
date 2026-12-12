@@ -16,14 +16,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.langball.coffee.registry.ModItems;
-import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -36,15 +31,10 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_FUEL = 1;
     public static final int SLOT_OUTPUT = 2;
-    // Keep legacy slot indices stable. The soda machine uses the fuel position for glasses.
-    public static final int SLOT_GLASS = SLOT_FUEL;
-    public static final int SLOT_WATER = 3;
-    public static final int DATA_COUNT = 5;
-    public static final int BUCKET = 1000;
-    public static final int PER_CUP = BUCKET / 8;
+    public static final int SLOT_GLASS = 3;
+    public static final int DATA_COUNT = 4;
 
     private final ItemStackHandler items;
-    @Nullable private final FluidTank water;
     private int remainders;
 
     private ItemStackHandler createInventory(boolean soda) {
@@ -53,9 +43,8 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             public boolean isItemValid(int slot, @NotNull ItemStack stack) {
                 return switch (slot) {
                     case SLOT_INPUT -> true;
-                    case SLOT_FUEL -> soda ? stack.is(ModItems.get("cup_glass").get())
-                            : kind() != MachineBlock.Kind.COFFEE_MACHINE && fuelDuration(kind(), stack) > 0;
-                    case SLOT_WATER -> soda && stack.is(Items.WATER_BUCKET);
+                    case SLOT_FUEL -> kind() != MachineBlock.Kind.COFFEE_MACHINE && fuelDuration(kind(), stack) > 0;
+                    case SLOT_GLASS -> soda && stack.is(ModItems.get("cup_glass").get());
                     default -> false;
                 };
             }
@@ -81,7 +70,6 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
                 case 1 -> burnTimeTotal;
                 case 2 -> progress;
                 case 3 -> progressTotal;
-                case 4 -> water == null ? 0 : water.getFluidAmount();
                 default -> 0;
             };
         }
@@ -105,19 +93,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MACHINE.get(), pos, state);
-        boolean soda = kind() == MachineBlock.Kind.SODA_MACHINE;
-        items = createInventory(soda);
-        water = soda ? new FluidTank(BUCKET, stack -> stack.is(Fluids.WATER)) {
-            @Override
-            protected void onContentsChanged() {
-                setChanged();
-            }
-        } : null;
-    }
-
-    @Nullable
-    public IFluidHandler waterTank() {
-        return water;
+        items = createInventory(kind() == MachineBlock.Kind.SODA_MACHINE);
     }
 
     public boolean hasRecipe(ItemStack stack) {
@@ -127,16 +103,6 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
 
     public boolean isRemainder(int slot) {
         return (remainders & (1 << slot)) != 0;
-    }
-
-    private boolean prepareSoda() {
-        if (water == null) return true;
-        // A bucket is indivisible. Leave it pending until the tank can hold all eight cups.
-        if (water.isEmpty() && items.getStackInSlot(SLOT_WATER).is(Items.WATER_BUCKET)) {
-            water.fill(new FluidStack(Fluids.WATER, BUCKET), IFluidHandler.FluidAction.EXECUTE);
-            returnCraftingRemainder(SLOT_WATER, items.extractItem(SLOT_WATER, 1, false));
-        }
-        return water.getFluidAmount() >= PER_CUP && items.getStackInSlot(SLOT_GLASS).is(ModItems.get("cup_glass").get());
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity machine) {
@@ -150,8 +116,10 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             machine.burnTime--;
         }
 
-        boolean requiresFuel = kind != MachineBlock.Kind.COFFEE_MACHINE && kind != MachineBlock.Kind.SODA_MACHINE;
-        boolean canProcess = machine.prepareSoda() && recipe.filter(machine::canAcceptResult).isPresent();
+        boolean requiresFuel = kind != MachineBlock.Kind.COFFEE_MACHINE;
+        boolean hasGlass = kind != MachineBlock.Kind.SODA_MACHINE
+                || machine.items.getStackInSlot(SLOT_GLASS).is(ModItems.get("cup_glass").get());
+        boolean canProcess = hasGlass && recipe.filter(machine::canAcceptResult).isPresent();
         if (canProcess && requiresFuel && machine.burnTime <= 0) {
             machine.consumeFuel(kind);
         }
@@ -191,7 +159,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         if (stack.isEmpty()) {
             return 0;
         }
-        if (kind == MachineBlock.Kind.ICECREAM_MACHINE) {
+        if (kind.usesCoolant()) {
             Integer ticks = stack.getItemHolder().getData(MachinePorts.COOLANT_TICKS);
             return ticks == null ? 0 : ticks;
         }
@@ -210,8 +178,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     private void craft(MachineRecipe recipe, SingleRecipeInput recipeInput) {
         ItemStack result = recipe.assemble(recipeInput, level.registryAccess());
         ItemStack output = items.getStackInSlot(SLOT_OUTPUT);
-        if (water != null) {
-            water.drain(PER_CUP, IFluidHandler.FluidAction.EXECUTE);
+        if (kind() == MachineBlock.Kind.SODA_MACHINE) {
             items.extractItem(SLOT_GLASS, 1, false);
         }
         ItemStack consumed = items.extractItem(SLOT_INPUT, 1, false);
@@ -291,7 +258,6 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         super.saveAdditional(tag, registries);
         tag.put("Items", items.serializeNBT(registries));
         tag.putInt("Remainders", remainders);
-        if (water != null) water.writeToNBT(registries, tag);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnTimeTotal", burnTimeTotal);
         tag.putInt("Progress", progress);
@@ -305,7 +271,6 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         inventory.putInt("Size", items.getSlots());
         items.deserializeNBT(registries, inventory);
         remainders = tag.getInt("Remainders");
-        if (water != null) water.readFromNBT(registries, tag);
         burnTime = tag.getInt("BurnTime");
         burnTimeTotal = tag.getInt("BurnTimeTotal");
         progress = tag.getInt("Progress");

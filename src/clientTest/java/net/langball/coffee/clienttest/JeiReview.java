@@ -11,7 +11,6 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.langball.coffee.CoffeeWork;
-import net.langball.coffee.block.MachineBlock.Kind;
 import net.langball.coffee.block.entity.MachineBlockEntity;
 import net.langball.coffee.client.screen.MachineScreen;
 import net.minecraft.client.Minecraft;
@@ -51,9 +50,9 @@ public final class JeiReview implements IModPlugin {
     static boolean review(MachineScreen screen, BlockPos pos, Path dir, String name) throws IOException {
         var menu = screen.getMenu();
         var gui = runtime.getGuiRuntime().getRecipesGui();
-        String suffix = menu.kind() == Kind.ICECREAM_MACHINE ? "coolant" : "fuel";
+        String suffix = menu.kind().usesCoolant() ? "coolant" : "fuel";
         var wanted = !supply ? type(name) : suffix.equals("fuel") ? RecipeTypes.FUELING : type("coolant");
-        int first = supply ? 1 : 0;
+        int first = supply ? menu.layout().machineSlotCount() - 2 : 0;
         if (++step == 1) {
             if (!gui.getSelectedRecipeCategory().orElseThrow().getRecipeType().equals(wanted)) {
                 check(gui.setRecipeCategory(wanted), "missing tab " + wanted);
@@ -109,7 +108,7 @@ public final class JeiReview implements IModPlugin {
 
     static boolean reloaded() {
         if (runtime == previous) return false;
-        for (String path : List.of("coolant", "icecream_machine")) {
+        for (String path : List.of("coolant", "icecream_machine", "soda_machine")) {
             var slot = firstCard(type(path)).getRecipeSlotsView().getSlotViews(
                     path.equals("coolant") ? RecipeIngredientRole.INPUT : RecipeIngredientRole.RENDER_ONLY).getFirst();
             var stacks = slot.getItemStacks().toList();

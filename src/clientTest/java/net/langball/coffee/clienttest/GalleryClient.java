@@ -37,23 +37,15 @@ public final class GalleryClient {
         new Shot("03-coffee-garden", 26.8, 122.0, 2.7, 24, 16, 52)
     };
     private static int ticks, stage = -2, since;
-    private static boolean capturedFullTank;
+    private static boolean capturedSoda;
     private static boolean capturedDrop;
     private static int emptyStage = -1;
     private static int finishedAt;
     private static int jeiAt;
     private static String jeiName;
     private static MachineScreen machineScreen;
-    private static int hoverAt;
-    private static boolean hovered;
     private static boolean reloadStarted;
 
-    @SubscribeEvent
-    public static void hoverTank(net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre event) {
-        if (hoverAt == 0 || !(event.getScreen() instanceof MachineScreen screen)) return;
-        event.setCanceled(true);
-        screen.render(event.getGuiGraphics(), screen.getGuiLeft() + 32, screen.getGuiTop() + 35, event.getPartialTick());
-    }
     private static CompletableFuture<Void> task = CompletableFuture.completedFuture(null);
     private static final Minecraft MC = Minecraft.getInstance();
 
@@ -153,7 +145,7 @@ public final class GalleryClient {
                 for (int slot = 0; slot < menu.layout().machineSlotCount(); slot++) {
                     check(!menu.getSlot(slot).hasItem(), "expected empty machine slot " + slot);
                 }
-                check(menu.waterAmount() == 0 && menu.burnPixels(14) == 0, "expected idle machine");
+                check(menu.burnPixels(14) == 0, "expected idle machine");
                 Path emptyDir = Files.createDirectories(Path.of(output, "machines"));
                 try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
                     image.writeToFile(emptyDir.resolve(menu.kind().serializedName() + "_empty.png"));
@@ -166,9 +158,17 @@ public final class GalleryClient {
                         machine.items().setStackInSlot(1, new ItemStack(net.minecraft.world.item.Items.ICE, 4));
                     }
                     if (index == 5) {
-                        machine.items().setStackInSlot(0, new ItemStack(ModItems.get("soda").get(), 8));
-                        machine.items().setStackInSlot(1, new ItemStack(ModItems.get("cup_glass").get(), 8));
-                        machine.items().setStackInSlot(3, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+                        var player = server.getPlayerList().getPlayer(id);
+                        var inputs = java.util.List.of(new ItemStack(ModItems.get("soda").get(), 8),
+                                new ItemStack(ModItems.get("cup_glass").get(), 8),
+                                new ItemStack(net.minecraft.world.item.Items.ICE, 4));
+                        var container = player.containerMenu;
+                        for (int i = 0; i < inputs.size(); i++) {
+                            player.getInventory().setItem(i, inputs.get(i).copy());
+                            container.quickMoveStack(player, container.slots.size() - 9 + i);
+                            check(container.getSlot(i).getItem().is(inputs.get(i).getItem())
+                                    && player.getInventory().getItem(i).isEmpty(), "shift input " + i);
+                        }
                     }
                 });
                 return;
@@ -180,41 +180,30 @@ public final class GalleryClient {
                 }
                 capturedDrop = true;
             }
-            if (index == 1 || index == 2 || (index == 5 && !capturedFullTank)) {
+            if (index == 1 || index == 2 || (index == 5 && !capturedSoda)) {
                 if (menu.progressPixels(100) < 45) return;
                 check(menu.processingTicks() > 0, "active machine animation");
                 if (index == 1 && (!capturedDrop || menu.processingTicks() % 20 < 17)) return;
                 if (index == 5 && menu.processingTicks() % 14 < 10) return;
             }
             if (index == 5) {
-                if (capturedFullTank && (menu.waterAmount() == 1000 || menu.processingTicks() > 0)) return;
-                check(menu.waterAmount() == (capturedFullTank ? 875 : 1000), "tank sync");
-                if (capturedFullTank) {
+                if (capturedSoda && (!menu.getSlot(3).hasItem() || menu.processingTicks() > 0)) return;
+                check(menu.burnPixels(14) > 0 && menu.burnPixels(14) < 14, "coolant sync");
+                if (capturedSoda) {
                     check(menu.getSlot(3).getItem().is(ModItems.get("soda_drink").get()), "missing soda output");
                     // A client tick can receive inventory updates before the next frame is rendered.
                     if (finishedAt == 0) finishedAt = ticks;
                     if (ticks - finishedAt < 8) return;
                 }
-                check(menu.getSlot(2).getItem().is(net.minecraft.world.item.Items.BUCKET), "refill container");
+                check(menu.getSlot(2).getItem().getCount() == 3, "coolant consumption");
             }
             Path dir = Files.createDirectories(Path.of(output, "machines"));
-            if (index == 5 && capturedFullTank && !hovered) {
-                if (hoverAt == 0) hoverAt = ticks;
-                if (ticks - hoverAt < 8) return;
-                try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
-                    image.writeToFile(dir.resolve("soda_tank_hover.png"));
-                }
-                hovered = true;
-                hoverAt = 0;
-                finishedAt = ticks;
-                return;
-            }
             try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
-                String suffix = index == 5 && capturedFullTank ? "_finished.png" : ".png";
+                String suffix = index == 5 && capturedSoda ? "_finished.png" : ".png";
                 image.writeToFile(dir.resolve(menu.kind().serializedName() + suffix));
             }
-            if (index == 5 && !capturedFullTank) {
-                capturedFullTank = true;
+            if (index == 5 && !capturedSoda) {
+                capturedSoda = true;
                 return;
             }
             CoffeeWork.LOGGER.info("Gallery verified {} screen, {} slots", menu.kind(), menu.slots.size());

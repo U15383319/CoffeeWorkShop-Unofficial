@@ -66,7 +66,7 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
                 .<ITypedIngredient<?>>flatMap(Optional::stream).toList());
         for (MachineBlock.Kind kind : MachineBlock.Kind.values()) {
             registration.addRecipeCategories(new MachineRecipeCategory(kind, recipeType(kind), guiHelper,
-                    kind == MachineBlock.Kind.ICECREAM_MACHINE ? coolants : fuels));
+                    kind.usesCoolant() ? coolants : fuels));
         }
         registration.addRecipeCategories(new CoolantCategory(guiHelper));
     }
@@ -101,18 +101,15 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
         for (MachineBlock.Kind kind : MachineBlock.Kind.values()) {
             RecipeType<RecipeHolder<MachineRecipe>> recipeType = recipeType(kind);
             registration.addRecipeTransferHandler(
-                    new MachineRecipeTransferHandler<>(recipeType, registration.getTransferHelper(), kind, 0,
-                            kind == MachineBlock.Kind.SODA_MACHINE ? 2 : 1, (k, r) -> k == kind && r.value().kind() == k),
-                    recipeType);
+                    new MachineRecipeTransferHandler<>(recipeType, registration.getTransferHelper(),
+                            (k, r) -> r.value().kind() == k, kind), recipeType);
         }
-        // All three heated machines share the oven slot layout and vanilla fuel category.
         registration.addRecipeTransferHandler(new MachineRecipeTransferHandler<>(RecipeTypes.FUELING,
-                registration.getTransferHelper(), MachineBlock.Kind.OVEN, 1, 1,
-                (k, r) -> k != MachineBlock.Kind.ICECREAM_MACHINE && MachineGuiLayout.forKind(k).hasFuelSlot()),
-                RecipeTypes.FUELING);
+                registration.getTransferHelper(), (k, r) -> true, MachineBlock.Kind.OVEN, MachineBlock.Kind.GRINDER,
+                MachineBlock.Kind.ROLLER), RecipeTypes.FUELING);
         registration.addRecipeTransferHandler(new MachineRecipeTransferHandler<>(CoolantCategory.TYPE,
-                registration.getTransferHelper(), MachineBlock.Kind.ICECREAM_MACHINE, 1, 1,
-                (k, r) -> k == MachineBlock.Kind.ICECREAM_MACHINE), CoolantCategory.TYPE);
+                registration.getTransferHelper(), (k, r) -> true, MachineBlock.Kind.ICECREAM_MACHINE,
+                MachineBlock.Kind.SODA_MACHINE), CoolantCategory.TYPE);
     }
 
     @Override
@@ -133,8 +130,8 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
     private static RecipeType<?>[] pages(MachineBlock.Kind kind) {
         return switch (kind) {
             case GRINDER, ROLLER, OVEN -> new RecipeType<?>[]{recipeType(kind), RecipeTypes.FUELING};
-            case ICECREAM_MACHINE -> new RecipeType<?>[]{recipeType(kind), CoolantCategory.TYPE};
-            case COFFEE_MACHINE, SODA_MACHINE -> new RecipeType<?>[]{recipeType(kind)};
+            case ICECREAM_MACHINE, SODA_MACHINE -> new RecipeType<?>[]{recipeType(kind), CoolantCategory.TYPE};
+            case COFFEE_MACHINE -> new RecipeType<?>[]{recipeType(kind)};
         };
     }
 

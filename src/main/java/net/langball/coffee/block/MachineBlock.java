@@ -124,6 +124,10 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
             this.serializedName = serializedName;
         }
 
+        public boolean usesCoolant() {
+            return this == ICECREAM_MACHINE || this == SODA_MACHINE;
+        }
+
         public String serializedName() {
             return serializedName;
         }

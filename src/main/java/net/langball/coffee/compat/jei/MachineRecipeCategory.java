@@ -12,7 +12,6 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.langball.coffee.block.MachineBlock.Kind;
-import net.langball.coffee.block.entity.MachineBlockEntity;
 import net.langball.coffee.client.screen.MachineIndicators;
 import net.langball.coffee.menu.MachineGuiLayout;
 import net.langball.coffee.recipe.MachineRecipe;
@@ -21,7 +20,6 @@ import net.langball.coffee.registry.ModItems;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.HashMap;
@@ -53,7 +51,7 @@ public final class MachineRecipeCategory implements IRecipeCategory<RecipeHolder
         this.supplies = supplies;
         layout = MachineGuiLayout.forKind(kind);
         // Crop out the title and player inventory, keeping the actual slot spacing.
-        x = layout.soda() ? -3 : kind == Kind.COFFEE_MACHINE ? -33 : -40;
+        x = layout.soda() ? -8 : kind == Kind.COFFEE_MACHINE ? -33 : -40;
         y = kind == Kind.COFFEE_MACHINE ? -24 : -16;
         animation = gui.createTickTimer(140, 140, false);
         cooling = gui.createTickTimer(100, 14, true);
@@ -90,11 +88,10 @@ public final class MachineRecipeCategory implements IRecipeCategory<RecipeHolder
         builder.addInputSlot(x + layout.inputX(), y + layout.inputY())
                 .setStandardSlotBackground().addIngredients(recipe.value().ingredient());
         if (layout.soda()) {
-            builder.addInputSlot(x + layout.secondaryX(), y + layout.secondaryY())
+            builder.addInputSlot(x + layout.glassX(), y + layout.glassY())
                     .setStandardSlotBackground().addItemStack(new ItemStack(ModItems.get("cup_glass").get()));
-            builder.addSlot(RecipeIngredientRole.CATALYST, x + layout.waterX(), y + layout.waterY())
-                    .setStandardSlotBackground().addItemStack(new ItemStack(Items.WATER_BUCKET));
-        } else if (layout.hasFuelSlot()) {
+        }
+        if (layout.hasFuelSlot()) {
             // Show valid supplies without transferring one fuel per craft or indexing every fuel as a recipe use.
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, x + layout.secondaryX(), y + layout.secondaryY())
                     .setStandardSlotBackground().addTypedIngredients(supplies.get());
@@ -106,8 +103,8 @@ public final class MachineRecipeCategory implements IRecipeCategory<RecipeHolder
     @Override
     public void draw(RecipeHolder<MachineRecipe> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics,
                      double mouseX, double mouseY) {
-        MachineIndicators.draw(graphics, kind, x, y, animation.getValue(), cooling.getValue(), MachineBlockEntity.BUCKET);
-        if (layout.hasFuelSlot() && kind != Kind.ICECREAM_MACHINE) {
+        MachineIndicators.draw(graphics, kind, x, y, animation.getValue(), cooling.getValue());
+        if (layout.hasFuelSlot() && !kind.usesCoolant()) {
             flame.draw(graphics, x + 56, y + 36);
         }
         int duration = Math.max(1, recipe.value().processingTime());
