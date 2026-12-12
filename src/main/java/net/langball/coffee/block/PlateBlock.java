@@ -3,7 +3,7 @@ package net.langball.coffee.block;
 import net.langball.coffee.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -22,10 +22,10 @@ public class PlateBlock extends LegacyDirectionalBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+    public ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
-        if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+        if (hand != InteractionHand.MAIN_HAND || held.getItem() instanceof net.langball.coffee.item.CoffeeDrinkItem) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {
             ItemStack plate = new ItemStack(ModItems.get("plate").get());
@@ -34,7 +34,7 @@ public class PlateBlock extends LegacyDirectionalBlock {
                 player.drop(plate, false);
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

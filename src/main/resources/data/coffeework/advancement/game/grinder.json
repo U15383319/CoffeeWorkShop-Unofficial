@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/first",
+  "criteria": {
+    "grinder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:grinder_off"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:grinder_off"
+    },
+    "title": {
+      "translate": "advancement.coffeework.grinder"
+    },
+    "description": {
+      "translate": "advancement.coffeework.grinder.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "grinder"
+    ]
+  ]
+}

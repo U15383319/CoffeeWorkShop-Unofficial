@@ -14,10 +14,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -25,11 +25,11 @@ import java.util.Map;
 
 public final class ModBlocks {
     public static final DeferredRegister<Block> REGISTER =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, CoffeeWork.MODID);
-    public static final Map<String, RegistryObject<Block>> ENTRIES;
+            DeferredRegister.create(BuiltInRegistries.BLOCK, CoffeeWork.MODID);
+    public static final Map<String, DeferredHolder<Block, Block>> ENTRIES;
 
     static {
-        Map<String, RegistryObject<Block>> entries = new LinkedHashMap<>();
+        Map<String, DeferredHolder<Block, Block>> entries = new LinkedHashMap<>();
         ContentCatalog.BLOCK_IDS.forEach(id -> entries.put(id, REGISTER.register(id, () -> create(id))));
         ENTRIES = Collections.unmodifiableMap(entries);
     }
@@ -41,8 +41,8 @@ public final class ModBlocks {
         REGISTER.register(bus);
     }
 
-    public static RegistryObject<Block> get(String id) {
-        RegistryObject<Block> block = ENTRIES.get(id);
+    public static DeferredHolder<Block, Block> get(String id) {
+        DeferredHolder<Block, Block> block = ENTRIES.get(id);
         if (block == null) {
             throw new IllegalArgumentException("Unknown Coffee Workshop block: " + id);
         }

@@ -1,0 +1,8 @@
+{
+  "sound_event": "coffeework:records.kusa_noshi_to_ne",
+  "description": {
+    "translate": "item.coffeework.records_kusa_noshi_to_ne.desc"
+  },
+  "length_in_seconds": 113.95,
+  "comparator_output": 1
+}

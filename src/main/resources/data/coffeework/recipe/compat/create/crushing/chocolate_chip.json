@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "coffeework:chocolate_bar"
+    }
+  ],
+  "results": [
+    {
+      "id": "coffeework:chocolate_chip",
+      "count": 1
+    }
+  ],
+  "processing_time": 200
+}

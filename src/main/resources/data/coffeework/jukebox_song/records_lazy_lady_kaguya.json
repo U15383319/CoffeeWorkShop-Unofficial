@@ -1,0 +1,8 @@
+{
+  "sound_event": "coffeework:records.lazy_lady_kaguya",
+  "description": {
+    "translate": "item.coffeework.records_lazy_lady_kaguya.desc"
+  },
+  "length_in_seconds": 58.0,
+  "comparator_output": 2
+}

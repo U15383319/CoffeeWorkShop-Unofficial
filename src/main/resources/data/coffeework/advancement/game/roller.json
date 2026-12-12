@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/root",
+  "criteria": {
+    "roller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:roller_off"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:roller_off"
+    },
+    "title": {
+      "translate": "advancement.coffeework.roller"
+    },
+    "description": {
+      "translate": "advancement.coffeework.roller.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "roller"
+    ]
+  ]
+}

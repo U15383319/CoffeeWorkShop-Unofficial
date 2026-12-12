@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thermal_expansion"
+    }
+  ],
+  "type": "thermal:pulverizer",
+  "ingredient": {
+    "item": "coffeework:coffee_seeds"
+  },
+  "result": [
+    {
+      "id": "coffeework:coffee_bean_raw",
+      "count": 1
+    }
+  ]
+}

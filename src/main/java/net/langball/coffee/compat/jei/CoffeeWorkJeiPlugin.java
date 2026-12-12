@@ -16,6 +16,7 @@ import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.client.screen.MachineScreen;
 import net.langball.coffee.menu.MachineGuiLayout;
 import net.langball.coffee.recipe.MachineRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.langball.coffee.registry.ModBlocks;
 import net.langball.coffee.registry.ModRecipes;
 import net.minecraft.client.Minecraft;
@@ -30,14 +31,14 @@ import java.util.Map;
 @JeiPlugin
 public final class CoffeeWorkJeiPlugin implements IModPlugin {
     private static final ResourceLocation PLUGIN_ID =
-            new ResourceLocation(CoffeeWork.MODID, "jei_plugin");
-    private static final Map<MachineBlock.Kind, RecipeType<MachineRecipe>> RECIPE_TYPES =
+            ResourceLocation.fromNamespaceAndPath(CoffeeWork.MODID, "jei_plugin");
+    private static final Map<MachineBlock.Kind, RecipeType<RecipeHolder<MachineRecipe>>> RECIPE_TYPES =
             new EnumMap<>(MachineBlock.Kind.class);
 
     static {
         for (MachineBlock.Kind kind : MachineBlock.Kind.values()) {
-            RECIPE_TYPES.put(kind, RecipeType.create(
-                    CoffeeWork.MODID, kind.serializedName(), MachineRecipe.class));
+            RECIPE_TYPES.put(kind, RecipeType.createRecipeHolderType(
+                    ResourceLocation.fromNamespaceAndPath(CoffeeWork.MODID, kind.serializedName())));
         }
     }
 
@@ -63,7 +64,7 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
         }
         int recipeCount = 0;
         for (MachineBlock.Kind kind : MachineBlock.Kind.values()) {
-            List<MachineRecipe> recipes = level.getRecipeManager()
+            List<RecipeHolder<MachineRecipe>> recipes = level.getRecipeManager()
                     .getAllRecipesFor(ModRecipes.type(kind).get());
             registration.addRecipes(recipeType(kind), recipes);
             recipeCount += recipes.size();
@@ -81,7 +82,7 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         for (MachineBlock.Kind kind : MachineBlock.Kind.values()) {
-            RecipeType<MachineRecipe> recipeType = recipeType(kind);
+            RecipeType<RecipeHolder<MachineRecipe>> recipeType = recipeType(kind);
             registration.addRecipeTransferHandler(
                     new MachineRecipeTransferHandler(kind, recipeType, registration.getTransferHelper()),
                     recipeType);
@@ -103,7 +104,7 @@ public final class CoffeeWorkJeiPlugin implements IModPlugin {
         });
     }
 
-    static RecipeType<MachineRecipe> recipeType(MachineBlock.Kind kind) {
+    static RecipeType<RecipeHolder<MachineRecipe>> recipeType(MachineBlock.Kind kind) {
         return RECIPE_TYPES.get(kind);
     }
 

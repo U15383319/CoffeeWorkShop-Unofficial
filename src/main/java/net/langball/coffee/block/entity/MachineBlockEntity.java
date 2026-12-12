@@ -6,12 +6,11 @@ import net.langball.coffee.recipe.MachineRecipe;
 import net.langball.coffee.registry.ModBlockEntities;
 import net.langball.coffee.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -23,12 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,7 +46,6 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             setChanged();
         }
     };
-    private LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> items);
 
     private int burnTime;
     private int burnTimeTotal;
@@ -95,9 +88,9 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     public static void serverTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity machine) {
         MachineBlock.Kind kind = machine.kind();
         ItemStack input = machine.items.getStackInSlot(SLOT_INPUT);
-        SimpleContainer recipeInput = new SimpleContainer(input.copy());
+        SingleRecipeInput recipeInput = new SingleRecipeInput(input.copy());
         Optional<MachineRecipe> recipe = level.getRecipeManager()
-                .getRecipeFor(ModRecipes.type(kind).get(), recipeInput, level);
+                .getRecipeFor(ModRecipes.type(kind).get(), recipeInput, level).map(holder -> holder.value());
 
         if (machine.burnTime > 0) {
             machine.burnTime--;
@@ -150,7 +143,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             if (stack.is(Blocks.BLUE_ICE.asItem())) return 800;
             return 0;
         }
-        return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING);
+        return stack.getBurnTime(RecipeType.SMELTING);
     }
 
     private boolean canAcceptResult(MachineRecipe recipe) {
@@ -158,11 +151,11 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         ItemStack output = items.getStackInSlot(SLOT_OUTPUT);
         if (result.isEmpty()) return false;
         if (output.isEmpty()) return true;
-        if (!ItemStack.isSameItemSameTags(output, result)) return false;
+        if (!ItemStack.isSameItemSameComponents(output, result)) return false;
         return output.getCount() + result.getCount() <= Math.min(output.getMaxStackSize(), items.getSlotLimit(SLOT_OUTPUT));
     }
 
-    private void craft(MachineRecipe recipe, SimpleContainer recipeInput) {
+    private void craft(MachineRecipe recipe, SingleRecipeInput recipeInput) {
         ItemStack result = recipe.assemble(recipeInput, level.registryAccess());
         ItemStack output = items.getStackInSlot(SLOT_OUTPUT);
         ItemStack consumed = items.extractItem(SLOT_INPUT, 1, false);
@@ -233,9 +226,9 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put("Items", items.serializeNBT());
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Items", items.serializeNBT(registries));
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnTimeTotal", burnTimeTotal);
         tag.putInt("Progress", progress);
@@ -243,33 +236,13 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        items.deserializeNBT(tag.getCompound("Items"));
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        items.deserializeNBT(registries, tag.getCompound("Items"));
         burnTime = tag.getInt("BurnTime");
         burnTimeTotal = tag.getInt("BurnTimeTotal");
         progress = tag.getInt("Progress");
         progressTotal = Math.max(1, tag.getInt("ProgressTotal"));
     }
 
-    @NotNull
-    @Override
-    public <T> LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
-        if (capability == ForgeCapabilities.ITEM_HANDLER) {
-            return itemCapability.cast();
-        }
-        return super.getCapability(capability, side);
-    }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        itemCapability.invalidate();
-    }
-
-    @Override
-    public void reviveCaps() {
-        super.reviveCaps();
-        itemCapability = LazyOptional.of(() -> items);
-    }
 }

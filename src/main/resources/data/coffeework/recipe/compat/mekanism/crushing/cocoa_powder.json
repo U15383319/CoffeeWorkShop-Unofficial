@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "mekanism:crushing",
+  "input": {
+    "item": "coffeework:cocoa_bean",
+    "count": 1
+  },
+  "output": {
+    "id": "coffeework:cocoa_powder",
+    "count": 1
+  }
+}

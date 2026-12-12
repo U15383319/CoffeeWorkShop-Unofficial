@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:iron_bowl_egg"
+    },
+    {
+      "tag": "c:flours/wheat"
+    },
+    {
+      "tag": "coffeework:ingredients/sugar"
+    },
+    {
+      "item": "coffeework:butter"
+    },
+    {
+      "item": "coffeework:cocoa_powder"
+    },
+    {
+      "item": "coffeework:small_model"
+    },
+    {
+      "item": "coffeework:small_model"
+    },
+    {
+      "item": "coffeework:small_model"
+    },
+    {
+      "item": "coffeework:small_model"
+    }
+  ],
+  "result": {
+    "id": "coffeework:souffle_chocolate_raw",
+    "count": 4
+  }
+}

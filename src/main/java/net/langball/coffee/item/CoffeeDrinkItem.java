@@ -7,6 +7,8 @@ import net.langball.coffee.registry.ModBlocks;
 import net.langball.coffee.registry.ModEffects;
 import net.langball.coffee.registry.ModItems;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
@@ -22,7 +24,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 import java.util.List;
 
@@ -79,7 +81,7 @@ public final class CoffeeDrinkItem extends Item {
 
         int used = servingsUsed(stack) + 1;
         if (used < maxServings()) {
-            stack.getOrCreateTag().putInt(SERVINGS_USED, used);
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(SERVINGS_USED, used));
             return stack;
         }
 
@@ -113,7 +115,7 @@ public final class CoffeeDrinkItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("coffeework.tooltip.servings",
                 maxServings() - servingsUsed(stack), maxServings()).withStyle(ChatFormatting.GRAY));
     }
@@ -129,7 +131,7 @@ public final class CoffeeDrinkItem extends Item {
     }
 
     private static int servingsUsed(ItemStack stack) {
-        return stack.hasTag() ? Math.max(0, stack.getTag().getInt(SERVINGS_USED)) : 0;
+        return Math.max(0, stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getInt(SERVINGS_USED));
     }
 
     private void applyDrinkEffects(LivingEntity consumer) {
@@ -146,8 +148,8 @@ public final class CoffeeDrinkItem extends Item {
                 : id.startsWith("cocoa") ? 1200 : 3600;
         int caffeineAmplifier = coldBrew || turkish || id.equals("espresso") ? 1 : 0;
 
-        addStackingEffect(consumer, ModEffects.RELAX.get(), relaxDuration, relaxAmplifier);
-        addStackingEffect(consumer, ModEffects.CAFFEINE.get(), caffeineDuration, caffeineAmplifier);
+        addStackingEffect(consumer, ModEffects.RELAX, relaxDuration, relaxAmplifier);
+        addStackingEffect(consumer, ModEffects.CAFFEINE, caffeineDuration, caffeineAmplifier);
 
         boolean coffeeBuffs = !id.startsWith("coffee_instant") && !id.startsWith("cocoa");
         int vanillaAmplifier = coldBrew || turkish ? 1 : 0;
@@ -164,7 +166,7 @@ public final class CoffeeDrinkItem extends Item {
                 || id.contains("macchiato") || id.contains("mochaccino") || id.startsWith("cocoa")
                 || id.equals("coffee_cheese") || id.equals("coffee_icecream");
         if (hasMilk) {
-            addStackingEffect(consumer, ModEffects.GOLDEN_HEART.get(), goldenHeartDuration(), vanillaAmplifier);
+            addStackingEffect(consumer, ModEffects.GOLDEN_HEART, goldenHeartDuration(), vanillaAmplifier);
         }
 
         addFruitEffects(consumer, vanillaAmplifier);
@@ -242,7 +244,7 @@ public final class CoffeeDrinkItem extends Item {
         addStackingEffect(consumer, MobEffects.HEALTH_BOOST, healthBoost, amplifier);
     }
 
-    private static void addStackingEffect(LivingEntity consumer, MobEffect effect, int duration, int amplifier) {
+    private static void addStackingEffect(LivingEntity consumer, net.minecraft.core.Holder<MobEffect> effect, int duration, int amplifier) {
         MobEffectInstance current = consumer.getEffect(effect);
         if (current != null) {
             duration += current.getDuration();

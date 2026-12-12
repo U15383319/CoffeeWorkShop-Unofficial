@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/raw_bean",
+  "criteria": {
+    "roasted_bean": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:coffee_bean"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:coffee_bean"
+    },
+    "title": {
+      "translate": "advancement.coffeework.roastbean"
+    },
+    "description": {
+      "translate": "advancement.coffeework.roastbean.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "roasted_bean"
+    ]
+  ]
+}

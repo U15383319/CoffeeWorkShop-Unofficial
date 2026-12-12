@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:turkey_coffee_pot_heated"
+    },
+    {
+      "item": "coffeework:cup"
+    }
+  ],
+  "result": {
+    "id": "coffeework:coffee_turkey",
+    "count": 1
+  }
+}

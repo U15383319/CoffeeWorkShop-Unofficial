@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:cake_schwarzwald"
+    }
+  ],
+  "result": {
+    "id": "coffeework:cake_schwarzwald_slices",
+    "count": 8
+  }
+}

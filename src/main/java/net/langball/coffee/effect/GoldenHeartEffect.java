@@ -13,16 +13,17 @@ public final class GoldenHeartEffect extends MobEffect {
     }
 
     @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         for (MobEffectInstance instance : new ArrayList<>(entity.getActiveEffects())) {
-            if (instance.getEffect().getCategory() == MobEffectCategory.HARMFUL) {
+            if (instance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) {
                 entity.removeEffect(instance.getEffect());
             }
         }
+        return true;
     }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return duration % 20 == 0;
     }
 }

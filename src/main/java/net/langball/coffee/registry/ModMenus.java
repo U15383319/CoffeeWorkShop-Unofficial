@@ -3,18 +3,18 @@ package net.langball.coffee.registry;
 import net.langball.coffee.CoffeeWork;
 import net.langball.coffee.menu.MachineMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class ModMenus {
     public static final DeferredRegister<MenuType<?>> REGISTER =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, CoffeeWork.MODID);
+            DeferredRegister.create(BuiltInRegistries.MENU, CoffeeWork.MODID);
 
-    public static final RegistryObject<MenuType<MachineMenu>> MACHINE = REGISTER.register("machine",
-            () -> IForgeMenuType.create(MachineMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> MACHINE = REGISTER.register("machine",
+            () -> IMenuTypeExtension.create(MachineMenu::new));
 
     private ModMenus() {
     }

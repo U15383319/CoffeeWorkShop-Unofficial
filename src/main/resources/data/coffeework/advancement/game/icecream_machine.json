@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/roller",
+  "criteria": {
+    "icecream_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:icecreammachine_off"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:icecreammachine_off"
+    },
+    "title": {
+      "translate": "advancement.coffeework.icecream_machine"
+    },
+    "description": {
+      "translate": "advancement.coffeework.icecream_machine.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "icecream_machine"
+    ]
+  ]
+}

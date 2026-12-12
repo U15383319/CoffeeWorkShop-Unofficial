@@ -13,7 +13,7 @@ enum ColdBrewStageProvider implements IBlockComponentProvider {
     INSTANCE;
 
     private static final int READY_STAGE = 7;
-    private static final ResourceLocation UID = new ResourceLocation(CoffeeWork.MODID, "cold_brew_stage");
+    private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(CoffeeWork.MODID, "cold_brew_stage");
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {

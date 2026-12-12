@@ -4,7 +4,7 @@ import net.langball.coffee.registry.ModBlocks;
 import net.langball.coffee.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -20,10 +20,10 @@ public final class DrinkServingBlock extends PlateBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+    public ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND || !ModItems.ENTRIES.containsKey(drinkId)) {
-            return super.use(state, level, pos, player, hand, hit);
+            return super.useItemOn(held, state, level, pos, player, hand, hit);
         }
 
         if (!level.isClientSide) {
@@ -38,6 +38,6 @@ public final class DrinkServingBlock extends PlateBlock {
             }
             level.setBlock(pos, emptyPlate, 3);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 }

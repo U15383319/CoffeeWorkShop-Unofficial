@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "coffeework:cocoa_bean"
+    }
+  ],
+  "results": [
+    {
+      "id": "coffeework:cocoa_powder",
+      "count": 1
+    }
+  ],
+  "processing_time": 200
+}

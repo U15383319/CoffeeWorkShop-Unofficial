@@ -9,11 +9,13 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
-import net.minecraft.world.item.RecordItem;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -21,11 +23,11 @@ import java.util.Map;
 
 public final class ModItems {
     public static final DeferredRegister<Item> REGISTER =
-            DeferredRegister.create(ForgeRegistries.ITEMS, CoffeeWork.MODID);
-    public static final Map<String, RegistryObject<Item>> ENTRIES;
+            DeferredRegister.create(BuiltInRegistries.ITEM, CoffeeWork.MODID);
+    public static final Map<String, DeferredHolder<Item, Item>> ENTRIES;
 
     static {
-        Map<String, RegistryObject<Item>> entries = new LinkedHashMap<>();
+        Map<String, DeferredHolder<Item, Item>> entries = new LinkedHashMap<>();
         ContentCatalog.ITEM_IDS.forEach(id -> entries.put(id, REGISTER.register(id, () -> create(id))));
         ENTRIES = Collections.unmodifiableMap(entries);
     }
@@ -37,8 +39,8 @@ public final class ModItems {
         REGISTER.register(bus);
     }
 
-    public static RegistryObject<Item> get(String id) {
-        RegistryObject<Item> item = ENTRIES.get(id);
+    public static DeferredHolder<Item, Item> get(String id) {
+        DeferredHolder<Item, Item> item = ENTRIES.get(id);
         if (item == null) {
             throw new IllegalArgumentException("Unknown Coffee Workshop item: " + id);
         }
@@ -103,15 +105,9 @@ public final class ModItems {
     }
 
     private static Item createRecord(String id) {
-        return switch (id) {
-            case "records_kusa_noshi_to_ne" ->
-                    new RecordItem(1, ModSounds.KUSA_NOSHI_TO_NE, properties(id), 2279);
-            case "records_lazy_lady_kaguya" ->
-                    new RecordItem(2, ModSounds.LAZY_LADY_KAGUYA, properties(id), 1160);
-            case "records_the_grimoire_of_marisa" ->
-                    new RecordItem(3, ModSounds.THE_GRIMOIRE_OF_MARISA, properties(id), 3088);
-            default -> null;
-        };
+        if (!id.startsWith("records_")) return null;
+        return new Item(properties(id).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG,
+                ResourceLocation.fromNamespaceAndPath(CoffeeWork.MODID, id))));
     }
 
     private static Item.Properties properties(String id) {
@@ -157,9 +153,9 @@ public final class ModItems {
             nutrition = 5;
             saturation = 0.5F;
         }
-        FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(nutrition).saturationMod(saturation);
+        FoodProperties.Builder builder = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
         if (drink) {
-            builder.alwaysEat();
+            builder.alwaysEdible();
         }
         return builder.build();
     }

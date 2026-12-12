@@ -18,7 +18,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         MachineGuiLayout layout = menu.layout();
-        ResourceLocation texture = new ResourceLocation(
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(
                 CoffeeWork.MODID, "textures/gui/" + layout.textureName() + ".png");
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
@@ -39,7 +39,6 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }

@@ -4,7 +4,7 @@ import net.langball.coffee.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,11 +17,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.common.IForgeShearable;
+import net.neoforged.neoforge.common.IShearable;
 
 import java.util.List;
 
-public final class FourStageCropBlock extends CropBlock implements IForgeShearable {
+public final class FourStageCropBlock extends CropBlock implements IShearable {
     public static final IntegerProperty AGE = IntegerProperty.create("age", 0, 3);
     private final String cropId;
 
@@ -61,21 +61,21 @@ public final class FourStageCropBlock extends CropBlock implements IForgeShearab
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+    public ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         if (getAge(state) < getMaxAge()) {
-            return InteractionResult.PASS;
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {
             String resultId = cropId.equals("coffee_tree") ? "coffee_seeds" : "blueberry";
             popResource(level, pos, new ItemStack(ModItems.get(resultId).get()));
             level.setBlock(pos, getStateForAge(1), 2);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
-    public List<ItemStack> onSheared(Player player, ItemStack tool, Level level, BlockPos pos, int fortune) {
+    public List<ItemStack> onSheared(Player player, ItemStack tool, Level level, BlockPos pos) {
         String plantItemId = cropId.equals("coffee_tree") ? "coffee_tree" : "blueberry_bush";
         int count = cropId.equals("coffee_tree") ? 1 : 2;
         return List.of(new ItemStack(ModItems.get(plantItemId).get(), count));

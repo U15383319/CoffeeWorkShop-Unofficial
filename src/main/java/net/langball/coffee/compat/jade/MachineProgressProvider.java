@@ -18,7 +18,7 @@ import snownee.jade.api.ui.IElementHelper;
 enum MachineProgressProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
     INSTANCE;
 
-    private static final ResourceLocation UID = new ResourceLocation(CoffeeWork.MODID, "machine_progress");
+    private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(CoffeeWork.MODID, "machine_progress");
     private static final String PROGRESS_KEY = "CoffeeWorkProgress";
     private static final String TOTAL_KEY = "CoffeeWorkProgressTotal";
 
@@ -49,12 +49,12 @@ enum MachineProgressProvider implements IBlockComponentProvider, IServerDataProv
         int total = Math.max(1, data.getInt(TOTAL_KEY));
         float ratio = Mth.clamp((float) progress / total, 0.0F, 1.0F);
         int percentage = Mth.clamp(Math.round(ratio * 100.0F), 0, 100);
-        IElementHelper helper = tooltip.getElementHelper();
+        IElementHelper helper = IElementHelper.get();
         tooltip.add(helper.progress(
                 ratio,
                 Component.translatable("jade.coffeework.machine.progress", percentage),
                 helper.progressStyle(),
-                BoxStyle.DEFAULT,
+                BoxStyle.getNestedBox(),
                 true).tag(UID));
     }
 

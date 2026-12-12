@@ -1,0 +1,12 @@
+{
+  "type": "coffeework:grinder",
+  "ingredient": {
+    "item": "coffeework:deepslate_soda_ore"
+  },
+  "result": {
+    "id": "coffeework:soda",
+    "count": 4
+  },
+  "processing_time": 200,
+  "experience": 1.0
+}

@@ -6,7 +6,8 @@ import net.langball.coffee.block.entity.MachineBlockEntity;
 import net.langball.coffee.registry.ModBlockEntities;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -26,7 +27,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 public class MachineBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -40,6 +40,11 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
                 .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(LIT) ? 13 : 0));
         this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, initiallyLit));
+    }
+
+    @Override
+    protected com.mojang.serialization.MapCodec<MachineBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
     }
 
     public Kind kind() {
@@ -62,13 +67,13 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+    public ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-            NetworkHooks.openScreen(serverPlayer, machine, pos);
+            serverPlayer.openMenu(machine, pos);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "M": {
+      "item": "coffeework:cake_model_plate"
+    }
+  },
+  "result": {
+    "id": "coffeework:cake_model_square",
+    "count": 1
+  }
+}

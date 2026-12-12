@@ -20,7 +20,7 @@ public class RelaxingFoodItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
         ItemStack result = super.finishUsingItem(stack, level, consumer);
-        MobEffectInstance relaxed = consumer.getEffect(ModEffects.RELAX.get());
+        MobEffectInstance relaxed = consumer.getEffect(ModEffects.RELAX);
         if (!level.isClientSide && relaxed != null && consumer instanceof Player player) {
             int amplifier = relaxed.getAmplifier();
             player.heal(amplifier + 4.0F);

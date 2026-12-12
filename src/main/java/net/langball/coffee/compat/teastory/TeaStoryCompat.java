@@ -6,8 +6,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.ModList;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.Set;
 
@@ -67,22 +67,22 @@ public final class TeaStoryCompat {
         }
         if (iced) {
             if (id.startsWith("coffee_milk_tea") || mandarin) {
-                addStackingEffect(consumer, ModEffects.GOLDEN_HEART.get(), duration, 0);
+                addStackingEffect(consumer, ModEffects.GOLDEN_HEART, duration, 0);
             }
-            addStackingEffect(consumer, ModEffects.RELAX.get(), duration, 1);
+            addStackingEffect(consumer, ModEffects.RELAX, duration, 1);
         }
-        addStackingEffect(consumer, ModEffects.CAFFEINE.get(), mandarin ? 4800 : 3600, 0);
+        addStackingEffect(consumer, ModEffects.CAFFEINE, mandarin ? 4800 : 3600, 0);
         return true;
     }
 
     private static void addRegistryEffect(LivingEntity consumer, String effectId, int duration, int amplifier) {
-        MobEffect effect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(MOD_ID, effectId));
+        net.minecraft.core.Holder<MobEffect> effect = BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.fromNamespaceAndPath(MOD_ID, effectId)).orElse(null);
         if (effect != null) {
             addStackingEffect(consumer, effect, duration, amplifier);
         }
     }
 
-    private static void addStackingEffect(LivingEntity consumer, MobEffect effect, int duration, int amplifier) {
+    private static void addStackingEffect(LivingEntity consumer, net.minecraft.core.Holder<MobEffect> effect, int duration, int amplifier) {
         MobEffectInstance current = consumer.getEffect(effect);
         if (current != null) {
             duration += current.getDuration();

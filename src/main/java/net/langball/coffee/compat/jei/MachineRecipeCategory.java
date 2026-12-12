@@ -10,22 +10,22 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.recipe.MachineRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.langball.coffee.registry.ModBlocks;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-public final class MachineRecipeCategory implements IRecipeCategory<MachineRecipe> {
+public final class MachineRecipeCategory implements IRecipeCategory<RecipeHolder<MachineRecipe>> {
     private static final int WIDTH = 116;
     private static final int HEIGHT = 54;
 
     private final MachineBlock.Kind kind;
-    private final RecipeType<MachineRecipe> recipeType;
+    private final RecipeType<RecipeHolder<MachineRecipe>> recipeType;
     private final IDrawable icon;
     private final IDrawableAnimated arrow;
 
-    public MachineRecipeCategory(MachineBlock.Kind kind, RecipeType<MachineRecipe> recipeType,
+    public MachineRecipeCategory(MachineBlock.Kind kind, RecipeType<RecipeHolder<MachineRecipe>> recipeType,
                                  IGuiHelper guiHelper) {
         this.kind = kind;
         this.recipeType = recipeType;
@@ -35,7 +35,7 @@ public final class MachineRecipeCategory implements IRecipeCategory<MachineRecip
     }
 
     @Override
-    public RecipeType<MachineRecipe> getRecipeType() {
+    public RecipeType<RecipeHolder<MachineRecipe>> getRecipeType() {
         return recipeType;
     }
 
@@ -60,23 +60,19 @@ public final class MachineRecipeCategory implements IRecipeCategory<MachineRecip
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, MachineRecipe recipe, IFocusGroup focuses) {
+    public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<MachineRecipe> recipe, IFocusGroup focuses) {
         builder.addInputSlot(9, 19)
                 .setStandardSlotBackground()
-                .addIngredients(recipe.ingredient());
+                .addIngredients(recipe.value().ingredient());
         builder.addOutputSlot(89, 19)
                 .setOutputSlotBackground()
-                .addItemStack(recipe.result());
+                .addItemStack(recipe.value().result());
     }
 
     @Override
-    public void draw(MachineRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics,
+    public void draw(RecipeHolder<MachineRecipe> recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics graphics,
                      double mouseX, double mouseY) {
         arrow.draw(graphics, 46, 19);
     }
 
-    @Override
-    public ResourceLocation getRegistryName(MachineRecipe recipe) {
-        return recipe.getId();
-    }
 }

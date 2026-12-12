@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/coffee_machine",
+  "criteria": {
+    "espresso": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:espresso"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:espresso"
+    },
+    "title": {
+      "translate": "advancement.coffeework.espresso"
+    },
+    "description": {
+      "translate": "advancement.coffeework.espresso.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "espresso"
+    ]
+  ]
+}

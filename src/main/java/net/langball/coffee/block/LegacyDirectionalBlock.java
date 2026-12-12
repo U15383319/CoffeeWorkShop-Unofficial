@@ -19,6 +19,11 @@ public class LegacyDirectionalBlock extends HorizontalDirectionalBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH));
     }
 
+    @Override
+    protected com.mojang.serialization.MapCodec<LegacyDirectionalBlock> codec() {
+        return simpleCodec(LegacyDirectionalBlock::new);
+    }
+
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {

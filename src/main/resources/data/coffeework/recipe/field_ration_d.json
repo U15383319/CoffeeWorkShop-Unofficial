@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:cocoa_batter"
+    },
+    {
+      "item": "coffeework:cocoa_batter"
+    },
+    {
+      "tag": "coffeework:ingredients/sugar"
+    },
+    {
+      "tag": "c:flours/wheat"
+    },
+    {
+      "tag": "c:flours/wheat"
+    }
+  ],
+  "result": {
+    "id": "coffeework:field_ration_d",
+    "count": 1
+  }
+}

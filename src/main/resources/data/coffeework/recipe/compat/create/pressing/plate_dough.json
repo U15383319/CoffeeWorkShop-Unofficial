@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "coffeework:dough"
+    }
+  ],
+  "results": [
+    {
+      "id": "coffeework:plate_dough",
+      "count": 1
+    }
+  ]
+}

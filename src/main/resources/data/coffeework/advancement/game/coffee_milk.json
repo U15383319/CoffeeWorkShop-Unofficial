@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/blackcoffee",
+  "criteria": {
+    "milk_coffee": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:coffee_latte"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "coffeework:coffee_latte"
+    },
+    "title": {
+      "translate": "advancement.coffeework.coffee_milk"
+    },
+    "description": {
+      "translate": "advancement.coffeework.coffee_milk.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "milk_coffee"
+    ]
+  ]
+}

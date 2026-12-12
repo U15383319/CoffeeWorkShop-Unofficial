@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:crusher",
+  "energy": 1600,
+  "input": {
+    "item": "coffeework:coffee_seeds"
+  },
+  "result": {
+    "id": "coffeework:coffee_bean_raw",
+    "count": 1
+  },
+  "secondaries": []
+}
