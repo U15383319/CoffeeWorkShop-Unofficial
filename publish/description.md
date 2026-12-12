@@ -1,58 +1,33 @@
 # Coffee Workshop: Rebrewed
 
-**Coffee Workshop: Rebrewed** is an unofficial **Minecraft Forge 1.20.1** port and visual remaster of the classic 1.12.2 mod **Coffee Workshop** (originally created by **langball**). Brew specialty coffees, craft layered desserts and pastries, grow your own café ingredients, and decorate your world with placeable drinks and cakes — now updated to modern Minecraft 1.20.1 standards with a full **JAPPA-style texture overhaul**.
+Grow a coffee tree, roast the beans and grind them for your first espresso. Serve it with a slice of berry cake, or build a working café with a hopper-fed kitchen and a counter full of plated drinks.
 
----
+## Choose your version
 
-## ✨ What's New in *Rebrewed* (1.20.1)
+| Minecraft | Mod loader | Java |
+| --- | --- | --- |
+| 1.21.1 | NeoForge 21.1.266+ | 21 |
+| 1.20.1 | Forge 47.3.0+ | 17 |
 
-- **Full JAPPA-Style Texture Overhaul**: All item textures, placed cake blocks, vanilla crop stages, 3D bush foliage, and status effect icons have been redesigned to blend seamlessly with Minecraft 1.14+ / 1.20.1 vanilla art direction.
-- **Modernized Ore Generation**: Added **Raw Sodium Bicarbonate** (`raw_soda`) with Fortune/Silk Touch support and a rare **Deepslate Sodium Bicarbonate Ore** (`deepslate_soda_ore`) using a trapezoid distribution (peaking in stone caves around Y=32 and tapering into the upper deepslate layer, similar to vanilla copper/coal).
-- **Modern Mod Ecosystem Support**: Built-in optional integrations for popular 1.20.1 utility, tech, and survival mods.
-- **Backward-Friendly Mod ID**: Retains the original `coffeework` mod ID for clean datapack and recipe compatibility.
+Install the file that matches your Minecraft version and loader. All integrations are optional.
 
----
+## From the garden to the counter
 
-## ☕ Core Features
+- **Grow your ingredients.** Find wild coffee trees and blueberry bushes, trade with farmers for coffee seeds and grow vanilla. Mine sodium bicarbonate ore for baking soda.
+- **Brew more than 50 drinks.** Pull espresso, make flavored lattes, steep cold brew or heat a Turkish coffee pot over a campfire. Try iced cocoa in summer and gingerbread cocoa in winter.
+- **Run a bakery.** Use the thermal grinder, thermal roller, clay oven, coffee machine and ice cream machine to turn raw ingredients into pastries, ice cream and drinks. Connect hoppers to keep production moving.
+- **Set the table.** Place cups and iced glasses on plates and share more than 20 sliceable cakes, including carrot cake, red velvet and tiramisu.
 
-### Drinks & Brewing (50+ Beverages)
-- Brew classic café favorites including **Espresso, Americano, Nitro Americano, Latte, Cappuccino, Macchiato, Mochaccino, Cold Brew**, hot/iced **Cocoa**, **Instant Coffee**, and seasonal specialties.
-- Steep smooth **Cold Brew Coffee** using the **Cold Brew Pot**.
-- Place plated cups and iced glasses directly in the world as cozy 3D café decorations.
+The JAPPA-style artwork covers items, machines, crops, cakes and effect icons. English, Simplified Chinese and Japanese translations are included.
 
-### Baking, Pastries & Placeable Cakes (140+ Foods & 20+ Placeable Cakes)
-- Bake from scratch with doughs, batters, creams, syrups, and metal baking molds.
-- Craft **Croissants, Bagels, Baguettes, Toast, Sandwiches, Gingerbread, Puffs, Macarons, Waffles, Tarts, Cupcakes, Donuts, Brownies, Mooncakes, Soufflés, S'mores, Marshmallows**, and more.
-- Place and slice **20+ edible cake blocks**, including multi-flavor **Sponge Cakes, Decorated Cakes, Mousse Cakes, Cheesecake, Red Velvet, Black Forest (Schwarzwald), and Tiramisu**.
+## Optional integrations
 
-### Café Machines & Appliances
-- **Coffee Machine** — Brews espresso and specialty café beverages.
-- **Grinder** — Grinds roasted coffee beans, cocoa, and sodium bicarbonate ore into fine powders.
-- **Clay Oven** — Bakes breads, pastries, cookies, and cakes.
-- **Thermal Roller** — Flattens and shapes pastry/cake dough sheets.
-- **Ice Cream Machine** — Produces flavored ice creams and frozen treats.
+**JEI** shows recipes and transfers ingredients into machines. **Jade** shows machine progress and cold brew stages. **Patchouli** adds an English and Simplified Chinese guidebook you can craft with a book and coffee seeds.
 
-### Crops, Ores & Status Effects
-- **Crops & Bushes**: Grow **Coffee Trees**, **Blueberry Bushes**, and **Vanilla Orchids** (8-stage crop).
-- **Worldgen**: Mine **Sodium Bicarbonate Ore** and rare **Deepslate Sodium Bicarbonate Ore** to craft baking soda.
-- **Status Effects**: Gain **Caffeine**, **Relax**, and **Golden Heart** buffs from café drinks and pastries.
+Additional recipes and drink effects depend on the mods available for your loader. These include processing recipes for Create, Mekanism, Immersive Engineering and Thermal Expansion, tea blends with Tea Story, and thirst and temperature effects with Tough As Nails.
 
----
+## Credits and license
 
-## 🔌 Optional Mod Integrations
+An unofficial port of [Coffee Workshop](https://github.com/0999312/CoffeeWorkshop) by **langball** and the MCMOD Modding Group (Syameimaru_Zheng and Limuliya.Izefia.lillian). Port and artwork by **Gvxwsur**.
 
-- **JEI (Just Enough Items)** — Full recipe viewing for all café machines.
-- **Patchouli** — In-game café guidebook.
-- **Jade** — Clean HUD tooltips for machines, crops, and blocks.
-- **Tech Crushing Support** — Crushing/pulverizing recipes for **Create**, **Mekanism**, **Thermal Expansion**, and **Immersive Engineering**.
-- **Tough As Nails** — Thirst and temperature support for hot & iced drinks.
-- **Tea Story** — Unlocks additional tea-inspired café beverages.
-- **AppleSkin** & **Torcherino** — Food HUD and machine tick-acceleration compatibility.
-
----
-
-## 📜 Credits & Licensing
-
-- **Original Mod**: [Coffee Workshop](https://www.curseforge.com/minecraft/mc-mods/coffee-workshop) ([GitHub](https://github.com/0999312/CoffeeWorkshop)) by **langball** (based on **v1.2.8.1** for Minecraft 1.12.2; original metadata credits: *MCMOD Modding Group — Syameimaru_Zheng, Limuliya.Izefia.lillian*).
-- **1.20.1 Port & Remaster**: **Gvxwsur** ([Source & Issue Tracker](https://github.com/U15383319/CoffeeWorkShop-Unofficial)).
-- **License**: This unofficial port is licensed under **LGPL-3.0-or-later** (`LICENSE.txt`). Original Coffee Workshop code and assets are retained under their original **MIT License** as declared on the original CurseForge release page (see `THIRD_PARTY_NOTICES.txt`).
+[Source](https://github.com/U15383319/CoffeeWorkShop-Unofficial) · [Report an issue](https://github.com/U15383319/CoffeeWorkShop-Unofficial/issues) · [LGPL-3.0-or-later](https://github.com/U15383319/CoffeeWorkShop-Unofficial/blob/master/LICENSE.txt) · [Original MIT notices](https://github.com/U15383319/CoffeeWorkShop-Unofficial/blob/master/THIRD_PARTY_NOTICES.txt)

@@ -15,3 +15,9 @@ Coffee Workshop 的非官方 NeoForge 1.21.1 移植与 JAPPA 贴图重制版，�
 - `./gradlew runClient` 启动开发客户端，存档和配置位于 `run-neoforge/client`。
 
 开发运行默认加载 JEI 和 Jade。加上 `-PskipCompatRuntime` 可测试无可选模组的环境。
+
+## 客户端测试与展示截图
+
+在有图形环境的 Windows 电脑上，从仓库根目录运行 `./scripts/capture-gallery.ps1`。依赖已缓存时可加 `-Offline`。
+
+脚本在 `build/gallery-run` 下新建独立的创造模式世界，检查物品和方块模型，依次打开五种机器，验证槽位和咖啡机进度同步。运行时请勿操作游戏窗口。客户端会隐藏 HUD、拍摄三个场景并自动退出。脚本检查截图时间和大小后，覆盖 `publish/gallery` 下的三张同名 PNG，每张上限为 2,000,000 字节。

@@ -1,19 +1,10 @@
-## Coffee Workshop: Rebrewed `1.1.0+forge.1.20.1`
+# Coffee Workshop: Rebrewed
 
-Legacy classics return! This update restores curated, distinctive café items and blocks from Coffee Workshop's history without adding redundant machine overlap.
+## 1.1.0+neoforge.1.21.1
 
-### ✨ What's New
-- **Turkish Coffee Brewing Line**: Craft a copper **Turkish Coffee Pot**, fill it with coffee powder, spices, sugar, and water, brew it in a **Furnace, Smoker, or Campfire**, and pour **Turkish Coffee** (returning the empty pot!). Grants bold Speed II, Haste II, Caffeine II, Relax II, and brief Fire Resistance.
-- **4 Restored Specialty Drinks** (all supporting multi-serving cups, table plating, custom buffs, and Tough As Nails temperature/thirst):
-  - **Gingerbread Cocoa** (cozy cocoa + Regeneration)
-  - **Marshmallow Cocoa** (cozy cocoa + Absorption)
-  - **Cheese Foam Coffee** (espresso + milk + cheese → Golden Heart & Resistance)
-  - **Ice Cream Coffee** (espresso + milk + vanilla ice cream → cooling dessert coffee with Regeneration & Fire Resistance)
-- **2 Restored Desserts**:
-  - **Carrot Cake** (`cake_carrot`) — Placeable, sliceable decorated carrot cake with a new JAPPA-style item icon.
-  - **Dirty Chocolate Bun** (`dirty_pastry_bun`) — Rich chocolate-coated pastry crafted from a Chocolate Croissant, Chocolate Cream, and Cocoa Powder.
-- **Guidebook & Localization**: Updated the Patchouli guidebook (`en_us` / `zh_cn`) with a Turkish Coffee Pot entry, with full `en_us`, `zh_cn`, and `ja_jp` translations.
+**First release for Minecraft 1.21.1 · NeoForge 21.1.266 or later in the 21.1 series · Java 21**
 
-### 📋 Requirements
-- **Minecraft**: `1.20.1`
-- **Forge**: `47.3.0+` (47.x)
+- Grow coffee, blueberries and vanilla, process ingredients in five machines, and serve drinks and sliceable cakes. This release includes the Turkish coffee pot, specialty drinks and desserts from Forge 1.1.0.
+- Machine inventories support hoppers. JEI shows machine recipes and supports ingredient transfer, while Jade displays processing progress and cold brew stages.
+- Updated recipes, loot, world generation, advancements and music discs for 1.21.1. Shared ingredient tags now use the `c` namespace.
+- Instant coffee boxes now hold nine instant coffee sticks. Unpack a box and brew each stick with a cup and water.

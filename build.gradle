@@ -72,3 +72,30 @@ publishing {
     publications { mavenJava(MavenPublication) { from components.java } }
     repositories { maven { url = layout.projectDirectory.dir('mcmodsrepo') } }
 }
+
+// Opt in only for the isolated client smoke test. The normal client keeps its own saves and settings.
+if (providers.gradleProperty('gallery').isPresent()) {
+    sourceSets.main.java.srcDir 'src/clientTest/java'
+    neoForge.runs.client {
+        gameDirectory = file('build/gallery-run')
+        systemProperty 'coffeework.gallery', file('build/gallery-output').absolutePath
+        programArguments.addAll('--width', '1600', '--height', '900')
+    }
+    tasks.named('runClient').configure {
+        doFirst {
+            def dir = file('build/gallery-run')
+            dir.mkdirs()
+            new File(dir, 'options.txt').text = '''onboardAccessibility:false
+tutorialStep:none
+pauseOnLostFocus:false
+renderDistance:6
+simulationDistance:5
+enableVsync:false
+maxFps:60
+guiScale:3
+soundCategory_master:0.0
+'''
+        }
+    }
+    jar { exclude 'net/langball/coffee/clienttest/**' }
+}

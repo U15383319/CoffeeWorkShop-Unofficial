@@ -36,7 +36,7 @@ public class MachineBlock extends HorizontalDirectionalBlock implements EntityBl
     private final Kind kind;
 
     public MachineBlock(Kind kind, boolean initiallyLit) {
-        super(Properties.of().mapColor(MapColor.METAL).strength(3.5F).sound(SoundType.METAL)
+        super(Properties.of().mapColor(MapColor.METAL).strength(3.5F).sound(SoundType.METAL).noOcclusion()
                 .requiresCorrectToolForDrops().lightLevel(state -> state.getValue(LIT) ? 13 : 0));
         this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, initiallyLit));
