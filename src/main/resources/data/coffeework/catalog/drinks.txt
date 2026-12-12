@@ -60,3 +60,11 @@ cocoa_gingerbread
 cocoa_marshmallow
 coffee_cheese
 coffee_icecream
+soda_drink
+soda_drink_cola
+soda_drink_lemon
+soda_drink_berry
+soda_drink_cherry
+soda_drink_vanilla
+soda_drink_apple
+soda_drink_chocolate

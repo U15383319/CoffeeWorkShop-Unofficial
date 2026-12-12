@@ -6,7 +6,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:coffee_coldbrew_latte_caramel"
+      "item": "coffeework:coffee_coldbrew_latte_caramel",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {

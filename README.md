@@ -14,4 +14,8 @@ Coffee Workshop 的非官方 Forge 1.20.1 移植与 JAPPA 贴图重制版，为 
 .\gradlew.bat runClient -PclientTest -PskipTechCompatRuntime -PskipRestoredCompatRuntime
 ```
 
-测试会在 `build/forge-client-test` 下创建独立的超平坦世界，检查物品与方块模型，依次打开五种机器，验证槽位、加工进度及浓缩咖啡产出。请勿操作测试窗口。成功后客户端会自动退出，日志中显示 `Forge client test passed`，界面截图保存在 `build/forge-client-test/screenshots`。
+测试会在 `build/forge-client-test` 下创建独立的超平坦世界，检查物品与方块模型，依次打开六种机器，验证槽位、加工进度、浓缩咖啡与苏打水产出、冷源同步和 JEI 配方填充。请勿操作测试窗口。成功后客户端会自动退出，日志中显示 `Forge client test passed`，界面截图保存在 `build/forge-client-test/screenshots`。
+
+运行 `.\gradlew.bat runGameTestServer -PskipTechCompatRuntime -PskipRestoredCompatRuntime` 可验证机器配方、冷热源过滤、漏斗回收与满杯合成。
+
+运行 `.\scripts\capture-gallery.ps1` 可重新拍摄并更新 `publish/gallery` 中的三张截图，每张上限为 2,000,000 字节。

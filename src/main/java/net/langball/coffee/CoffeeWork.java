@@ -1,6 +1,10 @@
 package net.langball.coffee;
 
 import com.mojang.logging.LogUtils;
+import net.langball.coffee.block.entity.Coolants;
+import net.langball.coffee.recipe.FullDrinkIngredient;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.langball.coffee.registry.ModBlocks;
 import net.langball.coffee.registry.ModBlockEntities;
 import net.langball.coffee.registry.ModCreativeTabs;
@@ -36,6 +40,9 @@ public final class CoffeeWork {
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CoffeeConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(CommonEvents.class);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() ->
+                CraftingHelper.register(FullDrinkIngredient.ID, FullDrinkIngredient.SERIALIZER)));
+        Coolants.register();
 
         LOGGER.info("Loading Coffee Workshop for Forge 1.20.1 ({} blocks, {} items)",
                 ModBlocks.ENTRIES.size(), ModItems.ENTRIES.size());

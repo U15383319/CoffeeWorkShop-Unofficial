@@ -20,7 +20,7 @@
 
 | 内容 | 遗留资源位置 | 说明 |
 | --- | --- | --- |
-| **汽水机与苏打饮品线（Soda Machine）** | `blockstates/soda_machine_{bottom,top}.json`、`models/block/soda_machine_{bottom,top}.json`、`textures/block/model/coffee/lemon_beverage.png`、`lang/zh_cn.json` 中 8 条 `soda_drink*` 词条 | 双格高机器模型及 8 种碳酸饮品词条（苏打水、可乐、樱桃可乐、柠檬/苹果/莓果/可可/香草苏打）。正式版已彻底砍掉汽水线，仅保留烘焙用小苏打（`soda`）。 |
+| **汽水机与苏打饮品线（已补完）** | 原模组保留了双格高机器模型和 8 种饮品词条。 | 使用小苏打、玻璃杯和冷源制作苏打水，再用工作台调味。 |
 | **咖啡馆吧台（Wooden / Stone Bar）** | `models/block/bar_wooden_{normal,inner}.json`、`models/block/bar_stone_{normal,inner}.json` | 木制与石制两种风格、各含直连与转角的 4 个方块模型，但原版下半部仅使用无任何细节的纯白混凝土（`white_concrete`），外观属未完成占位方块，暂不恢复。 |
 | **留声机（Phonograph）** | `models/item/phonograph.json` | 基于唱片机与铁砧材质的复古留声机 3D 模型，推测早期计划用于播放模组自带的 3 张唱片。 |
 

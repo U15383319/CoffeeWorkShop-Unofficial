@@ -6,7 +6,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:coffee_mochaccino_ice"
+      "item": "coffeework:coffee_mochaccino_ice",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {

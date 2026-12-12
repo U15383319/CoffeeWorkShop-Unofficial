@@ -1,5 +1,6 @@
 package net.langball.coffee.menu;
 
+import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.block.entity.MachineBlockEntity;
 import net.langball.coffee.registry.ModMenus;
 import net.minecraft.network.FriendlyByteBuf;
@@ -29,11 +30,15 @@ public final class MachineMenu extends AbstractContainerMenu {
         this.data = data;
         this.layout = MachineGuiLayout.forKind(machine.kind());
 
-        addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_INPUT,
+        addSlot(new InputSlot(machine, MachineBlockEntity.SLOT_INPUT,
                 layout.inputX(), layout.inputY()));
+        if (layout.soda()) {
+            addSlot(new InputSlot(machine, MachineBlockEntity.SLOT_GLASS,
+                    layout.glassX(), layout.glassY()));
+        }
         if (layout.hasFuelSlot()) {
-            addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_FUEL,
-                    layout.fuelX(), layout.fuelY()));
+            addSlot(new InputSlot(machine, MachineBlockEntity.SLOT_FUEL,
+                    layout.secondaryX(), layout.secondaryY()));
         }
         addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_OUTPUT,
                 layout.outputX(), layout.outputY()) {
@@ -54,6 +59,18 @@ public final class MachineMenu extends AbstractContainerMenu {
         addDataSlots(data);
     }
 
+    // JEI 15 checks pickup permission even on empty slots. Forge normally simulates extracting one item.
+    private static final class InputSlot extends SlotItemHandler {
+        InputSlot(MachineBlockEntity machine, int slot, int x, int y) {
+            super(machine.items(), slot, x, y);
+        }
+
+        @Override
+        public boolean mayPickup(Player player) {
+            return !hasItem() || super.mayPickup(player);
+        }
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
@@ -63,8 +80,19 @@ public final class MachineMenu extends AbstractContainerMenu {
         ItemStack copy = source.copy();
         if (index < layout.machineSlotCount()) {
             if (!moveItemStackTo(source, layout.machineSlotCount(), slots.size(), true)) return ItemStack.EMPTY;
-        } else if (!moveItemStackTo(source, 0, layout.insertionSlotEnd(), false)) {
-            return ItemStack.EMPTY;
+        } else {
+            int target = machine.hasRecipe(source) ? 0 : -1;
+            for (int i = 1; target < 0 && i < layout.machineSlotCount() - 1; i++) {
+                if (getSlot(i).mayPlace(source)) target = i;
+            }
+            if (target >= 0) {
+                if (!moveItemStackTo(source, target, target + 1, false)) return ItemStack.EMPTY;
+            } else {
+                int start = layout.machineSlotCount();
+                boolean hotbar = index >= start + 27;
+                if (!moveItemStackTo(source, hotbar ? start : start + 27,
+                        hotbar ? start + 27 : slots.size(), false)) return ItemStack.EMPTY;
+            }
         }
 
         if (source.isEmpty()) slot.set(ItemStack.EMPTY);
@@ -82,13 +110,17 @@ public final class MachineMenu extends AbstractContainerMenu {
         return total <= 0 ? 0 : data.get(2) * width / total;
     }
 
+    public int processingTicks() {
+        return machine.getBlockState().getValue(MachineBlock.LIT) ? data.get(2) : 0;
+    }
+
     public int burnPixels(int height) {
         int total = data.get(1);
         return total <= 0 ? 0 : data.get(0) * height / total;
     }
 
-    public net.langball.coffee.block.MachineBlock.Kind kind() {
-        return machine == null ? net.langball.coffee.block.MachineBlock.Kind.GRINDER : machine.kind();
+    public MachineBlock.Kind kind() {
+        return machine == null ? MachineBlock.Kind.GRINDER : machine.kind();
     }
 
     public MachineGuiLayout layout() {

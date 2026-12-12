@@ -16,7 +16,8 @@
             "item": "coffeework:plate"
           },
           {
-            "item": "coffeework:coffee_mandarin_drink_ice"
+            "item": "coffeework:coffee_mandarin_drink_ice",
+            "type": "coffeework:full_drink"
           }
         ],
         "result": {

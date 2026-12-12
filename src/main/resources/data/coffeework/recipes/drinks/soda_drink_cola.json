@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "coffeework:soda_drink",
+      "type": "coffeework:full_drink"
+    },
+    {
+      "item": "coffeework:syrup_brown"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "coffeework:soda_drink_cola",
+    "count": 1
+  }
+}

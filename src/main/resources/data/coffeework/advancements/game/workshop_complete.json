@@ -72,6 +72,30 @@
           }
         ]
       }
+    },
+    "soda_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:soda_machine_bottom"
+            ]
+          }
+        ]
+      }
+    },
+    "turkish_coffee_pot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:turkey_coffee_pot"
+            ]
+          }
+        ]
+      }
     }
   },
   "display": {
@@ -107,6 +131,12 @@
     ],
     [
       "cold_brew_pot"
+    ],
+    [
+      "soda_machine"
+    ],
+    [
+      "turkish_coffee_pot"
     ]
   ]
 }

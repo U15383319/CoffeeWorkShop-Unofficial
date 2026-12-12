@@ -1,0 +1,37 @@
+{
+  "parent": "coffeework:game/soda_machine",
+  "criteria": {
+    "first_soda": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "coffeework:soda_drink"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "coffeework:soda_drink"
+    },
+    "title": {
+      "translate": "advancement.coffeework.first_soda"
+    },
+    "description": {
+      "translate": "advancement.coffeework.first_soda.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "requirements": [
+    [
+      "first_soda"
+    ]
+  ]
+}

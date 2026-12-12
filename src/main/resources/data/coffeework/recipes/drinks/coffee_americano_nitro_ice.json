@@ -6,16 +6,11 @@
       "item": "coffeework:espresso"
     },
     {
-      "item": "minecraft:water_bucket"
-    },
-    {
-      "item": "coffeework:cup_glass"
+      "item": "coffeework:soda_drink",
+      "type": "coffeework:full_drink"
     },
     {
       "item": "coffeework:ice_slag"
-    },
-    {
-      "item": "coffeework:soda"
     }
   ],
   "result": {

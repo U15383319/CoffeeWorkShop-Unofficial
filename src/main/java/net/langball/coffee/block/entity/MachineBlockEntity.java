@@ -6,7 +6,6 @@ import net.langball.coffee.recipe.MachineRecipe;
 import net.langball.coffee.registry.ModBlockEntities;
 import net.langball.coffee.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
@@ -17,12 +16,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
+import net.langball.coffee.registry.ModItems;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.Direction;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -32,27 +31,40 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 public final class MachineBlockEntity extends BlockEntity implements MenuProvider {
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_FUEL = 1;
     public static final int SLOT_OUTPUT = 2;
-    public static final int SLOT_COUNT = 3;
+    public static final int SLOT_GLASS = 3;
     public static final int DATA_COUNT = 4;
 
-    private final ItemStackHandler items = new ItemStackHandler(SLOT_COUNT) {
-        @Override
-        public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            return slot != SLOT_OUTPUT;
-        }
+    private final ItemStackHandler items;
+    private int remainders;
+    private final Map<Direction, LazyOptional<IItemHandler>> ports = new HashMap<>();
 
-        @Override
-        protected void onContentsChanged(int slot) {
-            setChanged();
-        }
-    };
-    private LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> items);
+    private ItemStackHandler createInventory(boolean soda) {
+        return new ItemStackHandler(soda ? 4 : 3) {
+            @Override
+            public boolean isItemValid(int slot, @NotNull ItemStack stack) {
+                return switch (slot) {
+                    case SLOT_INPUT -> true;
+                    case SLOT_FUEL -> kind() != MachineBlock.Kind.COFFEE_MACHINE && fuelDuration(kind(), stack) > 0;
+                    case SLOT_GLASS -> soda && stack.is(ModItems.get("cup_glass").get());
+                    default -> false;
+                };
+            }
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                remainders &= ~(1 << slot);
+                setChanged();
+            }
+        };
+    }
 
     private int burnTime;
     private int burnTimeTotal;
@@ -90,6 +102,16 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.MACHINE.get(), pos, state);
+        items = createInventory(kind() == MachineBlock.Kind.SODA_MACHINE);
+    }
+
+    public boolean hasRecipe(ItemStack stack) {
+        return level != null && !stack.isEmpty() && level.getRecipeManager()
+                .getRecipeFor(ModRecipes.type(kind()).get(), new SimpleContainer(stack), level).isPresent();
+    }
+
+    public boolean isRemainder(int slot) {
+        return (remainders & (1 << slot)) != 0;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity machine) {
@@ -103,12 +125,15 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
             machine.burnTime--;
         }
 
-        boolean canProcess = recipe.filter(machine::canAcceptResult).isPresent();
-        if (canProcess && kind != MachineBlock.Kind.COFFEE_MACHINE && machine.burnTime <= 0) {
+        boolean requiresFuel = kind != MachineBlock.Kind.COFFEE_MACHINE;
+        boolean hasGlass = kind != MachineBlock.Kind.SODA_MACHINE
+                || machine.items.getStackInSlot(SLOT_GLASS).is(ModItems.get("cup_glass").get());
+        boolean canProcess = hasGlass && recipe.filter(machine::canAcceptResult).isPresent();
+        if (canProcess && requiresFuel && machine.burnTime <= 0) {
             machine.consumeFuel(kind);
         }
 
-        boolean running = canProcess && (kind == MachineBlock.Kind.COFFEE_MACHINE || machine.burnTime > 0);
+        boolean running = canProcess && (!requiresFuel || machine.burnTime > 0);
         if (running) {
             MachineRecipe activeRecipe = recipe.orElseThrow();
             machine.progressTotal = Math.max(1, activeRecipe.processingTime());
@@ -139,16 +164,12 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         returnCraftingRemainder(SLOT_FUEL, consumed);
     }
 
-    private static int fuelDuration(MachineBlock.Kind kind, ItemStack stack) {
+    public static int fuelDuration(MachineBlock.Kind kind, ItemStack stack) {
         if (stack.isEmpty()) {
             return 0;
         }
-        if (kind == MachineBlock.Kind.ICECREAM_MACHINE) {
-            if (stack.is(Items.SNOWBALL)) return 100;
-            if (stack.is(Blocks.ICE.asItem())) return 200;
-            if (stack.is(Blocks.PACKED_ICE.asItem())) return 400;
-            if (stack.is(Blocks.BLUE_ICE.asItem())) return 800;
-            return 0;
+        if (kind.usesCoolant()) {
+            return Coolants.current().getOrDefault(stack.getItem(), 0);
         }
         return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING);
     }
@@ -165,6 +186,9 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     private void craft(MachineRecipe recipe, SimpleContainer recipeInput) {
         ItemStack result = recipe.assemble(recipeInput, level.registryAccess());
         ItemStack output = items.getStackInSlot(SLOT_OUTPUT);
+        if (kind() == MachineBlock.Kind.SODA_MACHINE) {
+            items.extractItem(SLOT_GLASS, 1, false);
+        }
         ItemStack consumed = items.extractItem(SLOT_INPUT, 1, false);
         returnCraftingRemainder(SLOT_INPUT, consumed);
         if (output.isEmpty()) {
@@ -178,7 +202,12 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
         if (!consumed.hasCraftingRemainingItem()) {
             return;
         }
-        ItemStack remaining = items.insertItem(preferredSlot, consumed.getCraftingRemainingItem(), false);
+        ItemStack remaining = consumed.getCraftingRemainingItem();
+        if (items.getStackInSlot(preferredSlot).isEmpty()) {
+            items.setStackInSlot(preferredSlot, remaining);
+            remainders |= 1 << preferredSlot;
+            return;
+        }
         if (!remaining.isEmpty() && level != null) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), remaining);
         }
@@ -236,6 +265,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.put("Items", items.serializeNBT());
+        tag.putInt("Remainders", remainders);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnTimeTotal", burnTimeTotal);
         tag.putInt("Progress", progress);
@@ -246,6 +276,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     public void load(CompoundTag tag) {
         super.load(tag);
         items.deserializeNBT(tag.getCompound("Items"));
+        remainders = tag.getInt("Remainders");
         burnTime = tag.getInt("BurnTime");
         burnTimeTotal = tag.getInt("BurnTimeTotal");
         progress = tag.getInt("Progress");
@@ -256,7 +287,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     @Override
     public <T> LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
         if (capability == ForgeCapabilities.ITEM_HANDLER) {
-            return itemCapability.cast();
+            return ports.computeIfAbsent(side, face -> LazyOptional.of(() -> new MachinePorts(this, face))).cast();
         }
         return super.getCapability(capability, side);
     }
@@ -264,12 +295,7 @@ public final class MachineBlockEntity extends BlockEntity implements MenuProvide
     @Override
     public void invalidateCaps() {
         super.invalidateCaps();
-        itemCapability.invalidate();
-    }
-
-    @Override
-    public void reviveCaps() {
-        super.reviveCaps();
-        itemCapability = LazyOptional.of(() -> items);
+        ports.values().forEach(LazyOptional::invalidate);
+        ports.clear();
     }
 }

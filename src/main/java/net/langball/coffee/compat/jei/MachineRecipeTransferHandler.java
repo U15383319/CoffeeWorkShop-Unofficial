@@ -1,5 +1,6 @@
 package net.langball.coffee.compat.jei;
 
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
@@ -8,39 +9,36 @@ import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.menu.MachineGuiLayout;
 import net.langball.coffee.menu.MachineMenu;
-import net.langball.coffee.recipe.MachineRecipe;
 import net.langball.coffee.registry.ModMenus;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
 import java.util.Optional;
+import java.util.function.BiPredicate;
 
-public final class MachineRecipeTransferHandler implements IRecipeTransferHandler<MachineMenu, MachineRecipe> {
-    private static final int RECIPE_SLOT_START = 0;
-    private static final int RECIPE_SLOT_COUNT = 1;
-    private static final int INVENTORY_SLOT_COUNT = 36;
-
-    private final MachineBlock.Kind kind;
-    private final RecipeType<MachineRecipe> recipeType;
+public final class MachineRecipeTransferHandler<R> implements IRecipeTransferHandler<MachineMenu, R> {
+    private final BiPredicate<MachineBlock.Kind, R> matches;
+    private final RecipeType<R> recipeType;
     private final IRecipeTransferHandlerHelper helper;
-    private final IRecipeTransferHandler<MachineMenu, MachineRecipe> delegate;
+    private final EnumMap<MachineBlock.Kind, IRecipeTransferHandler<MachineMenu, R>> delegates =
+            new EnumMap<>(MachineBlock.Kind.class);
 
-    public MachineRecipeTransferHandler(MachineBlock.Kind kind, RecipeType<MachineRecipe> recipeType,
-                                        IRecipeTransferHandlerHelper helper) {
-        this.kind = kind;
+    public MachineRecipeTransferHandler(RecipeType<R> recipeType, IRecipeTransferHandlerHelper helper,
+                                        BiPredicate<MachineBlock.Kind, R> matches, MachineBlock.Kind... kinds) {
+        this.matches = matches;
         this.recipeType = recipeType;
         this.helper = helper;
-        this.delegate = helper.createUnregisteredRecipeTransferHandler(
-                helper.createBasicRecipeTransferInfo(
-                        MachineMenu.class,
-                        ModMenus.MACHINE.get(),
-                        recipeType,
-                        RECIPE_SLOT_START,
-                        RECIPE_SLOT_COUNT,
-                        MachineGuiLayout.forKind(kind).machineSlotCount(),
-                        INVENTORY_SLOT_COUNT));
+        boolean supply = recipeType.equals(CoolantCategory.TYPE) || recipeType.equals(RecipeTypes.FUELING);
+        for (var kind : kinds) {
+            var layout = MachineGuiLayout.forKind(kind);
+            int inputs = layout.soda() ? 2 : 1;
+            delegates.put(kind, helper.createUnregisteredRecipeTransferHandler(helper.createBasicRecipeTransferInfo(
+                    MachineMenu.class, ModMenus.MACHINE.get(), recipeType, supply ? inputs : 0, supply ? 1 : inputs,
+                    layout.machineSlotCount(), 36)));
+        }
     }
 
     @Override
@@ -54,18 +52,22 @@ public final class MachineRecipeTransferHandler implements IRecipeTransferHandle
     }
 
     @Override
-    public RecipeType<MachineRecipe> getRecipeType() {
+    public RecipeType<R> getRecipeType() {
         return recipeType;
+    }
+
+    private IRecipeTransferError wrongMachine() {
+        return helper.createUserErrorWithTooltip(Component.translatable("jei.coffeework.transfer.wrong_machine"));
     }
 
     @Nullable
     @Override
-    public IRecipeTransferError transferRecipe(MachineMenu menu, MachineRecipe recipe,
+    public IRecipeTransferError transferRecipe(MachineMenu menu, R recipe,
                                                IRecipeSlotsView recipeSlots, Player player,
                                                boolean maxTransfer, boolean doTransfer) {
-        if (menu.kind() != kind || recipe.kind() != kind) {
-            return helper.createUserErrorWithTooltip(
-                    Component.translatable("jei.coffeework.transfer.wrong_machine"));
+        var delegate = delegates.get(menu.kind());
+        if (delegate == null || !matches.test(menu.kind(), recipe)) {
+            return wrongMachine();
         }
         return delegate.transferRecipe(menu, recipe, recipeSlots, player, maxTransfer, doTransfer);
     }

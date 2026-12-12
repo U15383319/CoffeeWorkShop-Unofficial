@@ -6,7 +6,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:cocoa_strong_ice"
+      "item": "coffeework:cocoa_strong_ice",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {

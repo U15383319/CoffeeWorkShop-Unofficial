@@ -1,0 +1,8 @@
+{
+  "values": {
+    "minecraft:snowball": 100,
+    "minecraft:ice": 200,
+    "minecraft:packed_ice": 400,
+    "minecraft:blue_ice": 800
+  }
+}

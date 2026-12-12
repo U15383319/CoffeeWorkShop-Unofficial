@@ -6,7 +6,8 @@
       "item": "coffeework:plate"
     },
     {
-      "item": "coffeework:coffee_americano"
+      "item": "coffeework:coffee_americano",
+      "type": "coffeework:full_drink"
     }
   ],
   "result": {
