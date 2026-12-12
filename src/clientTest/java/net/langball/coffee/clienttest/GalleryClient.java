@@ -35,6 +35,8 @@ public final class GalleryClient {
         new Shot("03-coffee-garden", 26.8, 122.0, 2.7, 24, 16, 52)
     };
     private static int ticks, stage = -2, since;
+    private static boolean capturedDrop;
+    private static int emptyStage = -1;
     private static CompletableFuture<Void> task = CompletableFuture.completedFuture(null);
     private static final Minecraft MC = Minecraft.getInstance();
 
@@ -51,7 +53,7 @@ public final class GalleryClient {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) throws IOException {
         String output = System.getProperty("coffeework.gallery");
-        if (output == null || stage > 8) return;
+        if (output == null || stage > GallerySet.MACHINES.length + SHOTS.length) return;
         ticks++;
         check(ticks - since < 2400, "timeout at step " + stage + " on " + MC.screen);
         if (stage == -2) {
@@ -100,7 +102,7 @@ public final class GalleryClient {
             return;
         }
         int age = ticks - since;
-        if (stage < 5) {
+        if (stage < GallerySet.MACHINES.length) {
             int index = stage;
             var pos = GallerySet.machine(index);
             if (age < 15 || !(MC.level.getBlockEntity(pos) instanceof MachineBlockEntity)) return;
@@ -118,12 +120,45 @@ public final class GalleryClient {
             check(menu.kind() == MachineBlock.Kind.fromBlockId(GallerySet.MACHINES[index]), "machine kind");
             check(menu.slots.size() == (index == 1 ? 38 : 39), "slot count");
             check(!menu.getSlot(menu.layout().machineSlotCount()-1).mayPlace(new ItemStack(ModItems.get("cup").get())), "output slot");
-            if (age < 30 || index == 1 && menu.progressPixels(100) == 0) return;
+            if (age < 30) return;
+            if (index == 2 && emptyStage != stage) {
+                for (int slot = 0; slot < menu.layout().machineSlotCount(); slot++) {
+                    check(!menu.getSlot(slot).hasItem(), "expected empty machine slot " + slot);
+                }
+                check(menu.burnPixels(14) == 0, "expected idle machine");
+                Path emptyDir = Files.createDirectories(Path.of(output, "machines"));
+                try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
+                    image.writeToFile(emptyDir.resolve(menu.kind().serializedName() + "_empty.png"));
+                }
+                emptyStage = stage;
+                task = server.submit(() -> {
+                    var machine = (MachineBlockEntity) server.overworld().getBlockEntity(pos);
+                    machine.items().setStackInSlot(0, new ItemStack(ModItems.get("cream_apple").get()));
+                    machine.items().setStackInSlot(1, new ItemStack(net.minecraft.world.item.Items.ICE, 4));
+                });
+                return;
+            }
+            if (index == 1 && !capturedDrop && menu.processingTicks() % 20 >= 5 && menu.processingTicks() % 20 <= 8) {
+                Path frames = Files.createDirectories(Path.of(output, "machines"));
+                try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
+                    image.writeToFile(frames.resolve("coffee_machine_filling.png"));
+                }
+                capturedDrop = true;
+            }
+            if (index == 1 || index == 2) {
+                if (menu.progressPixels(100) < 45) return;
+                check(menu.processingTicks() > 0, "active machine animation");
+                if (index == 1 && (!capturedDrop || menu.processingTicks() % 20 < 17)) return;
+            }
+            Path dir = Files.createDirectories(Path.of(output, "machines"));
+            try (var image = Screenshot.takeScreenshot(MC.getMainRenderTarget())) {
+                image.writeToFile(dir.resolve(menu.kind().serializedName() + ".png"));
+            }
             CoffeeWork.LOGGER.info("Gallery verified {} screen, {} slots", menu.kind(), menu.slots.size());
             MC.player.closeContainer();
             next();
-        } else if (stage < 8) {
-            Shot shot = SHOTS[stage - 5];
+        } else if (stage < GallerySet.MACHINES.length + SHOTS.length) {
+            Shot shot = SHOTS[stage - GallerySet.MACHINES.length];
             if (age == 1) {
                 MC.options.fov().set(shot.fov);
                 task = server.submit(() -> {

@@ -1,5 +1,6 @@
 package net.langball.coffee.menu;
 
+import net.langball.coffee.block.MachineBlock;
 import net.langball.coffee.block.entity.MachineBlockEntity;
 import net.langball.coffee.registry.ModMenus;
 import net.minecraft.network.FriendlyByteBuf;
@@ -33,7 +34,7 @@ public final class MachineMenu extends AbstractContainerMenu {
                 layout.inputX(), layout.inputY()));
         if (layout.hasFuelSlot()) {
             addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_FUEL,
-                    layout.fuelX(), layout.fuelY()));
+                    layout.secondaryX(), layout.secondaryY()));
         }
         addSlot(new SlotItemHandler(machine.items(), MachineBlockEntity.SLOT_OUTPUT,
                 layout.outputX(), layout.outputY()) {
@@ -93,13 +94,17 @@ public final class MachineMenu extends AbstractContainerMenu {
         return total <= 0 ? 0 : data.get(2) * width / total;
     }
 
+    public int processingTicks() {
+        return machine.getBlockState().getValue(MachineBlock.LIT) ? data.get(2) : 0;
+    }
+
     public int burnPixels(int height) {
         int total = data.get(1);
         return total <= 0 ? 0 : data.get(0) * height / total;
     }
 
-    public net.langball.coffee.block.MachineBlock.Kind kind() {
-        return machine == null ? net.langball.coffee.block.MachineBlock.Kind.GRINDER : machine.kind();
+    public MachineBlock.Kind kind() {
+        return machine == null ? MachineBlock.Kind.GRINDER : machine.kind();
     }
 
     public MachineGuiLayout layout() {

@@ -1,0 +1,33 @@
+package net.langball.coffee.client.screen;
+
+import net.langball.coffee.CoffeeWork;
+import net.langball.coffee.block.MachineBlock.Kind;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+
+/** Machine coordinates are relative to the panel origin, also on a cropped recipe card. */
+public final class MachineIndicators {
+    private MachineIndicators() {}
+
+    private static ResourceLocation sprite(String name) {
+        return ResourceLocation.fromNamespaceAndPath(CoffeeWork.MODID, "machine/" + name);
+    }
+
+    public static void draw(GuiGraphics g, Kind kind, int x, int y, int ticks, int cooling) {
+        switch (kind) {
+            case COFFEE_MACHINE -> drawCoffeeDrop(g, x + 61, y + 36, ticks);
+            case ICECREAM_MACHINE -> {
+                g.blitSprite(sprite("snow"), x + 56, y + 36, 14, 14);
+                if (cooling > 0) g.blitSprite(sprite("snow_active"), 14, 14, 0, 14 - cooling,
+                        x + 56, y + 50 - cooling, 14, cooling);
+            }
+        }
+    }
+
+    private static void drawCoffeeDrop(GuiGraphics g, int x, int y, int ticks) {
+        int phase = ticks % 20;
+        int fill = ticks == 0 ? 0 : Math.min(14, phase + 1);
+        if (fill < 14) g.blitSprite(sprite("drop"), x, y, 14, 14);
+        if (fill > 0) g.blitSprite(sprite("drop_active"), 14, 14, 0, 14 - fill, x, y + 14 - fill, 14, fill);
+    }
+}
