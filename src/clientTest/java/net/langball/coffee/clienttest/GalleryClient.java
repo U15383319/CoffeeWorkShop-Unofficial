@@ -1,5 +1,7 @@
 package net.langball.coffee.clienttest;
 
+import net.neoforged.neoforge.client.ClientHooks;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,8 +41,12 @@ public final class GalleryClient {
     private static boolean capturedDrop;
     private static int emptyStage = -1;
     private static int finishedAt;
+    private static int jeiAt;
+    private static String jeiName;
+    private static MachineScreen machineScreen;
     private static int hoverAt;
     private static boolean hovered;
+    private static boolean reloadStarted;
 
     @SubscribeEvent
     public static void hoverTank(net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre event) {
@@ -117,6 +123,17 @@ public final class GalleryClient {
             int index = stage;
             var pos = GallerySet.machine(index);
             if (age < 15 || !(MC.level.getBlockEntity(pos) instanceof MachineBlockEntity)) return;
+            if (jeiAt > 0) {
+                if (ticks - jeiAt < 25) return;
+                check(MC.screen != null && MC.screen.getClass().getName().startsWith("mezz.jei."), "JEI " + jeiName);
+                if (!JeiReview.review(machineScreen, pos, Path.of(output, "machines"), jeiName)) return;
+                CoffeeWork.LOGGER.info("Gallery verified JEI {}", jeiName);
+                MC.screen.onClose();
+                jeiAt = 0;
+                MC.player.closeContainer();
+                next();
+                return;
+            }
             if (MC.screen == null) {
                 if (age % 40 != 15) return;
                 task = server.submit(() -> {
@@ -201,6 +218,21 @@ public final class GalleryClient {
                 return;
             }
             CoffeeWork.LOGGER.info("Gallery verified {} screen, {} slots", menu.kind(), menu.slots.size());
+            if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                var screen = (MachineScreen) MC.screen;
+                double x = screen.getGuiLeft() + menu.layout().progressX() + 10;
+                double y = screen.getGuiTop() + menu.layout().progressY() + 8;
+                machineScreen = screen;
+                jeiAt = ticks;
+                jeiName = menu.kind().serializedName();
+                if (!ClientHooks.onScreenMouseClickedPre(screen, x, y, 0)) {
+                    ClientHooks.onScreenMouseClickedPost(screen, x, y, 0, screen.mouseClicked(x, y, 0));
+                }
+                if (MC.screen == screen && !ClientHooks.onScreenMouseReleasedPre(screen, x, y, 0)) {
+                    ClientHooks.onScreenMouseReleasedPost(screen, x, y, 0, screen.mouseReleased(x, y, 0));
+                }
+                return;
+            }
             MC.player.closeContainer();
             next();
         } else if (stage < GallerySet.MACHINES.length + SHOTS.length) {
@@ -220,6 +252,14 @@ public final class GalleryClient {
                 next();
             }
         } else {
+            if (net.neoforged.fml.ModList.get().isLoaded("jei")) {
+                if (!reloadStarted) {
+                    reloadStarted = true;
+                    JeiReview.reload(server);
+                    return;
+                }
+                if (!JeiReview.reloaded()) return;
+            }
             CoffeeWork.LOGGER.info("Gallery verification complete");
             next();
             MC.stop();

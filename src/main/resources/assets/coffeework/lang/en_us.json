@@ -746,5 +746,7 @@
   "block.coffeework.soda_drink_vanilla_plate": "Vanilla Soda on Plate",
   "block.coffeework.soda_drink_apple_plate": "Apple Soda on Plate",
   "block.coffeework.soda_drink_chocolate_plate": "Chocolate Soda on Plate",
-  "gui.coffeework.water": "%s / %s mB"
+  "gui.coffeework.water": "%s / %s mB",
+  "jei.coffeework.category.coolant": "Coolants",
+  "jei.coffeework.cooling_time": "Cools for %s s"
 }

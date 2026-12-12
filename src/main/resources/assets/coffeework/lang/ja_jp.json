@@ -746,5 +746,7 @@
   "block.coffeework.soda_drink_vanilla_plate": "お皿のバニラソーダ",
   "block.coffeework.soda_drink_apple_plate": "お皿のアップルソーダ",
   "block.coffeework.soda_drink_chocolate_plate": "お皿のチョコレートソーダ",
-  "gui.coffeework.water": "%s / %s mB"
+  "gui.coffeework.water": "%s / %s mB",
+  "jei.coffeework.category.coolant": "冷却材",
+  "jei.coffeework.cooling_time": "冷却時間 %s 秒"
 }
